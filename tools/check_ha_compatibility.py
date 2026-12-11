@@ -1,18 +1,40 @@
 """Check real HA 2026.12 DeviceInfo APIs independently of older pytest fixtures."""
 
+import asyncio
+import json
 import unittest
 from dataclasses import is_dataclass
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from homeassistant.helpers.data_entry_flow import FlowManagerIndexView
 from homeassistant.helpers.device_registry import DeviceInfo
 
 from custom_components.keyhelp.binary_sensor import DESCRIPTIONS, KeyHelpBinarySensor
+from custom_components.keyhelp.config_flow import KeyHelpOptionsFlow
 from custom_components.keyhelp.sensor import BACKUP_SENSORS, SERVER_SENSORS, KeyHelpSensor
 
 
 class DeviceInfoCompatibility(unittest.TestCase):
     """Use actual HA entity classes; fail immediately on deprecated API reporting."""
+
+    def test_options_form_serialization(self):
+        async def open_options():
+            with patch.object(
+                KeyHelpOptionsFlow,
+                "config_entry",
+                new=property(
+                    lambda self: SimpleNamespace(options={"scan_interval": 5, "ip_version": "ipv6"})
+                ),
+            ):
+                return await KeyHelpOptionsFlow().async_step_init()
+
+        result = asyncio.run(open_options())
+        payload = FlowManagerIndexView(None)._prepare_result_json(result)
+        json.dumps(payload)
+        fields = {field["name"]: field for field in payload["data_schema"]}
+        self.assertEqual(fields["scan_interval"]["selector"]["number"]["max"], 60)
+        self.assertEqual(fields["ip_version"]["default"], "ipv6")
 
     def test_device_info(self):
         self.assertTrue(is_dataclass(DeviceInfo))
