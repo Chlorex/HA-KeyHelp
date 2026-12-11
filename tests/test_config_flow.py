@@ -11,6 +11,16 @@ from custom_components.keyhelp.api import AccessDenied, CertificateError, Invali
 from custom_components.keyhelp.const import DOMAIN
 
 
+@pytest.mark.parametrize("value", [0, 61, 1.5, True, "invalid"])
+def test_invalid_interval(value):
+    import voluptuous as vol
+
+    from custom_components.keyhelp.config_flow import interval_minutes
+
+    with pytest.raises(vol.Invalid):
+        interval_minutes(value)
+
+
 async def test_two_steps(hass):
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}

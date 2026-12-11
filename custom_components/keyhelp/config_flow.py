@@ -21,6 +21,17 @@ KEY_SCHEMA = vol.Schema(
 )
 
 
+def interval_minutes(value):
+    """Reject fractions instead of silently truncating them."""
+    try:
+        number = float(value)
+    except (ValueError, TypeError) as err:
+        raise vol.Invalid("Expected whole minutes") from err
+    if isinstance(value, bool) or not number.is_integer() or not 1 <= number <= 60:
+        raise vol.Invalid("Expected whole minutes between 1 and 60")
+    return int(number)
+
+
 class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Configure a KeyHelp origin and API key."""
 
@@ -112,7 +123,7 @@ class KeyHelpOptionsFlow(config_entries.OptionsFlow):
                     vol.Required(
                         CONF_INTERVAL,
                         default=self.config_entry.options.get(CONF_INTERVAL, DEFAULT_INTERVAL),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=1, max=60)),
+                    ): interval_minutes,
                 }
             ),
         )

@@ -5,14 +5,23 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [current, minimum]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - run: pip install -r requirements-test.txt
+      - if: matrix.version == 'current'
+        run: pip install -r requirements-test.txt
+      - if: matrix.version == 'minimum'
+        run: |
+          pip install pytest-homeassistant-custom-component==0.13.317 pytest-cov ruff
+          pip install --no-deps homeassistant==2026.3.0
       - run: ruff check .
-      - run: pytest --cov=custom_components.keyhelp
+      - run: python -m pytest --cov=custom_components.keyhelp --timeout=30
   hassfest:
     runs-on: ubuntu-latest
     steps:

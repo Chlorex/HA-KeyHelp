@@ -35,7 +35,9 @@ def summarize_backups(operations: list[dict]) -> dict[str, dict]:
     result = {}
     for repository, jobs in repositories.items():
         latest = newest(jobs, "started_at")
-        completed = [j for j in jobs if j.get("state") in FINAL_STATES]
+        completed = [
+            j for j in jobs if j.get("state") in FINAL_STATES or timestamp(j.get("ended_at"))
+        ]
         last_completed = newest(completed, "ended_at")
         successful = newest([j for j in jobs if j.get("state") == "finished"], "ended_at")
         result[repository] = {
@@ -43,14 +45,19 @@ def summarize_backups(operations: list[dict]) -> dict[str, dict]:
             "state": latest.get("state") if latest else None,
             "started_at": timestamp(latest.get("started_at")) if latest else None,
             "last_success": timestamp(successful.get("ended_at")) if successful else None,
-            "problem": last_completed.get("state") != "finished" if last_completed else None,
+            "problem": (
+                last_completed.get("state") != "finished"
+                if last_completed and last_completed.get("state") in FINAL_STATES
+                else None
+            ),
         }
     return result
 
 
 def uptime_seconds(data: dict) -> int | None:
     """Combine the duration components exposed by KeyHelp."""
-    uptime = data.get("meta", {}).get("uptime")
+    meta = data.get("meta")
+    uptime = meta.get("uptime") if isinstance(meta, dict) else None
     if not isinstance(uptime, dict) or not uptime:
         return None
     values = [uptime.get(key, 0) for key in ("days", "hours", "minutes", "seconds")]

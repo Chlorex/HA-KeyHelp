@@ -55,6 +55,8 @@ def normalize_host(value: str) -> str:
         if address.version == 6:
             hostname = f"[{hostname}]"
     port = parsed.port  # Also validates malformed and out-of-range ports.
+    if port == 0:
+        raise ValueError("Invalid port")
     return f"{hostname}:{port}" if port and port != 443 else hostname
 
 
