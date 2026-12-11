@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [current, minimum]
+        version: [current, minimum, latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,6 +16,10 @@ jobs:
           python-version: '3.14'
       - if: matrix.version == 'current'
         run: pip install -r requirements-test.txt
+      - if: matrix.version == 'latest'
+        run: |
+          pip install -r requirements-test.txt
+          pip install homeassistant==2026.12.2
       - if: matrix.version == 'minimum'
         run: |
           pip install pytest-homeassistant-custom-component==0.13.317 pytest-cov ruff

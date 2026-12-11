@@ -19,6 +19,13 @@ class KeyHelpEntity(CoordinatorEntity):
         host = entry.data[CONF_HOST]
         identifier = host if repository is None else f"{host}_repository_{repository}"
         self._attr_unique_id = f"{identifier}_{description.key}"
+        parent = {}
+        if repository is not None:
+            if "via_device_id" in DeviceInfo.__annotations__:
+                parent = {"via_device_id": entry.runtime_data.server_device_id}
+            else:
+                # Compatibility with HA versions predating via_device_id.
+                parent = {"via_device": (DOMAIN, host)}
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, identifier)},
             name=f"KeyHelp {host}"
@@ -27,9 +34,8 @@ class KeyHelpEntity(CoordinatorEntity):
             manufacturer="Keyweb",
             model="KeyHelp" if repository is None else "Backup repository",
             configuration_url=f"https://{host}/",
+            **parent,
         )
-        if repository is not None:
-            self._attr_device_info["via_device"] = (DOMAIN, host)
 
     @property
     def available(self):

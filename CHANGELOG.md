@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.1.2
+
+- Backupgeräte werden vorab angelegten Servergeräten über deren Geräte-ID zugeordnet.
+- Kein nachträglicher Dictionary-Zugriff auf `DeviceInfo`; Kompatibilität mit älteren Versionen bleibt erhalten.
+- Authentifizierungsfehler nennen Domain, Endpunkt und HTTP 401, ohne API-Keys auszugeben.
+- Test für HTTP 401 bei einem von zwei Servern: nur dieser Server fordert erneute Anmeldung an, beide Keys bleiben erhalten.
+- Zusätzlicher CI-Durchlauf mit Home Assistant 2026.12.2.
+
 ## 0.1.1
 
 - Key-Dialoge zeigen die zugehörige Serverdomain und die getrennte Speicherung je Hub.

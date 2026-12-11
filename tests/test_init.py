@@ -3,6 +3,7 @@
 from datetime import timedelta
 from unittest.mock import AsyncMock, patch
 
+from homeassistant.helpers import device_registry as dr
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 
@@ -47,6 +48,49 @@ async def test_two_servers_keep_request_keys_after_reload(hass, aioclient_mock, 
         assert headers["X-API-Key"] == expected[url.host]
     assert entries[0].data["api_key"] == "KEY_ONE"
     assert entries[1].data["api_key"] == "KEY_TWO"
+    registry = dr.async_get(hass)
+    for entry in entries:
+        repository = next(
+            device
+            for device in registry.devices.values()
+            if (DOMAIN, f"{entry.data['host']}_repository_3") in device.identifiers
+        )
+        assert repository.via_device_id == entry.runtime_data.server_device_id
+
+
+async def test_auth_failure_only_reauthenticates_affected_server(
+    hass, aioclient_mock, server_data, caplog
+):
+    entries = []
+    for host, key in [("one.example.com", "KEY_ONE"), ("two.example.com", "KEY_TWO")]:
+        aioclient_mock.get(f"https://{host}/api/v2/server", json=server_data)
+        aioclient_mock.get(f"https://{host}/api/v2/backups/operations", json=[])
+        entry = MockConfigEntry(
+            domain=DOMAIN, unique_id=host, title=host, data={"host": host, "api_key": key}
+        )
+        entry.add_to_hass(hass)
+        entries.append(entry)
+        assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    aioclient_mock.clear_requests()
+    aioclient_mock.get("https://one.example.com/api/v2/server", status=401)
+    aioclient_mock.get("https://two.example.com/api/v2/server", json=server_data)
+    await entries[0].runtime_data.server.async_refresh()
+    await entries[1].runtime_data.server.async_refresh()
+    await hass.async_block_till_done()
+    assert not entries[0].runtime_data.server.last_update_success
+    assert entries[1].runtime_data.server.last_update_success
+    assert entries[0].data["api_key"] == "KEY_ONE"
+    assert entries[1].data["api_key"] == "KEY_TWO"
+    reauth = [
+        flow
+        for flow in hass.config_entries.flow.async_progress()
+        if flow["context"]["source"] == "reauth"
+    ]
+    assert [flow["context"]["entry_id"] for flow in reauth] == [entries[0].entry_id]
+    assert "one.example.com/api/v2/server (HTTP 401)" in caplog.text
+    assert "KEY_ONE" not in caplog.text
+    assert "KEY_TWO" not in caplog.text
 
 
 async def test_setup_discovery_and_isolation(hass, server_data, backup_data):

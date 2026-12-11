@@ -30,7 +30,7 @@ class KeyHelpCoordinator(DataUpdateCoordinator):
             hass,
             LOGGER,
             config_entry=entry,
-            name=f"KeyHelp {'backups' if backups else 'server'}",
+            name=f"KeyHelp {client.host} {'backups' if backups else 'server'}",
             update_interval=timedelta(minutes=entry.options.get(CONF_INTERVAL, DEFAULT_INTERVAL)),
         )
         self.client = client
@@ -45,7 +45,11 @@ class KeyHelpCoordinator(DataUpdateCoordinator):
                 return data
             return await self.client.server()
         except InvalidAuth as err:
-            raise ConfigEntryAuthFailed("KeyHelp API key is invalid") from err
+            endpoint = "/api/v2/backups/operations" if self.backups else "/api/v2/server"
+            raise ConfigEntryAuthFailed(
+                f"KeyHelp rejected authentication for {self.client.host}{endpoint} (HTTP 401). "
+                "Check this server's API key, API permissions and access restrictions."
+            ) from err
         except AccessDenied as err:
             raise UpdateFailed(
                 "KeyHelp API access denied; check permissions and IP restrictions"
