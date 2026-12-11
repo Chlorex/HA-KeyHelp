@@ -52,7 +52,7 @@ async def test_two_servers_keep_request_keys_after_reload(hass, aioclient_mock, 
     for entry in entries:
         repository = next(
             device
-            for device in registry.devices.values()
+            for device in dr.async_entries_for_config_entry(registry, entry.entry_id)
             if (DOMAIN, f"{entry.data['host']}_repository_3") in device.identifiers
         )
         assert repository.via_device_id == entry.runtime_data.server_device_id

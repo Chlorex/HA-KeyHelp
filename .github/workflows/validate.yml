@@ -25,7 +25,8 @@ jobs:
           pip install pytest-homeassistant-custom-component==0.13.317 pytest-cov ruff
           pip install --no-deps homeassistant==2026.3.0
       - run: ruff check .
-      - run: python -m pytest --cov=custom_components.keyhelp --timeout=30
+      # HA 2026.12 must install its httpx alias before pytest plugins import httpx.
+      - run: python -c "import homeassistant; import pytest; raise SystemExit(pytest.main(['--cov=custom_components.keyhelp', '--timeout=30']))"
   hassfest:
     runs-on: ubuntu-latest
     steps:
