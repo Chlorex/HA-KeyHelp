@@ -1,0 +1,106 @@
+{
+  "title": "KeyHelp",
+  "config": {
+    "step": {
+      "user": {
+        "title": "KeyHelp",
+        "description": "Enter your KeyHelp panel domain (HTTPS).",
+        "data": {
+          "host": "Domain"
+        }
+      },
+      "credentials": {
+        "title": "API key",
+        "description": "Enable the API in KeyHelp under Configuration → API. [Create an API key]({api_url}), allow read access to server information and backup operations, and permit the outgoing IP address of Home Assistant. Then enter the API key.",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Replace API key",
+        "description": "Enter a valid key with access to server information and backup operations.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Enter a valid HTTPS domain without a path or credentials.",
+      "invalid_auth": "The API key is invalid.",
+      "access_denied": "Access denied. Check API activation, permissions and IP restrictions in KeyHelp.",
+      "certificate_error": "The HTTPS certificate could not be verified.",
+      "cannot_connect": "Cannot reach KeyHelp or the API response is invalid."
+    },
+    "abort": {
+      "already_configured": "This domain is already configured.",
+      "reauth_successful": "API key updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Updates",
+        "data": {
+          "scan_interval": "Polling interval (minutes, 1–60)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "meta_hostname": {
+        "name": "Hostname"
+      },
+      "meta_panel_version": {
+        "name": "KeyHelp version"
+      },
+      "meta_api_version": {
+        "name": "API version"
+      },
+      "operating_system_label": {
+        "name": "Operating system"
+      },
+      "uptime": {
+        "name": "Uptime"
+      },
+      "utilization_load_percent": {
+        "name": "CPU load"
+      },
+      "utilization_memory_percent": {
+        "name": "Memory usage"
+      },
+      "utilization_memory_used": {
+        "name": "Memory used"
+      },
+      "utilization_memory_total": {
+        "name": "Memory total"
+      },
+      "utilization_disk_space_percent": {
+        "name": "Disk usage"
+      },
+      "utilization_disk_space_used": {
+        "name": "Disk used"
+      },
+      "utilization_disk_space_total": {
+        "name": "Disk total"
+      },
+      "running": {
+        "name": "Running backups"
+      },
+      "state": {
+        "name": "Latest backup state"
+      },
+      "started_at": {
+        "name": "Latest backup started"
+      },
+      "last_success": {
+        "name": "Last successful backup"
+      }
+    },
+    "binary_sensor": {
+      "problem": {
+        "name": "Latest completed backup problem"
+      }
+    }
+  }
+}

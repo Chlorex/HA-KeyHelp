@@ -1,2 +1,120 @@
-# HA-KeyHelp
-KeyHelp Data in Home Assistant
+# KeyHelp für Home Assistant
+
+![KeyHelp](assets/logo.png)
+
+Serverdaten und Backupstatus deines KeyHelp-Servers direkt in Home Assistant.
+Die Integration liest ausschließlich Daten und löst keine Aktionen auf dem Server aus.
+
+## Installation
+
+Voraussetzung: Home Assistant ab **2026.3.0**, ein per HTTPS erreichbarer KeyHelp-Server
+und ein API-Key mit Leseberechtigung für Serverinformationen und Backupvorgänge.
+
+### HACS
+
+1. In HACS die **benutzerdefinierten Repositorys** öffnen.
+2. `https://github.com/Chlorex/HA-KeyHelp` mit Typ **Integration** hinzufügen.
+3. **KeyHelp** herunterladen und Home Assistant neu starten.
+4. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **KeyHelp** suchen.
+
+Die Aufnahme in den allgemeinen HACS-Katalog ist damit nicht verbunden.
+
+### Manuell
+
+`keyhelp.zip` aus dem Release herunterladen und nach
+`<config>/custom_components/keyhelp/` entpacken. Dort muss direkt die `manifest.json`
+liegen. Alternativ diesen Ordner aus dem Repository kopieren. Home Assistant neu
+starten und die Integration wie oben hinzufügen.
+
+## Einrichtung und API-Key
+
+1. Die Domain des KeyHelp-Panels eingeben, z. B. `panel.example.com`.
+   `https://panel.example.com` und abweichende HTTPS-Ports werden ebenfalls akzeptiert.
+2. Im nächsten Fenster dem automatisch erzeugten Link folgen:
+   `https://panel.example.com/index.php?page=admin_api&action=add`.
+3. In KeyHelp als Administrator die API unter **Konfiguration → API** aktivieren
+   und einen API-Key anlegen. Lesenden Zugriff auf `/server` und
+   `/backups/operations` erlauben. Die ausgehende IP-Adresse von Home Assistant
+   freigeben; bei NAT ist dies normalerweise die öffentliche IP des Anschlusses.
+4. Den API-Key im Einrichtungsdialog eintragen. Beide Endpunkte werden vor dem
+   Speichern geprüft. Der Key wird als vertrauliche Zugangsinformation in der
+   Home-Assistant-Konfiguration gespeichert und nicht in Logs ausgegeben.
+
+Jede Domain kann einmal eingerichtet werden; mehrere Server sind möglich.
+Bei einem ungültig gewordenen Key fordert Home Assistant zur erneuten Anmeldung auf.
+Bei einem Domainwechsel die Integration entfernen und unter der neuen Domain hinzufügen.
+
+## Daten und Aktualisierung
+
+Unter **Konfigurieren** lässt sich das gemeinsame Abfrageintervall für Server und
+Backups auf **1 bis 60 ganze Minuten** einstellen. Standard: **5 Minuten**.
+Einzelne ausgefallene Endpunkte machen nur ihre zugehörigen Sensoren unverfügbar.
+Nach vorübergehenden Fehlern wird beim nächsten Intervall erneut abgefragt.
+
+| Gerät | Sensoren |
+| --- | --- |
+| Server | Hostname, KeyHelp-Version, API-Version, Betriebssystem, Laufzeit |
+| Server | CPU-Last in Prozent, RAM-Belegung in Prozent/Bytes, RAM gesamt |
+| Server | Festplattenbelegung in Prozent/Bytes, Festplatte gesamt |
+| Je Backup-Repository | Laufende Sicherungen, Zustand und Start der neuesten Sicherung, letzter erfolgreicher Abschluss, Problemindikator |
+
+Die CPU-Anzeige ist die KeyHelp-Last der letzten Minute relativ zur Kernzahl,
+keine direkt gemessene CPU-Auslastung. Festplattenwerte betreffen das primäre Dateisystem.
+Zeitpunkte werden von Home Assistant in der eingestellten Zeitzone angezeigt.
+
+Backupgeräte werden anhand der Repository-ID aus allen gelieferten Vorgängen
+automatisch angelegt, auch wenn sie erst später auftauchen. Nur Vorgänge vom Typ
+`backup` fließen in die Sicherungssensoren ein. Namen von Repositorys werden durch
+diese Endpunkte nicht geliefert.
+
+`pending`, `preparing`, `processing` und `ending` zählen als laufend.
+`finished` ist erfolgreich; `finished_unclean` und `canceled` setzen den
+Problemindikator für die neueste abgeschlossene Sicherung. Ein späterer erfolgreicher
+Abschluss setzt ihn zurück. Unbekannte Zustände werden als Rohwert angezeigt und
+nicht als Erfolg gewertet. Ohne passende Zeitstempel bleibt die Auswahl unbekannt.
+
+Die API liefert nur Vorgänge der **letzten 180 Tage**. Fehlende Einträge bedeuten
+nicht, dass noch nie gesichert wurde. Ohne Sicherungshistorie bleiben Zeitpunkte,
+Status und Problemindikator unbekannt. Verschwindet ein Repository aus der
+API-Historie, bleiben seine vorhandenen Entitäten erhalten, werden aber unverfügbar.
+Nach einem Neustart ohne Historie lassen sich solche Geräte über Home Assistant
+entfernen. Es werden keine vollständigen Listen oder sensiblen Backupmeldungen als
+Entitätsattribute gespeichert.
+
+## Fehlerbehebung
+
+- **API-Key ungültig (401):** Key prüfen oder erneute Anmeldung durchführen.
+- **Zugriff verweigert (403):** API-Aktivierung, Endpunktberechtigungen und IP-Freigabe in KeyHelp prüfen.
+- **Zertifikatsfehler:** Ein gültiges, zur Paneldomain passendes TLS-Zertifikat installieren. Die Zertifikatsprüfung ist immer aktiv.
+- **Verbindungsfehler:** Erreichbarkeit von Home Assistant aus, DNS, Firewall und HTTPS-Port prüfen. Weiterleitungen auf andere URLs werden nicht verfolgt.
+- **500/503:** KeyHelp kann während eines Webserver-Reloads kurzzeitig nicht antworten; der nächste planmäßige Abruf versucht es erneut.
+
+## Entwicklung und Prüfumfang
+
+Grundlage ist die unverändert mitgelieferte **OpenAPI 2.15** in `openapi.yml`.
+Die im Projektauftrag verlinkte Version 2.16 ist noch nicht gesondert geprüft.
+API-Basis: `https://<domain>/api/v2`, Header: `X-API-Key`.
+
+```sh
+python -m pip install -r requirements-test.txt
+ruff check .
+pytest --cov=custom_components.keyhelp
+```
+
+Die CI prüft die Integration zusätzlich mit hassfest und der HACS-Validierung.
+Die automatischen Tests verwenden nachgebildete API-Antworten. Ein Livebetrieb
+gegen einen echten KeyHelp-Server ist bisher **nicht verifiziert**.
+
+Zum Entfernen: Integration unter **Geräte & Dienste** löschen, danach bei Bedarf
+über HACS deinstallieren beziehungsweise den Ordner entfernen und Home Assistant neu starten.
+Den nicht mehr benötigten API-Key anschließend in KeyHelp widerrufen.
+
+## Lizenz und Marken
+
+Neuer Integrationscode: [MIT](LICENSE). `openapi.yml` stammt aus der KeyHelp-API-
+Dokumentation und wird nicht durch diese MIT-Lizenz neu lizenziert; enthaltene
+Urheber- und Lizenzhinweise bleiben maßgeblich.
+
+KeyHelp ist eine Marke der Keyweb AG. Dies ist eine unabhängige Community-Integration.
+Das Projektlogo wurde mit KI erstellt, orientiert sich am Zahnradmotiv von KeyHelp
+und verwendet #00DBE7 und #39E74E. Es ist kein offizielles KeyHelp- oder Home-Assistant-Logo.

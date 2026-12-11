@@ -1,0 +1,106 @@
+{
+  "title": "KeyHelp",
+  "config": {
+    "step": {
+      "user": {
+        "title": "KeyHelp",
+        "description": "Gib die Domain deines KeyHelp-Panels ein (HTTPS).",
+        "data": {
+          "host": "Domain"
+        }
+      },
+      "credentials": {
+        "title": "API-Key",
+        "description": "Aktiviere die API in KeyHelp unter Konfiguration → API. [API-Key anlegen]({api_url}), lesenden Zugriff auf Server und Backupvorgänge erlauben und die ausgehende IP-Adresse von Home Assistant freigeben. Trage anschließend den API-Key ein.",
+        "data": {
+          "api_key": "API-Key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "API-Key erneuern",
+        "description": "Trage einen gültigen Key mit Zugriff auf Server und Backupvorgänge ein.",
+        "data": {
+          "api_key": "API-Key"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Bitte eine gültige HTTPS-Domain ohne Pfad oder Zugangsdaten eingeben.",
+      "invalid_auth": "Der API-Key ist ungültig.",
+      "access_denied": "Zugriff verweigert. API-Aktivierung, Berechtigungen und IP-Freigabe in KeyHelp prüfen.",
+      "certificate_error": "Das HTTPS-Zertifikat konnte nicht geprüft werden.",
+      "cannot_connect": "KeyHelp ist nicht erreichbar oder liefert eine ungültige API-Antwort."
+    },
+    "abort": {
+      "already_configured": "Diese Domain ist bereits eingerichtet.",
+      "reauth_successful": "API-Key aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aktualisierung",
+        "data": {
+          "scan_interval": "Abfrageintervall (Minuten, 1–60)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "meta_hostname": {
+        "name": "Hostname"
+      },
+      "meta_panel_version": {
+        "name": "KeyHelp-Version"
+      },
+      "meta_api_version": {
+        "name": "API-Version"
+      },
+      "operating_system_label": {
+        "name": "Betriebssystem"
+      },
+      "uptime": {
+        "name": "Laufzeit"
+      },
+      "utilization_load_percent": {
+        "name": "CPU-Last"
+      },
+      "utilization_memory_percent": {
+        "name": "RAM-Belegung"
+      },
+      "utilization_memory_used": {
+        "name": "RAM belegt"
+      },
+      "utilization_memory_total": {
+        "name": "RAM gesamt"
+      },
+      "utilization_disk_space_percent": {
+        "name": "Festplattenbelegung"
+      },
+      "utilization_disk_space_used": {
+        "name": "Festplatte belegt"
+      },
+      "utilization_disk_space_total": {
+        "name": "Festplatte gesamt"
+      },
+      "running": {
+        "name": "Laufende Sicherungen"
+      },
+      "state": {
+        "name": "Zustand der neuesten Sicherung"
+      },
+      "started_at": {
+        "name": "Start der neuesten Sicherung"
+      },
+      "last_success": {
+        "name": "Letzte erfolgreiche Sicherung"
+      }
+    },
+    "binary_sensor": {
+      "problem": {
+        "name": "Letzte abgeschlossene Sicherung problematisch"
+      }
+    }
+  }
+}
