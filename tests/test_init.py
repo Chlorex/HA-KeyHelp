@@ -56,6 +56,10 @@ async def test_setup_discovery_and_isolation(hass, server_data, backup_data):
         await entry.runtime_data.server.async_refresh()
         await hass.async_block_till_done()
         assert entry.runtime_data.server.last_update_success
+        hass.config_entries.async_update_entry(entry, options={"scan_interval": 1})
+        await hass.async_block_till_done()
+        assert entry.runtime_data.server.update_interval == timedelta(minutes=1)
+        assert entry.runtime_data.backups.update_interval == timedelta(minutes=1)
         assert await hass.config_entries.async_unload(entry.entry_id)
 
 
