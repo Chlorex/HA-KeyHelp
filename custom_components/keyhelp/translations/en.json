@@ -68,6 +68,9 @@
           "ip_version": "Match the IP allowlist of this server API key."
         }
       }
+    },
+    "error": {
+      "invalid_interval": "Enter a whole number between 1 and 60 minutes."
     }
   },
   "entity": {

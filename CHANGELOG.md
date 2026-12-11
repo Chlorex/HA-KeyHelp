@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.1.4
+
+- HTTP 500 beim Öffnen der Hub-Einstellungen behoben: Intervallfeld verwendet einen serialisierbaren Zahlen-Selector.
+- Ganze Minuten von 1–60 werden weiterhin geprüft; Bruchteile erzeugen eine Feldmeldung.
+- Regressionstest prüft die tatsächliche Umwandlung des Optionsdialogs für die Oberfläche.
+
 ## 0.1.3
 
 - RAM und Festplattenwerte standardmäßig in GB; Festplattenbelegung mit zwei Nachkommastellen.

@@ -5,6 +5,9 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_API_KEY, CONF_HOST
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
@@ -194,8 +197,21 @@ class KeyHelpOptionsFlow(config_entries.OptionsFlow):
     """Configure the common update interval in minutes."""
 
     async def async_step_init(self, user_input=None):
+        errors = {}
         if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
+            try:
+                minutes = interval_minutes(user_input[CONF_INTERVAL])
+            except vol.Invalid:
+                errors[CONF_INTERVAL] = "invalid_interval"
+            else:
+                return self.async_create_entry(
+                    title="",
+                    data={
+                        **self.config_entry.options,
+                        **user_input,
+                        CONF_INTERVAL: minutes,
+                    },
+                )
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(
@@ -203,11 +219,19 @@ class KeyHelpOptionsFlow(config_entries.OptionsFlow):
                     vol.Required(
                         CONF_INTERVAL,
                         default=self.config_entry.options.get(CONF_INTERVAL, DEFAULT_INTERVAL),
-                    ): interval_minutes,
+                    ): NumberSelector(
+                        NumberSelectorConfig(
+                            min=1,
+                            max=60,
+                            step=1,
+                            mode=NumberSelectorMode.BOX,
+                        )
+                    ),
                     vol.Required(
                         CONF_IP_VERSION,
                         default=self.config_entry.options.get(CONF_IP_VERSION, DEFAULT_IP_VERSION),
                     ): IP_SELECTOR,
                 }
             ),
+            errors=errors,
         )

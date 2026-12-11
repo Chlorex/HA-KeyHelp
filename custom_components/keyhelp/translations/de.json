@@ -68,6 +68,9 @@
           "ip_version": "Passend zur IP-Freigabe des API-Keys wählen."
         }
       }
+    },
+    "error": {
+      "invalid_interval": "Bitte eine ganze Zahl zwischen 1 und 60 Minuten eingeben."
     }
   },
   "entity": {

@@ -230,6 +230,39 @@ async def test_options(hass, minutes):
     assert result["data"] == {"scan_interval": minutes, "ip_version": "auto"}
 
 
+async def test_options_form_can_be_serialized_for_frontend(hass):
+    """The settings gear must produce JSON, rather than a server-side 500."""
+    import json
+
+    from homeassistant.helpers.data_entry_flow import FlowManagerIndexView
+
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={"host": "panel.example.com", "api_key": "KEY"},
+        options={"scan_interval": 12, "ip_version": "ipv6"},
+    )
+    entry.add_to_hass(hass)
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    view = FlowManagerIndexView(hass.config_entries.options)
+    payload = view._prepare_result_json(result)
+    json.dumps(payload)
+    fields = {field["name"]: field for field in payload["data_schema"]}
+    assert fields["scan_interval"]["selector"]["number"]["step"] == 1
+    assert fields["scan_interval"]["default"] == 12
+    assert fields["ip_version"]["default"] == "ipv6"
+
+
+async def test_options_reject_fractional_minutes(hass):
+    entry = MockConfigEntry(domain=DOMAIN, data={"host": "panel.example.com", "api_key": "KEY"})
+    entry.add_to_hass(hass)
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"scan_interval": 1.5, "ip_version": "ipv6"}
+    )
+    assert result["step_id"] == "init"
+    assert result["errors"] == {"scan_interval": "invalid_interval"}
+
+
 async def test_reauth(hass):
     entry = MockConfigEntry(
         domain=DOMAIN,
