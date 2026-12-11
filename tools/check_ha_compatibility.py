@@ -21,15 +21,21 @@ class DeviceInfoCompatibility(unittest.TestCase):
             data={"host": "panel.example.com"},
             runtime_data=SimpleNamespace(server_device_id="parent-device-id"),
         )
-        with patch(
-            "homeassistant.helpers.frame.report_usage",
-            side_effect=AssertionError("Deprecated API used"),
+        with (
+            patch(
+                "homeassistant.helpers.device_registry._report_deprecated_mapping_use",
+                side_effect=AssertionError("Deprecated mapping API used"),
+            ),
+            patch(
+                "homeassistant.helpers.device_registry.report_usage",
+                side_effect=AssertionError("Deprecated registry API used"),
+            ),
         ):
             server = KeyHelpSensor(coordinator, entry, SERVER_SENSORS[0])
             backup = KeyHelpSensor(coordinator, entry, BACKUP_SENSORS[0], "3")
             problem = KeyHelpBinarySensor(coordinator, entry, DESCRIPTIONS[0], "3")
             self.assertEqual(server.device_info.name, "KeyHelp panel.example.com")
-            self.assertIsNone(server.device_info.via_device_id)
+            self.assertNotIn("via_device_id", server.device_info.as_dict())
             self.assertEqual(backup.device_info.via_device_id, "parent-device-id")
             self.assertEqual(problem.device_info.via_device_id, "parent-device-id")
             self.assertEqual(
