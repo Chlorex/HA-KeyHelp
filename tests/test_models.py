@@ -63,6 +63,19 @@ def test_success_resets_problem(backup_data):
     assert summarize_backups(backup_data)["3"]["problem"] is False
 
 
+def test_unknown_completed_state_is_not_success(backup_data):
+    backup_data.append(
+        {
+            "id_repository": 3,
+            "type": "backup",
+            "state": "future",
+            "started_at": "2026-12-04T10:00:00Z",
+            "ended_at": "2026-12-04T10:10:00Z",
+        }
+    )
+    assert summarize_backups(backup_data)["3"]["problem"] is None
+
+
 def test_empty_unknown_and_missing_dates():
     assert summarize_backups([]) == {}
     data = summarize_backups(

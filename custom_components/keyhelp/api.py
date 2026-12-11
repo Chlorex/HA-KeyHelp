@@ -114,4 +114,8 @@ class KeyHelpClient:
         data = await self._get("backups/operations")
         if not isinstance(data, list) or not all(isinstance(item, dict) for item in data):
             raise KeyHelpError("Invalid backup response")
+        for item in data:
+            for key in ("type", "state", "started_at", "ended_at"):
+                if item.get(key) is not None and not isinstance(item[key], str):
+                    raise KeyHelpError("Invalid backup field type")
         return data
