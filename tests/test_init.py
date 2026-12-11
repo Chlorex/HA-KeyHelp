@@ -1,14 +1,41 @@
 """Verify entities, discovery, failure isolation and unloading."""
 
+import socket
 from datetime import timedelta
 from unittest.mock import AsyncMock, patch
 
+import pytest
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.keyhelp.api import KeyHelpError
 from custom_components.keyhelp.const import DOMAIN
+
+
+@pytest.mark.parametrize(
+    ("mode", "family"),
+    [("auto", socket.AF_UNSPEC), ("ipv4", socket.AF_INET), ("ipv6", socket.AF_INET6)],
+)
+async def test_runtime_uses_selected_address_family(
+    hass, aioclient_mock, server_data, mode, family
+):
+    aioclient_mock.get("https://panel.example.com/api/v2/server", json=server_data)
+    aioclient_mock.get("https://panel.example.com/api/v2/backups/operations", json=[])
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="panel.example.com",
+        data={"host": "panel.example.com", "api_key": "KEY"},
+        options={"ip_version": mode},
+    )
+    entry.add_to_hass(hass)
+    with patch(
+        "custom_components.keyhelp.async_get_clientsession", wraps=async_get_clientsession
+    ) as get_session:
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+    get_session.assert_called_once_with(hass, family=family)
 
 
 async def test_two_servers_keep_request_keys_after_reload(hass, aioclient_mock, server_data):

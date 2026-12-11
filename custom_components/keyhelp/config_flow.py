@@ -4,7 +4,14 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.const import CONF_API_KEY, CONF_HOST
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
+from homeassistant.helpers.selector import (
+    SelectSelector,
+    SelectSelectorConfig,
+    SelectSelectorMode,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .api import (
     AccessDenied,
@@ -14,11 +21,33 @@ from .api import (
     KeyHelpError,
     normalize_host,
 )
-from .const import CONF_INTERVAL, DEFAULT_INTERVAL, DOMAIN
-
-KEY_SCHEMA = vol.Schema(
-    {vol.Required(CONF_API_KEY): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))}
+from .const import (
+    CONF_INTERVAL,
+    CONF_IP_VERSION,
+    DEFAULT_INTERVAL,
+    DEFAULT_IP_VERSION,
+    DOMAIN,
+    IP_FAMILIES,
 )
+
+IP_SELECTOR = SelectSelector(
+    SelectSelectorConfig(
+        options=list(IP_FAMILIES),
+        mode=SelectSelectorMode.DROPDOWN,
+        translation_key="ip_version",
+    )
+)
+
+
+def key_schema(ip_version=DEFAULT_IP_VERSION):
+    return vol.Schema(
+        {
+            vol.Required(CONF_API_KEY): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.PASSWORD)
+            ),
+            vol.Optional(CONF_IP_VERSION, default=ip_version): IP_SELECTOR,
+        }
+    )
 
 
 def interval_minutes(value):
@@ -53,10 +82,14 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="user", data_schema=vol.Schema({vol.Required(CONF_HOST): str}), errors=errors
         )
 
-    async def _validate_key(self, api_key):
+    async def _validate_key(self, api_key, ip_version=DEFAULT_IP_VERSION):
         if not api_key.strip():
             return "invalid_auth"
-        client = KeyHelpClient(async_get_clientsession(self.hass), self._host, api_key.strip())
+        client = KeyHelpClient(
+            async_get_clientsession(self.hass, family=IP_FAMILIES[ip_version]),
+            self._host,
+            api_key.strip(),
+        )
         try:
             await client.server()
             await client.backups()
@@ -72,17 +105,25 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     async def async_step_credentials(self, user_input=None):
         errors = {}
+        ip_version = (
+            user_input.get(CONF_IP_VERSION, DEFAULT_IP_VERSION)
+            if user_input
+            else DEFAULT_IP_VERSION
+        )
         if user_input is not None:
-            if error := await self._validate_key(user_input[CONF_API_KEY]):
+            if error := await self._validate_key(
+                user_input[CONF_API_KEY], user_input.get(CONF_IP_VERSION, DEFAULT_IP_VERSION)
+            ):
                 errors["base"] = error
             else:
                 return self.async_create_entry(
                     title=self._host,
                     data={CONF_HOST: self._host, CONF_API_KEY: user_input[CONF_API_KEY].strip()},
+                    options={CONF_IP_VERSION: user_input.get(CONF_IP_VERSION, DEFAULT_IP_VERSION)},
                 )
         return self.async_show_form(
             step_id="credentials",
-            data_schema=KEY_SCHEMA,
+            data_schema=key_schema(ip_version),
             errors=errors,
             description_placeholders={
                 "api_url": f"https://{self._host}/index.php?page=admin_api&action=add",
@@ -97,17 +138,17 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     async def async_step_reauth_confirm(self, user_input=None):
         errors = {}
+        entry = self._get_reauth_entry()
+        ip_version = entry.options.get(CONF_IP_VERSION, DEFAULT_IP_VERSION)
         if user_input is not None:
-            if error := await self._validate_key(user_input[CONF_API_KEY]):
+            ip_version = user_input.get(CONF_IP_VERSION, ip_version)
+            if error := await self._validate_key(user_input[CONF_API_KEY], ip_version):
                 errors["base"] = error
             else:
-                return self.async_update_reload_and_abort(
-                    self._get_reauth_entry(),
-                    data_updates={CONF_API_KEY: user_input[CONF_API_KEY].strip()},
-                )
+                return self._update_credentials(entry, user_input[CONF_API_KEY], ip_version)
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=KEY_SCHEMA,
+            data_schema=key_schema(ip_version),
             errors=errors,
             description_placeholders={"host": self._host},
         )
@@ -117,23 +158,32 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         entry = self._get_reconfigure_entry()
         self._host = entry.data[CONF_HOST]
         errors = {}
+        ip_version = entry.options.get(CONF_IP_VERSION, DEFAULT_IP_VERSION)
         if user_input is not None:
-            if error := await self._validate_key(user_input[CONF_API_KEY]):
+            ip_version = user_input.get(CONF_IP_VERSION, ip_version)
+            if error := await self._validate_key(user_input[CONF_API_KEY], ip_version):
                 errors["base"] = error
             else:
-                return self.async_update_reload_and_abort(
-                    entry,
-                    data_updates={CONF_API_KEY: user_input[CONF_API_KEY].strip()},
-                )
+                return self._update_credentials(entry, user_input[CONF_API_KEY], ip_version)
         return self.async_show_form(
             step_id="reconfigure",
-            data_schema=KEY_SCHEMA,
+            data_schema=key_schema(ip_version),
             errors=errors,
             description_placeholders={
                 "host": self._host,
                 "api_url": f"https://{self._host}/index.php?page=admin_api&action=add",
             },
         )
+
+    def _update_credentials(self, entry, api_key, ip_version):
+        updates = {
+            "data_updates": {CONF_API_KEY: api_key.strip()},
+            "options": {**entry.options, CONF_IP_VERSION: ip_version},
+        }
+        # A loaded entry's update listener already schedules its reload.
+        if entry.update_listeners and hasattr(self, "async_update_and_abort"):
+            return self.async_update_and_abort(entry, **updates)
+        return self.async_update_reload_and_abort(entry, **updates)
 
     @staticmethod
     def async_get_options_flow(config_entry):
@@ -154,6 +204,10 @@ class KeyHelpOptionsFlow(config_entries.OptionsFlow):
                         CONF_INTERVAL,
                         default=self.config_entry.options.get(CONF_INTERVAL, DEFAULT_INTERVAL),
                     ): interval_minutes,
+                    vol.Required(
+                        CONF_IP_VERSION,
+                        default=self.config_entry.options.get(CONF_IP_VERSION, DEFAULT_IP_VERSION),
+                    ): IP_SELECTOR,
                 }
             ),
         )

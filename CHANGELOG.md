@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.1.3
+
+- RAM und Festplattenwerte standardmäßig in GB; Festplattenbelegung mit zwei Nachkommastellen.
+- Laufzeit als Tage, Stunden und Minuten, mit numerischem Sekundenwert als Attribut.
+- Vorhandene Standard-Speichereinheiten werden angepasst, ausdrücklich gewählte Einheiten bleiben erhalten.
+- Pro Server auswählbar: Automatisch, nur IPv4 oder nur IPv6; auch bei Einrichtung und erneuter Anmeldung.
+- Die Auswahl verhindert IPv4-Verbindungen bei ausschließlich für IPv6 freigegebenen API-Keys.
+
 ## 0.1.2
 
 - Backupgeräte werden vorab angelegten Servergeräten über deren Geräte-ID zugeordnet.

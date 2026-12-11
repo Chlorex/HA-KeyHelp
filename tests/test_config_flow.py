@@ -1,14 +1,66 @@
 """Validate the user-facing setup and options."""
 
+import socket
 from unittest.mock import AsyncMock, patch
 
 import pytest
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.keyhelp.api import AccessDenied, CertificateError, InvalidAuth, KeyHelpError
 from custom_components.keyhelp.const import DOMAIN
+
+
+@pytest.mark.parametrize(
+    ("source", "expected_family"),
+    [
+        (config_entries.SOURCE_USER, socket.AF_INET6),
+        (config_entries.SOURCE_REAUTH, socket.AF_INET6),
+        (config_entries.SOURCE_RECONFIGURE, socket.AF_INET6),
+    ],
+)
+async def test_ipv6_selection_used_for_validation_and_saved(
+    hass, aioclient_mock, server_data, source, expected_family
+):
+    aioclient_mock.get("https://panel.example.com/api/v2/server", json=server_data)
+    aioclient_mock.get("https://panel.example.com/api/v2/backups/operations", json=[])
+    entry = None
+    context = {"source": source}
+    if source != config_entries.SOURCE_USER:
+        entry = MockConfigEntry(
+            domain=DOMAIN,
+            unique_id="panel.example.com",
+            data={"host": "panel.example.com", "api_key": "OLD"},
+            options={"scan_interval": 12},
+        )
+        entry.add_to_hass(hass)
+        context["entry_id"] = entry.entry_id
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context=context, data=entry.data if source == config_entries.SOURCE_REAUTH else None
+    )
+    if source == config_entries.SOURCE_USER:
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {"host": "panel.example.com"}
+        )
+    with (
+        patch(
+            "custom_components.keyhelp.config_flow.async_get_clientsession",
+            wraps=async_get_clientsession,
+        ) as get_session,
+        patch("custom_components.keyhelp.async_setup_entry", new=AsyncMock(return_value=True)),
+        patch("homeassistant.config_entries.ConfigEntries.async_reload", return_value=True),
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {"api_key": "NEW", "ip_version": "ipv6"}
+        )
+        await hass.async_block_till_done()
+    get_session.assert_called_once_with(hass, family=expected_family)
+    saved = result["result"] if entry is None else entry
+    assert saved.options["ip_version"] == "ipv6"
+    if entry:
+        assert saved.options["scan_interval"] == 12
 
 
 async def test_add_two_hubs_with_overlapping_flows(hass, aioclient_mock, server_data):
@@ -175,7 +227,7 @@ async def test_options(hass, minutes):
         result["flow_id"], {"scan_interval": minutes}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["data"] == {"scan_interval": minutes}
+    assert result["data"] == {"scan_interval": minutes, "ip_version": "auto"}
 
 
 async def test_reauth(hass):

@@ -13,21 +13,33 @@
         "title": "API key",
         "description": "Server: **{host}**. This API key is saved only for this server.\n\nEnable the API in KeyHelp under Configuration → API. [Create an API key]({api_url}), allow read access to server information and backup operations, and permit the outgoing IP address of Home Assistant. Then enter the API key.",
         "data": {
-          "api_key": "API key"
+          "api_key": "API key",
+          "ip_version": "Connect using"
+        },
+        "data_description": {
+          "ip_version": "For an IPv6-only allowlist select Only IPv6; likewise for IPv4. Automatic can use either protocol."
         }
       },
       "reauth_confirm": {
         "title": "Replace API key",
         "description": "Replace only the API key for **{host}**. Other servers remain unchanged. Use Add hub to configure another server.",
         "data": {
-          "api_key": "API key"
+          "api_key": "API key",
+          "ip_version": "Connect using"
+        },
+        "data_description": {
+          "ip_version": "For an IPv6-only allowlist select Only IPv6; likewise for IPv4. Automatic can use either protocol."
         }
       },
       "reconfigure": {
         "title": "Change server API key",
         "description": "Change only the API key for **{host}**. [Create an API key]({api_url}). Other servers remain unchanged. Use Add hub to configure another server.",
         "data": {
-          "api_key": "API key"
+          "api_key": "API key",
+          "ip_version": "Connect using"
+        },
+        "data_description": {
+          "ip_version": "For an IPv6-only allowlist select Only IPv6; likewise for IPv4. Automatic can use either protocol."
         }
       }
     },
@@ -49,7 +61,11 @@
       "init": {
         "title": "Updates",
         "data": {
-          "scan_interval": "Polling interval (minutes, 1–60)"
+          "scan_interval": "Polling interval (minutes, 1–60)",
+          "ip_version": "Connect using"
+        },
+        "data_description": {
+          "ip_version": "Match the IP allowlist of this server API key."
         }
       }
     }
@@ -108,6 +124,15 @@
     "binary_sensor": {
       "problem": {
         "name": "Latest completed backup problem"
+      }
+    }
+  },
+  "selector": {
+    "ip_version": {
+      "options": {
+        "auto": "Automatic",
+        "ipv4": "Only IPv4",
+        "ipv6": "Only IPv6"
       }
     }
   }

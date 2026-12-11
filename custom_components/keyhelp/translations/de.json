@@ -13,21 +13,33 @@
         "title": "API-Key",
         "description": "Server: **{host}**. Dieser API-Key wird ausschließlich für diesen Server gespeichert.\n\nAktiviere die API in KeyHelp unter Konfiguration → API. [API-Key anlegen]({api_url}), lesenden Zugriff auf Server und Backupvorgänge erlauben und die ausgehende IP-Adresse von Home Assistant freigeben. Trage anschließend den API-Key ein.",
         "data": {
-          "api_key": "API-Key"
+          "api_key": "API-Key",
+          "ip_version": "Verbindung über"
+        },
+        "data_description": {
+          "ip_version": "Bei einer IP-Freigabe nur für IPv6 „Nur IPv6“ wählen; entsprechend bei IPv4. Automatisch kann beide Protokolle nutzen."
         }
       },
       "reauth_confirm": {
         "title": "API-Key erneuern",
         "description": "Erneuere ausschließlich den API-Key für **{host}**. Andere Server bleiben unverändert. Einen weiteren Server über „Hub hinzufügen“ einrichten.",
         "data": {
-          "api_key": "API-Key"
+          "api_key": "API-Key",
+          "ip_version": "Verbindung über"
+        },
+        "data_description": {
+          "ip_version": "Bei einer IP-Freigabe nur für IPv6 „Nur IPv6“ wählen; entsprechend bei IPv4. Automatisch kann beide Protokolle nutzen."
         }
       },
       "reconfigure": {
         "title": "API-Key für Server ändern",
         "description": "Ändere ausschließlich den API-Key für **{host}**. [API-Key anlegen]({api_url}). Andere Server bleiben unverändert. Einen weiteren Server über „Hub hinzufügen“ einrichten.",
         "data": {
-          "api_key": "API-Key"
+          "api_key": "API-Key",
+          "ip_version": "Verbindung über"
+        },
+        "data_description": {
+          "ip_version": "Bei einer IP-Freigabe nur für IPv6 „Nur IPv6“ wählen; entsprechend bei IPv4. Automatisch kann beide Protokolle nutzen."
         }
       }
     },
@@ -49,7 +61,11 @@
       "init": {
         "title": "Aktualisierung",
         "data": {
-          "scan_interval": "Abfrageintervall (Minuten, 1–60)"
+          "scan_interval": "Abfrageintervall (Minuten, 1–60)",
+          "ip_version": "Verbindung über"
+        },
+        "data_description": {
+          "ip_version": "Passend zur IP-Freigabe des API-Keys wählen."
         }
       }
     }
@@ -108,6 +124,15 @@
     "binary_sensor": {
       "problem": {
         "name": "Letzte abgeschlossene Sicherung problematisch"
+      }
+    }
+  },
+  "selector": {
+    "ip_version": {
+      "options": {
+        "auto": "Automatisch",
+        "ipv4": "Nur IPv4",
+        "ipv6": "Nur IPv6"
       }
     }
   }

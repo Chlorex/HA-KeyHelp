@@ -70,6 +70,29 @@ Die CPU-Anzeige ist die KeyHelp-Last der letzten Minute relativ zur Kernzahl,
 keine direkt gemessene CPU-Auslastung. Festplattenwerte betreffen das primäre Dateisystem.
 Zeitpunkte werden von Home Assistant in der eingestellten Zeitzone angezeigt.
 
+Speicherwerte für RAM und Festplatten werden standardmäßig in **GB** angezeigt
+(1 GB = 1.000.000.000 Bytes), mit zwei Nachkommastellen. Die prozentuale
+Festplattenbelegung verwendet ebenfalls zwei Nachkommastellen in der Anzeige;
+intern bleiben die Messwerte ungerundet. Bereits selbst gewählte Anzeigeeinheiten
+bleiben erhalten. Die Laufzeit erscheint als **Tage, Stunden, Minuten**, z. B.
+`12 d 3 h 45 min`; der numerische Sekundenwert bleibt im Attribut `uptime_seconds`
+für Automationen verfügbar.
+
+### IP-Freigaben und IPv4/IPv6
+
+Bei der Einrichtung, erneuten Anmeldung und unter **Konfigurieren** kann jeder
+Server auf **Automatisch**, **Nur IPv4** oder **Nur IPv6** eingestellt werden.
+Standard bleibt Automatisch. Ist ein API-Key ausschließlich für die ausgehende
+IPv6-Adresse von Home Assistant freigegeben, **Nur IPv6** auswählen. Das gilt
+auch für die Prüfung des Keys während der Einrichtung. Die Domain bleibt für
+HTTPS und Zertifikatsprüfung erhalten; es wird kein unverschlüsselter IP-Aufruf
+verwendet. Ohne funktionierende IPv6-Verbindung scheitert die Verbindung bei
+dieser Auswahl, anstatt auf IPv4 auszuweichen.
+
+KeyHelp kann auch eine nicht freigegebene Quell-IP mit **HTTP 401** beantworten.
+Die Freigabe muss zur tatsächlich vom Server gesehenen ausgehenden Adresse von
+Home Assistant passen, einschließlich möglicher wechselnder IPv6-Adressen.
+
 Backupgeräte werden anhand der Repository-ID aus allen gelieferten Vorgängen
 automatisch angelegt, auch wenn sie erst später auftauchen. Nur Vorgänge vom Typ
 `backup` fließen in die Sicherungssensoren ein. Namen von Repositorys werden durch

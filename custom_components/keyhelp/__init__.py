@@ -9,7 +9,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import KeyHelpClient
-from .const import DOMAIN, PLATFORMS
+from .const import CONF_IP_VERSION, DEFAULT_IP_VERSION, DOMAIN, IP_FAMILIES, PLATFORMS
 from .coordinator import KeyHelpCoordinator
 
 
@@ -25,7 +25,11 @@ class KeyHelpData:
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up both coordinators, including when one endpoint is unavailable."""
     client = KeyHelpClient(
-        async_get_clientsession(hass), entry.data[CONF_HOST], entry.data[CONF_API_KEY]
+        async_get_clientsession(
+            hass, family=IP_FAMILIES[entry.options.get(CONF_IP_VERSION, DEFAULT_IP_VERSION)]
+        ),
+        entry.data[CONF_HOST],
+        entry.data[CONF_API_KEY],
     )
     server = KeyHelpCoordinator(hass, entry, client)
     backups = KeyHelpCoordinator(hass, entry, client, backups=True)
