@@ -1,12 +1,14 @@
 {
   "domain": "keyhelp",
   "name": "KeyHelp",
-  "codeowners": ["@Chlorex"],
+  "codeowners": [
+    "@Chlorex"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/Chlorex/HA-KeyHelp",
   "integration_type": "hub",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/Chlorex/HA-KeyHelp/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

@@ -41,6 +41,14 @@ starten und die Integration wie oben hinzufügen.
    Home-Assistant-Konfiguration gespeichert und nicht in Logs ausgegeben.
 
 Jede Domain kann einmal eingerichtet werden; mehrere Server sind möglich.
+Für jeden weiteren Server auf der KeyHelp-Integrationsseite **Hub hinzufügen** wählen
+und dessen eigene Domain sowie dessen eigenen API-Key eintragen. Jeder Hub ist ein
+separater Konfigurationseintrag mit eigenen Zugangsdaten. Die Backupgeräte eines
+Servers verwenden den Key ihres übergeordneten Server-Hubs.
+Zum Ändern eines vorhandenen Keys im Menü des betreffenden Servereintrags
+**Neu konfigurieren** wählen. Der Dialog nennt die zugehörige Domain und ändert
+ausschließlich diesen Server. Bereits versehentlich ersetzte Keys dort erneut eintragen;
+der ursprüngliche Key lässt sich nicht automatisch wiederherstellen.
 Bei einem ungültig gewordenen Key fordert Home Assistant zur erneuten Anmeldung auf.
 Bei einem Domainwechsel die Integration entfernen und unter der neuen Domain hinzufügen.
 

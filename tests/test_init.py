@@ -10,6 +10,45 @@ from custom_components.keyhelp.api import KeyHelpError
 from custom_components.keyhelp.const import DOMAIN
 
 
+async def test_two_servers_keep_request_keys_after_reload(hass, aioclient_mock, server_data):
+    """Use the real client and shared HA session, including identical repository IDs."""
+    entries = []
+    for host, key in [("one.example.com", "KEY_ONE"), ("two.example.com", "KEY_TWO")]:
+        aioclient_mock.get(f"https://{host}/api/v2/server", json=server_data)
+        aioclient_mock.get(
+            f"https://{host}/api/v2/backups/operations",
+            json=[
+                {
+                    "id_repository": 3,
+                    "type": "backup",
+                    "state": "processing",
+                    "started_at": "2026-12-01T10:00:00Z",
+                },
+            ],
+        )
+        entry = MockConfigEntry(
+            domain=DOMAIN, unique_id=host, title=host, data={"host": host, "api_key": key}
+        )
+        entry.add_to_hass(hass)
+        entries.append(entry)
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+
+    assert entries[0].runtime_data.server.client is not entries[1].runtime_data.server.client
+    assert len(hass.states.async_all()) == 34
+    # Poll the first server again after adding the second, then reload the second.
+    await entries[0].runtime_data.server.async_refresh()
+    await entries[0].runtime_data.backups.async_refresh()
+    assert await hass.config_entries.async_reload(entries[1].entry_id)
+    await hass.async_block_till_done()
+    await entries[0].runtime_data.server.async_refresh()
+    expected = {"one.example.com": "KEY_ONE", "two.example.com": "KEY_TWO"}
+    for _, url, _, headers in aioclient_mock.mock_calls:
+        assert headers["X-API-Key"] == expected[url.host]
+    assert entries[0].data["api_key"] == "KEY_ONE"
+    assert entries[1].data["api_key"] == "KEY_TWO"
+
+
 async def test_setup_discovery_and_isolation(hass, server_data, backup_data):
     entry = MockConfigEntry(
         domain=DOMAIN,

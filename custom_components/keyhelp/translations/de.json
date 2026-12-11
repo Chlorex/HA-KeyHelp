@@ -4,21 +4,28 @@
     "step": {
       "user": {
         "title": "KeyHelp",
-        "description": "Gib die Domain deines KeyHelp-Panels ein (HTTPS).",
+        "description": "Füge einen weiteren KeyHelp-Server mit seiner eigenen Domain hinzu. Jeder Server erhält einen eigenen API-Key.",
         "data": {
           "host": "Domain"
         }
       },
       "credentials": {
         "title": "API-Key",
-        "description": "Aktiviere die API in KeyHelp unter Konfiguration → API. [API-Key anlegen]({api_url}), lesenden Zugriff auf Server und Backupvorgänge erlauben und die ausgehende IP-Adresse von Home Assistant freigeben. Trage anschließend den API-Key ein.",
+        "description": "Server: **{host}**. Dieser API-Key wird ausschließlich für diesen Server gespeichert.\n\nAktiviere die API in KeyHelp unter Konfiguration → API. [API-Key anlegen]({api_url}), lesenden Zugriff auf Server und Backupvorgänge erlauben und die ausgehende IP-Adresse von Home Assistant freigeben. Trage anschließend den API-Key ein.",
         "data": {
           "api_key": "API-Key"
         }
       },
       "reauth_confirm": {
         "title": "API-Key erneuern",
-        "description": "Trage einen gültigen Key mit Zugriff auf Server und Backupvorgänge ein.",
+        "description": "Erneuere ausschließlich den API-Key für **{host}**. Andere Server bleiben unverändert. Einen weiteren Server über „Hub hinzufügen“ einrichten.",
+        "data": {
+          "api_key": "API-Key"
+        }
+      },
+      "reconfigure": {
+        "title": "API-Key für Server ändern",
+        "description": "Ändere ausschließlich den API-Key für **{host}**. [API-Key anlegen]({api_url}). Andere Server bleiben unverändert. Einen weiteren Server über „Hub hinzufügen“ einrichten.",
         "data": {
           "api_key": "API-Key"
         }
@@ -33,7 +40,8 @@
     },
     "abort": {
       "already_configured": "Diese Domain ist bereits eingerichtet.",
-      "reauth_successful": "API-Key aktualisiert."
+      "reauth_successful": "API-Key aktualisiert.",
+      "reconfigure_successful": "API-Key dieses Servers aktualisiert."
     }
   },
   "options": {

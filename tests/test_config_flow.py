@@ -11,6 +11,74 @@ from custom_components.keyhelp.api import AccessDenied, CertificateError, Invali
 from custom_components.keyhelp.const import DOMAIN
 
 
+async def test_add_two_hubs_with_overlapping_flows(hass, aioclient_mock, server_data):
+    """The Add hub user flow must create a new entry, even with an entry context."""
+    first = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    first = await hass.config_entries.flow.async_configure(
+        first["flow_id"], {"host": "one.example.com"}
+    )
+    second = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    second = await hass.config_entries.flow.async_configure(
+        second["flow_id"], {"host": "two.example.com"}
+    )
+    assert first["description_placeholders"]["host"] == "one.example.com"
+    assert second["description_placeholders"]["host"] == "two.example.com"
+    for host in ("one.example.com", "two.example.com"):
+        aioclient_mock.get(f"https://{host}/api/v2/server", json=server_data)
+        aioclient_mock.get(f"https://{host}/api/v2/backups/operations", json=[])
+    with patch("custom_components.keyhelp.async_setup_entry", new=AsyncMock(return_value=True)):
+        first = await hass.config_entries.flow.async_configure(
+            first["flow_id"], {"api_key": "KEY_ONE"}
+        )
+        second = await hass.config_entries.flow.async_configure(
+            second["flow_id"], {"api_key": "KEY_TWO"}
+        )
+        await hass.async_block_till_done()
+    first_entry, second_entry = first["result"], second["result"]
+    assert first_entry.entry_id != second_entry.entry_id
+    assert first_entry.data == {"host": "one.example.com", "api_key": "KEY_ONE"}
+    assert second_entry.data == {"host": "two.example.com", "api_key": "KEY_TWO"}
+    assert len(hass.config_entries.async_entries(DOMAIN)) == 2
+    expected = {"one.example.com": "KEY_ONE", "two.example.com": "KEY_TWO"}
+    for _, url, _, headers in aioclient_mock.mock_calls:
+        assert headers["X-API-Key"] == expected[url.host]
+
+
+@pytest.mark.parametrize(
+    "source", [config_entries.SOURCE_REAUTH, config_entries.SOURCE_RECONFIGURE]
+)
+async def test_key_change_affects_only_selected_server(hass, aioclient_mock, server_data, source):
+    entries = []
+    for host, key in [("one.example.com", "KEY_ONE"), ("two.example.com", "KEY_TWO")]:
+        entry = MockConfigEntry(domain=DOMAIN, unique_id=host, data={"host": host, "api_key": key})
+        entry.add_to_hass(hass)
+        entries.append(entry)
+    context = {"source": source, "entry_id": entries[1].entry_id}
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context=context,
+        data=entries[1].data if source == config_entries.SOURCE_REAUTH else None,
+    )
+    assert result["description_placeholders"]["host"] == "two.example.com"
+    aioclient_mock.get("https://two.example.com/api/v2/server", json=server_data)
+    aioclient_mock.get("https://two.example.com/api/v2/backups/operations", json=[])
+    with patch("homeassistant.config_entries.ConfigEntries.async_reload", return_value=True):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {"api_key": "KEY_TWO_NEW"}
+        )
+    assert result["type"] is FlowResultType.ABORT
+    assert entries[0].data == {"host": "one.example.com", "api_key": "KEY_ONE"}
+    assert entries[1].data == {"host": "two.example.com", "api_key": "KEY_TWO_NEW"}
+    assert all(
+        url.host == "two.example.com" and headers["X-API-Key"] == "KEY_TWO_NEW"
+        for _, url, _, headers in aioclient_mock.mock_calls
+    )
+
+
 @pytest.mark.parametrize("value", [0, 61, 1.5, True, "invalid"])
 def test_invalid_interval(value):
     import voluptuous as vol

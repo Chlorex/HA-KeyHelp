@@ -85,12 +85,14 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             data_schema=KEY_SCHEMA,
             errors=errors,
             description_placeholders={
-                "api_url": f"https://{self._host}/index.php?page=admin_api&action=add"
+                "api_url": f"https://{self._host}/index.php?page=admin_api&action=add",
+                "host": self._host,
             },
         )
 
     async def async_step_reauth(self, entry_data):
-        self._host = entry_data[CONF_HOST]
+        # Bind credential updates to the entry selected by Home Assistant.
+        self._host = self._get_reauth_entry().data[CONF_HOST]
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(self, user_input=None):
@@ -103,7 +105,35 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     self._get_reauth_entry(),
                     data_updates={CONF_API_KEY: user_input[CONF_API_KEY].strip()},
                 )
-        return self.async_show_form(step_id="reauth_confirm", data_schema=KEY_SCHEMA, errors=errors)
+        return self.async_show_form(
+            step_id="reauth_confirm",
+            data_schema=KEY_SCHEMA,
+            errors=errors,
+            description_placeholders={"host": self._host},
+        )
+
+    async def async_step_reconfigure(self, user_input=None):
+        """Change only the API key of the selected server entry."""
+        entry = self._get_reconfigure_entry()
+        self._host = entry.data[CONF_HOST]
+        errors = {}
+        if user_input is not None:
+            if error := await self._validate_key(user_input[CONF_API_KEY]):
+                errors["base"] = error
+            else:
+                return self.async_update_reload_and_abort(
+                    entry,
+                    data_updates={CONF_API_KEY: user_input[CONF_API_KEY].strip()},
+                )
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=KEY_SCHEMA,
+            errors=errors,
+            description_placeholders={
+                "host": self._host,
+                "api_url": f"https://{self._host}/index.php?page=admin_api&action=add",
+            },
+        )
 
     @staticmethod
     def async_get_options_flow(config_entry):

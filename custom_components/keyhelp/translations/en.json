@@ -4,21 +4,28 @@
     "step": {
       "user": {
         "title": "KeyHelp",
-        "description": "Enter your KeyHelp panel domain (HTTPS).",
+        "description": "Add a KeyHelp server using its own domain. Each server has its own API key.",
         "data": {
           "host": "Domain"
         }
       },
       "credentials": {
         "title": "API key",
-        "description": "Enable the API in KeyHelp under Configuration → API. [Create an API key]({api_url}), allow read access to server information and backup operations, and permit the outgoing IP address of Home Assistant. Then enter the API key.",
+        "description": "Server: **{host}**. This API key is saved only for this server.\n\nEnable the API in KeyHelp under Configuration → API. [Create an API key]({api_url}), allow read access to server information and backup operations, and permit the outgoing IP address of Home Assistant. Then enter the API key.",
         "data": {
           "api_key": "API key"
         }
       },
       "reauth_confirm": {
         "title": "Replace API key",
-        "description": "Enter a valid key with access to server information and backup operations.",
+        "description": "Replace only the API key for **{host}**. Other servers remain unchanged. Use Add hub to configure another server.",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change server API key",
+        "description": "Change only the API key for **{host}**. [Create an API key]({api_url}). Other servers remain unchanged. Use Add hub to configure another server.",
         "data": {
           "api_key": "API key"
         }
@@ -33,7 +40,8 @@
     },
     "abort": {
       "already_configured": "This domain is already configured.",
-      "reauth_successful": "API key updated."
+      "reauth_successful": "API key updated.",
+      "reconfigure_successful": "API key updated for this server."
     }
   },
   "options": {
