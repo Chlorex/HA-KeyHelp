@@ -190,6 +190,7 @@ async def test_removal_all_objects_and_restoration_preserves_other_hub(hass, aio
     assert aioclient_mock.call_count == 0
     devices = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
     assert len(devices) == 1  # Root hub remains; object devices are removed.
+    aioclient_mock.get(BASE + "emails", json=payload)
     hass.config_entries.async_update_entry(
         entry, options={"categories": ["emails"], "sensor_types": {"emails": ["size"]}}
     )
