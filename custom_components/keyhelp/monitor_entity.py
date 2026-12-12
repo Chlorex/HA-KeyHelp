@@ -59,7 +59,9 @@ class MonitorEntity(CoordinatorEntity):
                     obj.get(key)
                     for key in (
                         "domain_utf8",
+                        "domain",
                         "email_utf8",
+                        "email",
                         "username",
                         "name",
                         "database_name",
@@ -82,7 +84,9 @@ class MonitorEntity(CoordinatorEntity):
             identifiers={(DOMAIN, identifier)},
             name=name,
             manufacturer="Keyweb",
-            model=CATEGORIES[category][1],
+            model="KeyHelp"
+            if identifier == host
+            else ("Backup repository" if category == "backups" else CATEGORIES[category][1]),
             **link,
         )
 

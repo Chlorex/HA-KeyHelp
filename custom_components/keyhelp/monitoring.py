@@ -1,5 +1,6 @@
 """Read collection data and materialize safe monitoring fields only."""
 
+import asyncio
 import hashlib
 
 from .api import KeyHelpError
@@ -72,16 +73,16 @@ async def fetch_category(client, category, *, details=True):
     raw = await client.get_monitoring(endpoint)
     if not isinstance(raw, list) or not all(isinstance(item, dict) for item in raw):
         raise KeyHelpError("Invalid collection response")
-    result = {}
     schema = category
-    for item in raw:
+
+    async def load_item(item):
         identity = item.get("id")
         if category == "fail2ban":
             identity = hashlib.sha256(f"{item.get('ip')}|{item.get('jail')}".encode()).hexdigest()[
                 :20
             ]
         if isinstance(identity, bool) or not isinstance(identity, (int, str)):
-            continue
+            return None
         data = safe_object(item, schema)
         if details and category == "clients" and isinstance(identity, int):
             for extra, suffix in (("stats", "stats"), ("traffic", "traffic")):
@@ -106,8 +107,10 @@ async def fetch_category(client, category, *, details=True):
                 data["dns"] = safe_object(dns, "dns")
             except KeyHelpError as err:
                 client.report_detail_failure(f"dns/{identity}", err)
-        result[str(identity)] = data
-    return result
+        return str(identity), data
+
+    items = await asyncio.gather(*(load_item(item) for item in raw))
+    return dict(item for item in items if item is not None)
 
 
 def readings(category, data):
