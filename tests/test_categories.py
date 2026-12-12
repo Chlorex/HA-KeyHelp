@@ -77,6 +77,38 @@ async def test_defaults_all_and_validation_only_selected(hass, aioclient_mock):
     assert [url.path for _, url, _, _ in aioclient_mock.mock_calls] == ["/api/v2/emails"]
 
 
+@pytest.mark.parametrize("categories", [[], list(CATEGORIES)])
+async def test_new_hub_default_all_or_empty_end_to_end(
+    hass, aioclient_mock, server_data, categories
+):
+    expected = set()
+    for category in categories:
+        endpoint = CATEGORIES[category][2] or (
+            "server" if category == "server" else "backups/operations"
+        )
+        expected.add("/api/v2/" + endpoint)
+        payload = (
+            server_data
+            if category == "server"
+            else ({"response": "pong"} if category == "ping" else [])
+        )
+        aioclient_mock.get(BASE + endpoint, json=payload)
+    result = await hass.config_entries.flow.async_init(
+        "keyhelp", context={"source": config_entries.SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"host": "panel.example.com"}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"api_key": "KEY", "categories": categories}
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert set(result["result"].runtime_data.categories) == set(categories)
+    assert {url.path for _, url, _, _ in aioclient_mock.mock_calls} == expected
+    assert aioclient_mock.call_count == len(expected) * 2
+
+
 async def test_disable_and_reenable_preserves_manual_disables(hass, aioclient_mock):
     aioclient_mock.get(
         BASE + "emails",
