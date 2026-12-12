@@ -189,6 +189,14 @@ def test_secret_and_undocumented_fields_are_not_retained():
     )
 
 
+def test_generated_field_catalog_is_consistent():
+    import json
+    from pathlib import Path
+
+    source = Path(__file__).resolve().parents[1] / "custom_components/keyhelp/fields.json"
+    assert FIELDS == json.loads(source.read_text(encoding="utf-8"))
+
+
 @pytest.mark.parametrize(
     "category",
     [key for key in CATEGORIES if key not in ("server", "backups", "clients", "domains", "ping")],

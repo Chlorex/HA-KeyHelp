@@ -1,9 +1,7 @@
 """Monitoring categories and deterministic mapping of entities to categories."""
 
-import json
-from pathlib import Path
-
 from .const import DOMAIN
+from .fields import FIELDS  # noqa: F401
 
 CONF_CATEGORIES = "categories"
 CATEGORIES = {
@@ -27,7 +25,6 @@ CATEGORIES = {
     "fail2ban": ("Fail2Ban", "Fail2Ban", "fail2ban/banned-ips"),
 }
 LEGACY_CATEGORIES = ["server", "backups"]
-FIELDS = json.loads(Path(__file__).with_name("fields.json").read_text(encoding="utf-8"))
 
 
 def selected_categories(entry):

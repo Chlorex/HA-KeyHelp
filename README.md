@@ -30,6 +30,8 @@ Boolesche Zustände. Arrays erscheinen als Anzahl mit bereinigten Einträgen im
 Attribut `items`. Übersichten enthalten zusätzlich die Anzahl der Objekte.
 Neue Objekte werden während des Betriebs erkannt. Verschwundene Objekte oder
 fehlende Felder werden unverfügbar, statt alte Werte als aktuell auszugeben.
+Unbegrenzte Ressourcenlimits (`-1`) erhalten das Attribut `unlimited: true`;
+der numerische Zustand bleibt dabei unbekannt, statt einen negativen GB-Wert zu zeigen.
 
 Nur aktivierte Kategorien werden geprüft und regelmäßig geladen. Die Kategorie
 Kunden umfasst `/clients` sowie Statistiken und Traffic je Kunde. Domains und DNS
@@ -186,6 +188,8 @@ pytest --cov=custom_components.keyhelp
 ```
 
 Die CI prüft die Integration zusätzlich mit hassfest und der HACS-Validierung.
+Der Feldkatalog wird aus der Spezifikation erzeugt mit `python -m tools.build_catalog`;
+anschließend `ruff format custom_components/keyhelp/fields.py` ausführen.
 Die automatischen Tests verwenden nachgebildete API-Antworten. Ein Livebetrieb
 gegen einen echten KeyHelp-Server ist bisher **nicht verifiziert**.
 

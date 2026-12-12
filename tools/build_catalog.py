@@ -1,6 +1,7 @@
 """Build the reviewed monitoring field catalog and GET coverage from OpenAPI."""
 
 import json
+import pprint
 from pathlib import Path
 
 import yaml
@@ -100,6 +101,12 @@ def build():
     catalog["backups"]["operation_count"] = {"type": "integer"}
     (ROOT / "custom_components/keyhelp/fields.json").write_text(
         json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    (ROOT / "custom_components/keyhelp/fields.py").write_text(
+        '"""Generated safe field definitions; regenerate with tools.build_catalog."""\n\nFIELDS = '
+        + pprint.pformat(catalog, width=100, sort_dicts=True)
+        + "\n",
+        encoding="utf-8",
     )
     rows = [
         "# GET-Abdeckung (OpenAPI 2.15)",
