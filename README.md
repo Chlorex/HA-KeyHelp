@@ -63,7 +63,7 @@ Die Integration liest ausschließlich Daten und löst keine Aktionen auf dem Ser
 ## Installation
 
 Voraussetzung: Home Assistant ab **2026.3.0**, ein per HTTPS erreichbarer KeyHelp-Server
-und ein API-Key mit Leseberechtigung für Serverinformationen und Backupvorgänge.
+und ein API-Key mit Leseberechtigung für die ausgewählten Monitoring-Kategorien.
 
 ### HACS
 
@@ -88,11 +88,14 @@ starten und die Integration wie oben hinzufügen.
 2. Im nächsten Fenster dem automatisch erzeugten Link folgen:
    `https://panel.example.com/index.php?page=admin_api&action=add`.
 3. In KeyHelp als Administrator die API unter **Konfiguration → API** aktivieren
-   und einen API-Key anlegen. Lesenden Zugriff auf `/server` und
-   `/backups/operations` erlauben. Die ausgehende IP-Adresse von Home Assistant
+   und einen API-Key anlegen. Lesenden Zugriff auf die ausgewählten Kategorien
+   erlauben; für Server und Backups sind dies `/server` und `/backups/operations`.
+   Die ausgehende IP-Adresse von Home Assistant
    freigeben; bei NAT ist dies normalerweise die öffentliche IP des Anschlusses.
-4. Den API-Key im Einrichtungsdialog eintragen. Beide Endpunkte werden vor dem
-   Speichern geprüft. Der Key wird als vertrauliche Zugangsinformation in der
+4. Den API-Key im Einrichtungsdialog eintragen und die Kategorien auswählen.
+   Nur deren Hauptendpunkte werden vor dem Speichern geprüft; die Detailabfragen
+   je Kunde und Domain folgen im regulären Abruf. Bei leerer Auswahl entfällt die
+   API-Prüfung. Der Key wird als vertrauliche Zugangsinformation in der
    Home-Assistant-Konfiguration gespeichert und nicht in Logs ausgegeben.
 
 Jede Domain kann einmal eingerichtet werden; mehrere Server sind möglich.
