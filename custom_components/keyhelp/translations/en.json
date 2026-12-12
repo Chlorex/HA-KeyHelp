@@ -15,10 +15,12 @@
         "data": {
           "api_key": "API key",
           "ip_version": "Connect using",
-          "categories": "API categories"
+          "categories": "API categories",
+          "edit_sensors": "Select individual sensor types"
         },
         "data_description": {
-          "ip_version": "For an IPv6-only allowlist select Only IPv6; likewise for IPv4. Automatic can use either protocol."
+          "ip_version": "For an IPv6-only allowlist select Only IPv6; likewise for IPv4. Automatic can use either protocol.",
+          "edit_sensors": "Optional: after submitting, open categories and select sensor types for all objects of this hub. Only Save selection applies the changes."
         }
       },
       "reauth_confirm": {
@@ -42,6 +44,125 @@
         "data_description": {
           "ip_version": "For an IPv6-only allowlist select Only IPv6; likewise for IPv4. Automatic can use either protocol."
         }
+      },
+      "sensor_categories": {
+        "title": "Select sensor types",
+        "description": "Open a category and select sensor types for all objects of this hub. Categories you do not edit keep their selection. Choose Save selection to finish. Deselected entities are removed.",
+        "menu_options": {
+          "select_server": "Server and system",
+          "select_ping": "API availability",
+          "select_admins": "Administrators",
+          "select_clients": "Clients, statistics and traffic",
+          "select_hosting_plans": "Hosting plans",
+          "select_domains": "Domains and DNS",
+          "select_certificates": "Certificates",
+          "select_emails": "Email accounts",
+          "select_databases": "Databases",
+          "select_ftp_users": "FTP users",
+          "select_scheduled_tasks": "Scheduled tasks",
+          "select_directory_protections": "Directory protections",
+          "select_backups": "Backup operations",
+          "select_fail2ban": "Fail2Ban",
+          "finish": "Save selection"
+        }
+      },
+      "select_server": {
+        "title": "Server and system",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_ping": {
+        "title": "API availability",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_admins": {
+        "title": "Administrators",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_clients": {
+        "title": "Clients, statistics and traffic",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_hosting_plans": {
+        "title": "Hosting plans",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_domains": {
+        "title": "Domains and DNS",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_certificates": {
+        "title": "Certificates",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_emails": {
+        "title": "Email accounts",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_databases": {
+        "title": "Databases",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_ftp_users": {
+        "title": "FTP users",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_scheduled_tasks": {
+        "title": "Scheduled tasks",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_directory_protections": {
+        "title": "Directory protections",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_backups": {
+        "title": "Backup operations",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_fail2ban": {
+        "title": "Fail2Ban",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
       }
     },
     "error": {
@@ -64,12 +185,133 @@
         "data": {
           "scan_interval": "Polling interval (minutes, 1–60)",
           "ip_version": "Connect using",
-          "categories": "API categories"
+          "categories": "API categories",
+          "edit_sensors": "Select individual sensor types"
         },
         "data_description": {
-          "ip_version": "Match the IP allowlist of this server API key."
+          "ip_version": "Match the IP allowlist of this server API key.",
+          "edit_sensors": "Optional: after submitting, open categories and select sensor types for all objects of this hub. Only Save selection applies the changes."
         },
         "description": "Deselected categories are not polled. Their entities and unused object devices are automatically removed, including entries disabled by 0.2.0. Selecting a category again recreates them. Large changes are processed gradually."
+      },
+      "sensor_categories": {
+        "title": "Select sensor types",
+        "description": "Open a category and select sensor types for all objects of this hub. Categories you do not edit keep their selection. Choose Save selection to finish. Deselected entities are removed.",
+        "menu_options": {
+          "select_server": "Server and system",
+          "select_ping": "API availability",
+          "select_admins": "Administrators",
+          "select_clients": "Clients, statistics and traffic",
+          "select_hosting_plans": "Hosting plans",
+          "select_domains": "Domains and DNS",
+          "select_certificates": "Certificates",
+          "select_emails": "Email accounts",
+          "select_databases": "Databases",
+          "select_ftp_users": "FTP users",
+          "select_scheduled_tasks": "Scheduled tasks",
+          "select_directory_protections": "Directory protections",
+          "select_backups": "Backup operations",
+          "select_fail2ban": "Fail2Ban",
+          "finish": "Save selection"
+        }
+      },
+      "select_server": {
+        "title": "Server and system",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_ping": {
+        "title": "API availability",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_admins": {
+        "title": "Administrators",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_clients": {
+        "title": "Clients, statistics and traffic",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_hosting_plans": {
+        "title": "Hosting plans",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_domains": {
+        "title": "Domains and DNS",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_certificates": {
+        "title": "Certificates",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_emails": {
+        "title": "Email accounts",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_databases": {
+        "title": "Databases",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_ftp_users": {
+        "title": "FTP users",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_scheduled_tasks": {
+        "title": "Scheduled tasks",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_directory_protections": {
+        "title": "Directory protections",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_backups": {
+        "title": "Backup operations",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
+      },
+      "select_fail2ban": {
+        "title": "Fail2Ban",
+        "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
+        "data": {
+          "sensors": "Sensor types"
+        }
       }
     },
     "error": {
@@ -1171,6 +1413,409 @@
         "directory_protections": "Directory protections",
         "backups": "Backup operations",
         "fail2ban": "Fail2Ban"
+      }
+    },
+    "sensors_server": {
+      "options": {
+        "additional_php_interpreters": "Additional php interpreters",
+        "components.apache": "Components / apache",
+        "components.dovecot": "Components / dovecot",
+        "components.kernel": "Components / kernel",
+        "components.mariadb": "Components / mariadb",
+        "components.mysql": "Components / mysql",
+        "components.php": "Components / php",
+        "components.postfix": "Components / postfix",
+        "components.proftpd": "Components / proftpd",
+        "meta.api_docs": "Meta / api docs",
+        "meta.api_version": "API version",
+        "meta.hostname": "Hostname",
+        "meta.ip_addresses": "Meta / ip addresses",
+        "meta.keyhelp_pro": "Meta / keyhelp pro",
+        "meta.panel_build": "Meta / panel build",
+        "meta.panel_version": "KeyHelp version",
+        "meta.server_time": "Meta / server time",
+        "meta.uptime.days": "Meta / uptime / days",
+        "meta.uptime.hours": "Meta / uptime / hours",
+        "meta.uptime.minutes": "Meta / uptime / minutes",
+        "meta.uptime.seconds": "Meta / uptime / seconds",
+        "operating_system.architecture": "Operating system / architecture",
+        "operating_system.distribution": "Operating system / distribution",
+        "operating_system.end_of_life": "Operating system / end of life",
+        "operating_system.label": "Operating system",
+        "operating_system.updates.reboot_required": "Operating system / updates / reboot required",
+        "operating_system.updates.security_update_count": "Operating system / updates / security update count",
+        "operating_system.updates.update_count": "Operating system / updates / update count",
+        "operating_system.version": "Operating system / version",
+        "ports": "Ports",
+        "resources.admin_accounts": "Resources / admin accounts",
+        "resources.client_accounts": "Resources / client accounts",
+        "resources.consumed_disk_space": "Resources / consumed disk space",
+        "resources.databases": "Resources / databases",
+        "resources.domains": "Resources / domains",
+        "resources.email_accounts": "Resources / email accounts",
+        "resources.email_addresses": "Resources / email addresses",
+        "resources.email_forwardings": "Resources / email forwardings",
+        "resources.ftp_users": "Resources / ftp users",
+        "resources.scheduled_tasks": "Resources / scheduled tasks",
+        "resources.subdomains": "Resources / subdomains",
+        "resources.traffic": "Resources / traffic",
+        "utilization.disk_space.free": "Utilization / disk space / free",
+        "utilization.disk_space.percent": "Disk usage",
+        "utilization.disk_space.total": "Disk total",
+        "utilization.disk_space.used": "Disk used",
+        "utilization.emails_in_queue": "Utilization / emails in queue",
+        "utilization.inodes.free": "Utilization / inodes / free",
+        "utilization.inodes.percent": "Utilization / inodes / percent",
+        "utilization.inodes.total": "Utilization / inodes / total",
+        "utilization.inodes.used": "Utilization / inodes / used",
+        "utilization.load.cpu_count": "Utilization / load / cpu count",
+        "utilization.load.level": "Utilization / load / level",
+        "utilization.load.minute_1": "Utilization / load / minute 1",
+        "utilization.load.minute_15": "Utilization / load / minute 15",
+        "utilization.load.minute_5": "Utilization / load / minute 5",
+        "utilization.load.percent": "CPU load",
+        "utilization.memory.free": "Utilization / memory / free",
+        "utilization.memory.percent": "Memory usage",
+        "utilization.memory.total": "Memory total",
+        "utilization.memory.used": "Memory used",
+        "utilization.process_count": "Utilization / process count",
+        "utilization.swap.free": "Utilization / swap / free",
+        "utilization.swap.percent": "Utilization / swap / percent",
+        "utilization.swap.total": "Utilization / swap / total",
+        "utilization.swap.used": "Utilization / swap / used",
+        "uptime": "Uptime",
+        "_ports.service": "Ports: service",
+        "_ports.port": "Ports: port number",
+        "_ports.protocol": "Ports: protocol",
+        "_ports.status": "Ports: status",
+        "_php.version": "PHP interpreters: version",
+        "_php.version_full": "PHP interpreters: full version"
+      }
+    },
+    "sensors_ping": {
+      "options": {
+        "response": "Response"
+      }
+    },
+    "sensors_admins": {
+      "options": {
+        "created_at": "Created at",
+        "email": "Email",
+        "id": "Id",
+        "is_main_admin": "Is main admin",
+        "language": "Language",
+        "username": "Username",
+        "count": "Administrators count"
+      }
+    },
+    "sensors_clients": {
+      "options": {
+        "created_at": "Created at",
+        "delete_on": "Delete on",
+        "document_root": "Document root",
+        "email": "Email",
+        "id": "Id",
+        "is_suspended": "Is suspended",
+        "language": "Language",
+        "permissions.applications": "Permissions / applications",
+        "permissions.backup": "Permissions / backup",
+        "permissions.certificate_management": "Permissions / certificate management",
+        "permissions.database_remote_access": "Permissions / database remote access",
+        "permissions.delete_main_domain": "Permissions / delete main domain",
+        "permissions.dns_editor": "Permissions / dns editor",
+        "permissions.domain_email": "Permissions / domain email",
+        "permissions.domain_security": "Permissions / domain security",
+        "permissions.email_catchall": "Permissions / email catchall",
+        "permissions.file_manager": "Permissions / file manager",
+        "permissions.ftp": "Permissions / ftp",
+        "permissions.panel_access": "Permissions / panel access",
+        "permissions.perl": "Permissions / perl",
+        "permissions.php": "Permissions / php",
+        "permissions.ssh": "Permissions / ssh",
+        "permissions.ssh_jail": "Permissions / ssh jail",
+        "permissions.update_contact_data": "Permissions / update contact data",
+        "php.disable_functions": "Php / disable functions",
+        "php.max_execution_time": "Php / max execution time",
+        "php.memory_limit": "Php / memory limit",
+        "php.open_basedir": "Php / open basedir",
+        "php.post_max_size": "Php / post max size",
+        "php.upload_max_filesize": "Php / upload max filesize",
+        "php_fpm.max_children": "Php fpm / max children",
+        "php_fpm.max_requests": "Php fpm / max requests",
+        "php_fpm.max_spare_servers": "Php fpm / max spare servers",
+        "php_fpm.min_spare_servers": "Php fpm / min spare servers",
+        "php_fpm.pm": "Php fpm / pm",
+        "php_fpm.status": "Php fpm / status",
+        "php_fpm.status_ip_restriction": "Php fpm / status ip restriction",
+        "resource_limits.databases": "Resource limits / databases",
+        "resource_limits.disk_space": "Resource limits / disk space",
+        "resource_limits.domains": "Resource limits / domains",
+        "resource_limits.email_accounts": "Resource limits / email accounts",
+        "resource_limits.email_addresses": "Resource limits / email addresses",
+        "resource_limits.email_forwardings": "Resource limits / email forwardings",
+        "resource_limits.files": "Resource limits / files",
+        "resource_limits.ftp_users": "Resource limits / ftp users",
+        "resource_limits.scheduled_tasks": "Resource limits / scheduled tasks",
+        "resource_limits.subdomains": "Resource limits / subdomains",
+        "resource_limits.traffic": "Resource limits / traffic",
+        "status": "Status",
+        "suspend_on": "Suspend on",
+        "username": "Username",
+        "stats.databases.max": "Stats / databases / max",
+        "stats.databases.value": "Stats / databases / value",
+        "stats.disk_space.max": "Stats / disk space / max",
+        "stats.disk_space.value": "Stats / disk space / value",
+        "stats.domains.max": "Stats / domains / max",
+        "stats.domains.value": "Stats / domains / value",
+        "stats.email_accounts.max": "Stats / email accounts / max",
+        "stats.email_accounts.value": "Stats / email accounts / value",
+        "stats.email_addresses.max": "Stats / email addresses / max",
+        "stats.email_addresses.value": "Stats / email addresses / value",
+        "stats.email_forwardings.max": "Stats / email forwardings / max",
+        "stats.email_forwardings.value": "Stats / email forwardings / value",
+        "stats.files.max": "Stats / files / max",
+        "stats.files.value": "Stats / files / value",
+        "stats.ftp_users.max": "Stats / ftp users / max",
+        "stats.ftp_users.value": "Stats / ftp users / value",
+        "stats.scheduled_tasks.max": "Stats / scheduled tasks / max",
+        "stats.scheduled_tasks.value": "Stats / scheduled tasks / value",
+        "stats.subdomains.max": "Stats / subdomains / max",
+        "stats.subdomains.value": "Stats / subdomains / value",
+        "stats.traffic.max": "Stats / traffic / max",
+        "stats.traffic.value": "Stats / traffic / value",
+        "traffic.ftp.in": "Traffic / ftp / in",
+        "traffic.ftp.out": "Traffic / ftp / out",
+        "traffic.ftp.requests": "Traffic / ftp / requests",
+        "traffic.http.in": "Traffic / http / in",
+        "traffic.http.out": "Traffic / http / out",
+        "traffic.http.requests": "Traffic / http / requests",
+        "traffic.imap.in": "Traffic / imap / in",
+        "traffic.imap.out": "Traffic / imap / out",
+        "traffic.imap.requests": "Traffic / imap / requests",
+        "traffic.pop3.in": "Traffic / pop3 / in",
+        "traffic.pop3.out": "Traffic / pop3 / out",
+        "traffic.pop3.requests": "Traffic / pop3 / requests",
+        "traffic.smtp.in": "Traffic / smtp / in",
+        "traffic.smtp.out": "Traffic / smtp / out",
+        "traffic.smtp.requests": "Traffic / smtp / requests",
+        "count": "Clients, statistics and traffic count"
+      }
+    },
+    "sensors_hosting_plans": {
+      "options": {
+        "id": "Id",
+        "name": "Name",
+        "permissions.applications": "Permissions / applications",
+        "permissions.backup": "Permissions / backup",
+        "permissions.certificate_management": "Permissions / certificate management",
+        "permissions.database_remote_access": "Permissions / database remote access",
+        "permissions.delete_main_domain": "Permissions / delete main domain",
+        "permissions.dns_editor": "Permissions / dns editor",
+        "permissions.domain_email": "Permissions / domain email",
+        "permissions.domain_security": "Permissions / domain security",
+        "permissions.email_catchall": "Permissions / email catchall",
+        "permissions.file_manager": "Permissions / file manager",
+        "permissions.ftp": "Permissions / ftp",
+        "permissions.panel_access": "Permissions / panel access",
+        "permissions.perl": "Permissions / perl",
+        "permissions.php": "Permissions / php",
+        "permissions.ssh": "Permissions / ssh",
+        "permissions.ssh_jail": "Permissions / ssh jail",
+        "permissions.update_contact_data": "Permissions / update contact data",
+        "php.disable_functions": "Php / disable functions",
+        "php.max_execution_time": "Php / max execution time",
+        "php.memory_limit": "Php / memory limit",
+        "php.open_basedir": "Php / open basedir",
+        "php.post_max_size": "Php / post max size",
+        "php.upload_max_filesize": "Php / upload max filesize",
+        "php_fpm.max_children": "Php fpm / max children",
+        "php_fpm.max_requests": "Php fpm / max requests",
+        "php_fpm.max_spare_servers": "Php fpm / max spare servers",
+        "php_fpm.min_spare_servers": "Php fpm / min spare servers",
+        "php_fpm.pm": "Php fpm / pm",
+        "php_fpm.status": "Php fpm / status",
+        "php_fpm.status_ip_restriction": "Php fpm / status ip restriction",
+        "resources.databases": "Resources / databases",
+        "resources.disk_space": "Resources / disk space",
+        "resources.domains": "Resources / domains",
+        "resources.email_accounts": "Resources / email accounts",
+        "resources.email_addresses": "Resources / email addresses",
+        "resources.email_forwardings": "Resources / email forwardings",
+        "resources.ftp_users": "Resources / ftp users",
+        "resources.scheduled_tasks": "Resources / scheduled tasks",
+        "resources.subdomains": "Resources / subdomains",
+        "resources.traffic": "Resources / traffic",
+        "count": "Hosting plans count"
+      }
+    },
+    "sensors_domains": {
+      "options": {
+        "apache.http_directives": "Apache / http directives",
+        "apache.https_directives": "Apache / https directives",
+        "created_at": "Created at",
+        "delete_on": "Delete on",
+        "dkim_record": "Dkim record",
+        "dkim_selector": "Dkim selector",
+        "domain": "Domain",
+        "domain_utf8": "Domain utf8",
+        "id": "Id",
+        "id_parent_domain": "Id parent domain",
+        "id_user": "Id user",
+        "is_custom_dns": "Is custom dns",
+        "is_disabled": "Is disabled",
+        "is_dns_disabled": "Is dns disabled",
+        "is_email_domain": "Is email domain",
+        "is_email_sending_only": "Is email sending only",
+        "is_subdomain": "Is subdomain",
+        "is_system_domain": "Is system domain",
+        "php_version": "Php version",
+        "security.hsts_include": "Security / hsts include",
+        "security.hsts_max_age": "Security / hsts max age",
+        "security.hsts_preload": "Security / hsts preload",
+        "security.id_certificate": "Security / id certificate",
+        "security.is_hsts": "Security / is hsts",
+        "security.is_prefer_https": "Security / is prefer https",
+        "security.lets_encrypt": "Security / lets encrypt",
+        "status": "Status",
+        "target.forwarding_type": "Target / forwarding type",
+        "target.is_forwarding": "Target / is forwarding",
+        "target.target": "Target / target",
+        "traffic": "Traffic",
+        "dns.dkim_record": "Dns / dkim record",
+        "dns.is_custom_dns": "Dns / is custom dns",
+        "dns.is_dns_disabled": "Dns / is dns disabled",
+        "dns.records.other": "Dns / records / other",
+        "dns.records.soa.expire": "Dns / records / soa / expire",
+        "dns.records.soa.minimum": "Dns / records / soa / minimum",
+        "dns.records.soa.primary_ns": "Dns / records / soa / primary ns",
+        "dns.records.soa.refresh": "Dns / records / soa / refresh",
+        "dns.records.soa.retry": "Dns / records / soa / retry",
+        "dns.records.soa.rname": "Dns / records / soa / rname",
+        "dns.records.soa.ttl": "Dns / records / soa / ttl",
+        "count": "Domains and DNS count"
+      }
+    },
+    "sensors_certificates": {
+      "options": {
+        "id": "Id",
+        "id_user": "Id user",
+        "issuer": "Issuer",
+        "name": "Name",
+        "secured_domains": "Secured domains",
+        "usage.domain_count": "Usage / domain count",
+        "usage.server_service": "Usage / server service",
+        "valid_till": "Valid till",
+        "count": "Certificates count"
+      }
+    },
+    "sensors_emails": {
+      "options": {
+        "aliases": "Aliases",
+        "aliases_utf8": "Aliases utf8",
+        "catch_all": "Catch all",
+        "description": "Description",
+        "email": "Email",
+        "email_utf8": "Email utf8",
+        "expunge_junk": "Expunge junk",
+        "expunge_trash": "Expunge trash",
+        "forwardings": "Forwardings",
+        "forwardings_utf8": "Forwardings utf8",
+        "id": "Id",
+        "id_domain": "Id domain",
+        "id_user": "Id user",
+        "max_size": "Max size",
+        "protection.blacklist": "Protection / blacklist",
+        "protection.check_spam": "Protection / check spam",
+        "protection.check_virus": "Protection / check virus",
+        "protection.spam_move_to_junk": "Protection / spam move to junk",
+        "protection.spam_reject_score": "Protection / spam reject score",
+        "protection.spam_rewrite_subject": "Protection / spam rewrite subject",
+        "protection.spam_score": "Protection / spam score",
+        "protection.spam_tag_score": "Protection / spam tag score",
+        "protection.whitelist": "Protection / whitelist",
+        "size": "Size",
+        "status": "Status",
+        "store_forwarded_emails": "Store forwarded emails",
+        "count": "Email accounts count"
+      }
+    },
+    "sensors_databases": {
+      "options": {
+        "database_name": "Database name",
+        "database_username": "Database username",
+        "description": "Description",
+        "id": "Id",
+        "id_user": "Id user",
+        "remote_hosts": "Remote hosts",
+        "size": "Size",
+        "count": "Databases count"
+      }
+    },
+    "sensors_ftp_users": {
+      "options": {
+        "description": "Description",
+        "home_directory": "Home directory",
+        "id": "Id",
+        "id_user": "Id user",
+        "status": "Status",
+        "username": "Username",
+        "count": "FTP users count"
+      }
+    },
+    "sensors_scheduled_tasks": {
+      "options": {
+        "description": "Description",
+        "emails": "Emails",
+        "id": "Id",
+        "id_user": "Id user",
+        "notify": "Notify",
+        "php_interpreter": "Php interpreter",
+        "schedule.day_of_month": "Schedule / day of month",
+        "schedule.day_of_week": "Schedule / day of week",
+        "schedule.hour": "Schedule / hour",
+        "schedule.minute": "Schedule / minute",
+        "schedule.month": "Schedule / month",
+        "status": "Status",
+        "type": "Type",
+        "count": "Scheduled tasks count"
+      }
+    },
+    "sensors_directory_protections": {
+      "options": {
+        "auth_name": "Auth name",
+        "exceptions": "Exceptions",
+        "id": "Id",
+        "id_user": "Id user",
+        "path": "Path",
+        "status": "Status",
+        "username": "Username",
+        "count": "Directory protections count"
+      }
+    },
+    "sensors_backups": {
+      "options": {
+        "latest.description": "Latest / description",
+        "latest.ended_at": "Latest / ended at",
+        "latest.id_repository": "Latest / id repository",
+        "latest.id_user": "Latest / id user",
+        "latest.progress": "Latest / progress",
+        "latest.size_change": "Latest / size change",
+        "latest.started_at": "Latest / started at",
+        "latest.state": "Latest / state",
+        "latest.type": "Latest / type",
+        "operation_count": "Operation count",
+        "running": "Running backups",
+        "state": "Latest backup state",
+        "started_at": "Latest backup started",
+        "last_success": "Last successful backup",
+        "problem": "Latest completed backup problem"
+      }
+    },
+    "sensors_fail2ban": {
+      "options": {
+        "ip": "Ip",
+        "jail": "Jail",
+        "count": "Fail2Ban count"
       }
     }
   }

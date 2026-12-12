@@ -13,6 +13,7 @@ from .catalog import CONF_CATEGORIES
 from .const import CONF_INTERVAL, DEFAULT_INTERVAL
 from .models import summarize_backups
 from .monitoring import fetch_category, safe_object, server_extra_objects
+from .sensor_selection import CONF_SENSOR_TYPES, chosen_sensors, required_server_sections
 
 LOGGER = logging.getLogger(__name__)
 
@@ -43,6 +44,10 @@ class KeyHelpCoordinator(DataUpdateCoordinator):
         self.full = CONF_CATEGORIES in entry.options
         self.repository_ids: set[str] = set()
         self.server_extra = {}
+        self.sensor_types = chosen_sensors(entry.options, self.category)
+        self.server_sections = (
+            required_server_sections(entry.options) if CONF_SENSOR_TYPES in entry.options else None
+        )
 
     async def _async_update_data(self):
         try:
@@ -70,13 +75,18 @@ class KeyHelpCoordinator(DataUpdateCoordinator):
                 self.repository_ids.update(data)
                 return data
             if self.category == "server":
-                data = (
-                    await self.client.server(full=True) if self.full else await self.client.server()
-                )
+                if self.server_sections is not None:
+                    data = await self.client.server(sections=self.server_sections)
+                else:
+                    data = (
+                        await self.client.server(full=True)
+                        if self.full
+                        else await self.client.server()
+                    )
                 result = safe_object(data, "server")
                 self.server_extra = server_extra_objects(result)
                 return result
-            return await fetch_category(self.client, self.category)
+            return await fetch_category(self.client, self.category, sensor_types=self.sensor_types)
         except InvalidAuth as err:
             from .catalog import CATEGORIES
 

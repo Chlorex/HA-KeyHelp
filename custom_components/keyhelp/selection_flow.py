@@ -1,0 +1,64 @@
+"""Shared sensor type selection wizard for onboarding and options."""
+
+import voluptuous as vol
+from homeassistant.helpers.selector import SelectSelector, SelectSelectorConfig, SelectSelectorMode
+
+from .catalog import CATEGORIES, CONF_CATEGORIES
+from .sensor_selection import CONF_SENSOR_TYPES, chosen_sensors, sensor_keys
+
+
+class SensorSelectionFlow:
+    """Edit a pending options copy; only the Finish action commits changes."""
+
+    async def async_step_sensor_categories(self, user_input=None):
+        categories = self._selection_options.get(CONF_CATEGORIES, [])
+        return self.async_show_menu(
+            step_id="sensor_categories",
+            menu_options=[
+                *[f"select_{key}" for key in CATEGORIES if key in categories],
+                "finish",
+            ],
+        )
+
+    async def _async_select_sensor_types(self, category, user_input=None):
+        if user_input is not None:
+            selections = dict(self._selection_options.get(CONF_SENSOR_TYPES, {}))
+            selections[category] = list(user_input["sensors"])
+            self._selection_options[CONF_SENSOR_TYPES] = selections
+            return await self.async_step_sensor_categories()
+        return self.async_show_form(
+            step_id=f"select_{category}",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        "sensors",
+                        default=[
+                            key
+                            for key in sensor_keys(category)
+                            if key in chosen_sensors(self._selection_options, category)
+                        ],
+                    ): SelectSelector(
+                        SelectSelectorConfig(
+                            options=list(sensor_keys(category)),
+                            multiple=True,
+                            mode=SelectSelectorMode.LIST,
+                            translation_key=f"sensors_{category}",
+                        )
+                    ),
+                }
+            ),
+        )
+
+    async def async_step_finish(self, user_input=None):
+        return await self._finish_sensor_selection()
+
+
+def _category_step(category):
+    async def step(self, user_input=None):
+        return await self._async_select_sensor_types(category, user_input)
+
+    return step
+
+
+for _category in CATEGORIES:
+    setattr(SensorSelectionFlow, f"async_step_select_{_category}", _category_step(_category))

@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.3.0
+
+- Sensortypen je Kategorie bei Einrichtung und in den Hub-Optionen auswählbar; die Auswahl gilt für alle Objekte des jeweiligen Hubs.
+- Gemeinsamer Auswahldialog mit Kategorienmenü und abschließendem Speichern; bisherige Auswahl bleibt für unbearbeitete Kategorien erhalten.
+- Abgewählte Sensortypen werden einschließlich ihrer Entitäten und unbenutzten Objektgeräte entfernt und bei erneuter Auswahl wieder angelegt.
+- Kategorien ohne Sensortypen erzeugen keine API-Anfragen; unbenötigte DNS-, Kundenstatistik- und Traffic-Abfragen sowie Serverabschnitte entfallen.
+- Bestehende Hubs behalten ohne individuelle Auswahl alle bisherigen Sensortypen und stabilen Entitätskennungen.
+
 ## 0.2.1
 
 - Abgewählte Kategorien werden aus Entitätsregistry und Zustandsanzeige entfernt; unbenutzte Objektgeräte werden ebenfalls gelöscht.

@@ -1,5 +1,30 @@
 # KeyHelp für Home Assistant
 
+## Neu in 0.3.0: Sensortypen pro Kategorie auswählen
+
+Im API-Key-Dialog oder unter dem **Einstellungsrädchen des Hubs** die Option
+**Einzelne Sensortypen auswählen** aktivieren und absenden. Anschließend eine
+Kategorie öffnen, die gewünschten Sensortypen markieren und zurück zur
+Kategorienübersicht wechseln. Weitere Kategorien bearbeiten und mit
+**Auswahl speichern** abschließen. Erst dann werden die Änderungen übernommen.
+
+Die Auswahl gilt je Kategorie für **alle Objekte dieses Hubs**: Beispielsweise
+legt „Größe“ für jedes Postfach einen Sensor an. Auch Binärsensoren,
+Objektanzahlen, einzelne Portwerte und PHP-Versionen lassen sich auswählen.
+Unbearbeitete Kategorien behalten ihre bisherige Auswahl; standardmäßig bleiben
+alle Sensortypen ausgewählt. Die Einstellungen anderer Hubs bleiben unabhängig.
+
+Abgewählte Sensortypen werden einschließlich aller zugehörigen Entitäten aus der
+Entitätsregistry entfernt. Unbenutzte Objektgeräte werden ebenfalls entfernt.
+Beim erneuten Auswählen entstehen die Entitäten anhand der API-Daten wieder.
+Automationen und Dashboards, die entfernte Entitäten verwenden, entsprechend anpassen.
+
+Ohne ausgewählte Sensortypen wird die Kategorie überhaupt nicht abgefragt.
+Kundenstatistiken, Kundentraffic und DNS entfallen jeweils, wenn daraus kein
+Sensortyp benötigt wird. Beim Server werden nur benötigte Abschnitte angefordert.
+Andere Listenendpunkte liefern weiterhin ihre vollständige Antwort, da die API
+keinen Filter für einzelne Felder anbietet; daraus entstehen nur gewählte Entitäten.
+
 ## Neu in 0.2.0: Kategorien und vollständiges Monitoring
 
 Beim Einrichten werden im API-Key-Dialog die gewünschten Kategorien ausgewählt.

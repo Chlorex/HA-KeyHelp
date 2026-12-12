@@ -5,6 +5,7 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_API_KEY, CONF_HOST
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -24,7 +25,13 @@ from .api import (
     KeyHelpError,
     normalize_host,
 )
-from .catalog import CATEGORIES, CONF_CATEGORIES, LEGACY_CATEGORIES, selected_categories
+from .catalog import (
+    CATEGORIES,
+    CONF_CATEGORIES,
+    LEGACY_CATEGORIES,
+    categories_to_poll,
+    selected_categories,
+)
 from .const import (
     CONF_INTERVAL,
     CONF_IP_VERSION,
@@ -34,6 +41,8 @@ from .const import (
     IP_FAMILIES,
 )
 from .monitoring import fetch_category
+from .selection_flow import SensorSelectionFlow
+from .sensor_selection import CONF_EDIT_SENSORS, CONF_SENSOR_TYPES, required_server_sections
 
 IP_SELECTOR = SelectSelector(
     SelectSelectorConfig(
@@ -61,6 +70,7 @@ def key_schema(ip_version=DEFAULT_IP_VERSION, categories=None):
     }
     if categories is not None:
         fields[vol.Required(CONF_CATEGORIES, default=list(categories))] = CATEGORY_SELECTOR
+        fields[vol.Optional(CONF_EDIT_SENSORS, default=False)] = BooleanSelector()
     return vol.Schema(fields)
 
 
@@ -75,7 +85,7 @@ def interval_minutes(value):
     return int(number)
 
 
-class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+class KeyHelpConfigFlow(SensorSelectionFlow, config_entries.ConfigFlow, domain=DOMAIN):
     """Configure a KeyHelp origin and API key."""
 
     VERSION = 1
@@ -96,7 +106,9 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="user", data_schema=vol.Schema({vol.Required(CONF_HOST): str}), errors=errors
         )
 
-    async def _validate_key(self, api_key, ip_version=DEFAULT_IP_VERSION, categories=None):
+    async def _validate_key(
+        self, api_key, ip_version=DEFAULT_IP_VERSION, categories=None, options=None
+    ):
         if not api_key.strip():
             return "invalid_auth"
         client = KeyHelpClient(
@@ -105,11 +117,19 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             api_key.strip(),
         )
         try:
-            for category in LEGACY_CATEGORIES if categories is None else categories:
+            enabled = (
+                categories_to_poll(options)
+                if options is not None
+                else (LEGACY_CATEGORIES if categories is None else categories)
+            )
+            for category in enabled:
                 if category == "server":
-                    await client.server(
-                        full=True
-                    ) if categories is not None else await client.server()
+                    if options is not None and CONF_SENSOR_TYPES in options:
+                        await client.server(sections=required_server_sections(options))
+                    else:
+                        await client.server(
+                            full=True
+                        ) if categories is not None else await client.server()
                 elif category == "backups":
                     await client.backups()
                 else:
@@ -132,20 +152,26 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             else DEFAULT_IP_VERSION
         )
         if user_input is not None:
+            self._pending_api_key = user_input[CONF_API_KEY].strip()
+            self._selection_options = {
+                **getattr(self, "_selection_options", {}),
+                CONF_IP_VERSION: ip_version,
+                CONF_CATEGORIES: user_input.get(CONF_CATEGORIES, list(CATEGORIES)),
+            }
+            if user_input.get(CONF_EDIT_SENSORS) and self._pending_api_key:
+                return await self.async_step_sensor_categories()
             if error := await self._validate_key(
                 user_input[CONF_API_KEY],
                 user_input.get(CONF_IP_VERSION, DEFAULT_IP_VERSION),
                 user_input.get(CONF_CATEGORIES, list(CATEGORIES)),
+                self._selection_options,
             ):
                 errors["base"] = error
             else:
                 return self.async_create_entry(
                     title=self._host,
                     data={CONF_HOST: self._host, CONF_API_KEY: user_input[CONF_API_KEY].strip()},
-                    options={
-                        CONF_IP_VERSION: user_input.get(CONF_IP_VERSION, DEFAULT_IP_VERSION),
-                        CONF_CATEGORIES: user_input.get(CONF_CATEGORIES, list(CATEGORIES)),
-                    },
+                    options=self._selection_options,
                 )
         return self.async_show_form(
             step_id="credentials",
@@ -162,6 +188,31 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             },
         )
 
+    async def _finish_sensor_selection(self):
+        error = await self._validate_key(
+            self._pending_api_key,
+            self._selection_options[CONF_IP_VERSION],
+            options=self._selection_options,
+        )
+        if error:
+            return self.async_show_form(
+                step_id="credentials",
+                data_schema=key_schema(
+                    self._selection_options[CONF_IP_VERSION],
+                    self._selection_options[CONF_CATEGORIES],
+                ),
+                errors={"base": error},
+                description_placeholders={
+                    "host": self._host,
+                    "api_url": f"https://{self._host}/index.php?page=admin_api&action=add",
+                },
+            )
+        return self.async_create_entry(
+            title=self._host,
+            data={CONF_HOST: self._host, CONF_API_KEY: self._pending_api_key},
+            options=self._selection_options,
+        )
+
     async def async_step_reauth(self, entry_data):
         # Bind credential updates to the entry selected by Home Assistant.
         self._host = self._get_reauth_entry().data[CONF_HOST]
@@ -174,7 +225,10 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             ip_version = user_input.get(CONF_IP_VERSION, ip_version)
             if error := await self._validate_key(
-                user_input[CONF_API_KEY], ip_version, sorted(selected_categories(entry))
+                user_input[CONF_API_KEY],
+                ip_version,
+                sorted(selected_categories(entry)),
+                entry.options,
             ):
                 errors["base"] = error
             else:
@@ -195,7 +249,10 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             ip_version = user_input.get(CONF_IP_VERSION, ip_version)
             if error := await self._validate_key(
-                user_input[CONF_API_KEY], ip_version, sorted(selected_categories(entry))
+                user_input[CONF_API_KEY],
+                ip_version,
+                sorted(selected_categories(entry)),
+                entry.options,
             ):
                 errors["base"] = error
             else:
@@ -225,7 +282,7 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return KeyHelpOptionsFlow()
 
 
-class KeyHelpOptionsFlow(config_entries.OptionsFlow):
+class KeyHelpOptionsFlow(SensorSelectionFlow, config_entries.OptionsFlow):
     """Configure the common update interval in minutes."""
 
     async def async_step_init(self, user_input=None):
@@ -236,13 +293,14 @@ class KeyHelpOptionsFlow(config_entries.OptionsFlow):
             except vol.Invalid:
                 errors[CONF_INTERVAL] = "invalid_interval"
             else:
+                options = {**self.config_entry.options, **user_input, CONF_INTERVAL: minutes}
+                edit = options.pop(CONF_EDIT_SENSORS, False)
+                if edit:
+                    self._selection_options = options
+                    return await self.async_step_sensor_categories()
                 return self.async_create_entry(
                     title="",
-                    data={
-                        **self.config_entry.options,
-                        **user_input,
-                        CONF_INTERVAL: minutes,
-                    },
+                    data=options,
                 )
         return self.async_show_form(
             step_id="init",
@@ -266,7 +324,11 @@ class KeyHelpOptionsFlow(config_entries.OptionsFlow):
                     vol.Required(
                         CONF_CATEGORIES, default=sorted(selected_categories(self.config_entry))
                     ): CATEGORY_SELECTOR,
+                    vol.Optional(CONF_EDIT_SENSORS, default=False): BooleanSelector(),
                 }
             ),
             errors=errors,
         )
+
+    async def _finish_sensor_selection(self):
+        return self.async_create_entry(title="", data=self._selection_options)

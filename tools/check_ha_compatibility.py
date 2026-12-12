@@ -55,6 +55,23 @@ class DeviceInfoCompatibility(unittest.TestCase):
         self.assertEqual(fields["scan_interval"]["selector"]["number"]["max"], 60)
         self.assertEqual(fields["ip_version"]["default"], "ipv6")
 
+    def test_sensor_selection_serialization(self):
+        async def open_selection():
+            flow = KeyHelpOptionsFlow()
+            flow._selection_options = {"categories": ["domains"]}
+            menu = await flow.async_step_sensor_categories()
+            form = await flow.async_step_select_domains()
+            return menu, form
+
+        menu, form = asyncio.run(open_selection())
+        view = FlowManagerIndexView(None)
+        json.dumps(view._prepare_result_json(menu))
+        payload = view._prepare_result_json(form)
+        json.dumps(payload)
+        self.assertEqual(menu["menu_options"], ["select_domains", "finish"])
+        self.assertIn("domain", payload["data_schema"][0]["default"])
+        self.assertTrue(payload["data_schema"][0]["selector"]["select"]["multiple"])
+
     def test_device_info(self):
         self.assertTrue(is_dataclass(DeviceInfo))
         coordinator = SimpleNamespace(data={}, last_update_success=True)

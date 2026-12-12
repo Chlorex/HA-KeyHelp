@@ -14,6 +14,7 @@ from .catalog import CATEGORIES, CONF_CATEGORIES
 from .const import DOMAIN
 from .models import timestamp
 from .monitoring import get_path, readings, server_extra_objects
+from .sensor_selection import chosen_sensors, selection_key
 from .work_queue import ChangedStateMixin
 
 LEGACY_SERVER_PATHS = {
@@ -175,8 +176,9 @@ def setup_monitor_entities(entry, async_add_entities, *, binary):
         return
     for category, coordinator in entry.runtime_data.categories.items():
         known = set()
+        selected = chosen_sensors(entry.options, category)
 
-        def discover(category=category, coordinator=coordinator, known=known):
+        def discover(category=category, coordinator=coordinator, known=known, selected=selected):
             data = coordinator.data or {}
             objects = {"server": data} if category == "server" else data
             additions = []
@@ -184,6 +186,8 @@ def setup_monitor_entities(entry, async_add_entities, *, binary):
             if category not in ("server", "backups", "ping"):
                 fields.append(("_summary", "count", {"type": "integer"}))
             for identity, path, spec in fields:
+                if selection_key(category, path, identity) not in selected:
+                    continue
                 if category == "server" and path in LEGACY_SERVER_PATHS:
                     continue
                 if (spec["type"] == "boolean") != binary:

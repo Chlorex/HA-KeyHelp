@@ -62,7 +62,7 @@ def safe_object(data, schema):
     return result
 
 
-async def fetch_category(client, category, *, details=True):
+async def fetch_category(client, category, *, details=True, sensor_types=None):
     """Fetch only the selected category; list responses already include details."""
     endpoint = CATEGORIES[category][2]
     if category == "ping":
@@ -86,6 +86,10 @@ async def fetch_category(client, category, *, details=True):
         data = safe_object(item, schema)
         if details and category == "clients" and isinstance(identity, int):
             for extra, suffix in (("stats", "stats"), ("traffic", "traffic")):
+                if sensor_types is not None and not any(
+                    key.startswith(extra + ".") for key in sensor_types
+                ):
+                    continue
                 try:
                     extra_data = await client.get_monitoring(f"clients/{identity}/{suffix}")
                     if not isinstance(extra_data, dict):
@@ -99,6 +103,7 @@ async def fetch_category(client, category, *, details=True):
             and isinstance(identity, int)
             and not item.get("is_subdomain")
             and not item.get("id_parent_domain")
+            and (sensor_types is None or any(key.startswith("dns.") for key in sensor_types))
         ):
             try:
                 dns = await client.get_monitoring(f"dns/{identity}")

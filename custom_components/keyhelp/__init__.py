@@ -10,7 +10,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import KeyHelpClient
-from .catalog import selected_categories, sync_category_entities
+from .catalog import categories_to_poll, sync_category_entities
 from .const import CONF_IP_VERSION, DEFAULT_IP_VERSION, DOMAIN, IP_FAMILIES, PLATFORMS
 from .coordinator import KeyHelpCoordinator
 from .work_queue import EntityWorkQueue
@@ -37,7 +37,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         entry.data[CONF_HOST],
         entry.data[CONF_API_KEY],
     )
-    selected = selected_categories(entry)
+    selected = categories_to_poll(entry.options)
     coordinators = {
         category: KeyHelpCoordinator(hass, entry, client, category=category)
         for category in sorted(selected)

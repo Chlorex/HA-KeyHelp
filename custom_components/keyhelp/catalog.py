@@ -5,6 +5,7 @@ import asyncio
 from . import work_queue
 from .const import DOMAIN
 from .fields import FIELDS  # noqa: F401
+from .sensor_selection import chosen_sensors, field_for_unique_id
 
 CONF_CATEGORIES = "categories"
 CATEGORIES = {
@@ -35,6 +36,14 @@ def selected_categories(entry):
     return set(entry.options.get(CONF_CATEGORIES, LEGACY_CATEGORIES)) & CATEGORIES.keys()
 
 
+def categories_to_poll(options):
+    return {
+        category
+        for category in options.get(CONF_CATEGORIES, LEGACY_CATEGORIES)
+        if category in CATEGORIES and chosen_sensors(options, category)
+    }
+
+
 def category_for_unique_id(host, unique_id):
     """Include original sensor IDs to preserve existing dashboards and history."""
     prefix = f"{host}_category_"
@@ -53,6 +62,7 @@ async def sync_category_entities(hass, entry):
     from homeassistant.helpers import entity_registry as er
 
     selected = selected_categories(entry)
+    sensor_types = {category: chosen_sensors(entry.options, category) for category in selected}
     registry = er.async_get(hass)
     mutations = 0
     for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
@@ -66,7 +76,8 @@ async def sync_category_entities(hass, entry):
             registry.async_update_entity_options(entity.entity_id, DOMAIN, {})
             if entity.disabled_by == er.RegistryEntryDisabler.INTEGRATION:
                 registry.async_update_entity(entity.entity_id, disabled_by=None)
-        if category not in selected:
+        field = field_for_unique_id(entry.data["host"], entity.unique_id)
+        if category not in selected or (field and field[1] not in sensor_types[category]):
             registry.async_remove(entity.entity_id)
             hass.states.async_remove(entity.entity_id)
             mutations += 1
@@ -77,7 +88,7 @@ async def sync_category_entities(hass, entry):
         identifiers = [identifier for domain, identifier in device.identifiers if domain == DOMAIN]
         if not any(
             identifier != entry.data["host"]
-            and category_for_unique_id(entry.data["host"], identifier) not in selected
+            and category_for_unique_id(entry.data["host"], identifier) in CATEGORIES
             for identifier in identifiers
         ):
             continue

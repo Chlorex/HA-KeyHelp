@@ -97,22 +97,25 @@ class KeyHelpClient:
             # Do not log response bodies, headers, URLs or API error messages.
             raise KeyHelpError("Request failed or invalid JSON") from err
 
-    async def server(self, *, full=False) -> dict:
+    async def server(self, *, full=False, sections=None) -> dict:
+        from .sensor_selection import SERVER_SECTIONS
+
+        params = {
+            key: "true"
+            if (
+                key in sections
+                if sections is not None
+                else (key in ("meta", "operating_system", "utilization") or full)
+            )
+            else "false"
+            for key in SERVER_SECTIONS
+        }
         data = await self._get(
             "server",
-            {
-                "meta": "true",
-                "operating_system": "true",
-                "utilization": "true",
-                "resources": "true" if full else "false",
-                "components": "true" if full else "false",
-                "additional_php_interpreters": "true" if full else "false",
-                "ports": "true" if full else "false",
-            },
+            params,
         )
         if not isinstance(data, dict) or not any(
-            isinstance(data.get(section), dict)
-            for section in ("meta", "operating_system", "utilization")
+            isinstance(data.get(section), (dict, list)) for section in SERVER_SECTIONS
         ):
             raise KeyHelpError("Invalid server response")
         return data

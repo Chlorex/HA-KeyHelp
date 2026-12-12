@@ -11,6 +11,7 @@ from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
 from .entity import KeyHelpEntity, add_repository_entities
+from .sensor_selection import sensor_enabled
 
 
 def description(
@@ -110,10 +111,20 @@ async def async_setup_entry(hass, entry, async_add_entities):
                 },
             )
     if data.server:
-        async_add_entities([KeyHelpSensor(data.server, entry, desc) for desc in SERVER_SENSORS])
+        async_add_entities(
+            [
+                KeyHelpSensor(data.server, entry, desc)
+                for desc in SERVER_SENSORS
+                if sensor_enabled(entry.options, "server", desc.key)
+            ]
+        )
     if data.backups:
         add_repository_entities(
-            data.backups, entry, async_add_entities, KeyHelpSensor, BACKUP_SENSORS
+            data.backups,
+            entry,
+            async_add_entities,
+            KeyHelpSensor,
+            [desc for desc in BACKUP_SENSORS if sensor_enabled(entry.options, "backups", desc.key)],
         )
     from .monitor_entity import setup_monitor_entities
 
