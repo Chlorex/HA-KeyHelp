@@ -1,12 +1,14 @@
 """Pace large registry/state bursts and coalesce repeated entity updates."""
 
 import asyncio
+import logging
 from collections import deque
 
 from homeassistant.core import callback
 
 BATCH_SIZE = 20
 BATCH_DELAY = 0.1
+LOGGER = logging.getLogger(__name__)
 
 
 class EntityWorkQueue:
@@ -50,11 +52,17 @@ class EntityWorkQueue:
                 while self.jobs and count < BATCH_SIZE:
                     callback, value = self.jobs.popleft()
                     if callback is not None:
-                        callback(value)
+                        try:
+                            callback(value)
+                        except Exception:
+                            LOGGER.exception("Error registering a KeyHelp entity batch")
                         count += len(value)
                     else:
                         self.pending.discard(value)
-                        value._write_changed_state()
+                        try:
+                            value._write_changed_state()
+                        except Exception:
+                            LOGGER.exception("Error writing a KeyHelp entity state")
                         count += 1
                 if self.jobs:
                     await asyncio.sleep(BATCH_DELAY)
@@ -102,5 +110,5 @@ class ChangedStateMixin:
 
     def _write_changed_state(self):
         if self._state_active and (snapshot := self._snapshot()) != self._last_written:
-            self._last_written = snapshot
             self.async_write_ha_state()
+            self._last_written = snapshot

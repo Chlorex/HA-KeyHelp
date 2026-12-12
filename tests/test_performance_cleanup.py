@@ -133,3 +133,50 @@ async def test_cancel_stops_pending_registration(hass):
     queue.cancel()
     await asyncio.sleep(0)
     assert added == []
+
+
+async def test_failed_entity_does_not_block_queue(hass, caplog):
+    queue = EntityWorkQueue(hass)
+    writes = []
+
+    class Broken:
+        def _write_changed_state(self):
+            raise ValueError("Invalid measurement")
+
+    class Healthy:
+        def _write_changed_state(self):
+            writes.append("healthy")
+
+    queue.update(Broken())
+    queue.update(Healthy())
+    await hass.async_block_till_done()
+    assert writes == ["healthy"]
+    assert not queue.pending
+    assert "Error writing a KeyHelp entity state" in caplog.text
+
+
+async def test_availability_changes_are_not_suppressed(hass, aioclient_mock):
+    data = [{"id": 1, "email": "one@example.com", "size": 1000}]
+    aioclient_mock.get(BASE + "emails", json=data)
+    entry = MockConfigEntry(
+        domain="keyhelp",
+        unique_id="panel.example.com",
+        data={"host": "panel.example.com", "api_key": "KEY"},
+        options={"categories": ["emails"]},
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    entity_id = er.async_get(hass).async_get_entity_id(
+        "sensor", "keyhelp", "panel.example.com_category_emails|1|size"
+    )
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(BASE + "emails", status=500)
+    await entry.runtime_data.categories["emails"].async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(entity_id).state == "unavailable"
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(BASE + "emails", json=data)
+    await entry.runtime_data.categories["emails"].async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(entity_id).state != "unavailable"
