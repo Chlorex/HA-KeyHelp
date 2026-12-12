@@ -1484,12 +1484,12 @@
         "sensor_utilization_swap_total": "Utilization / swap / total",
         "sensor_utilization_swap_used": "Utilization / swap / used",
         "sensor_uptime": "Laufzeit",
-        "sensor__ports_service": "Ports: Dienst",
-        "sensor__ports_port": "Ports: Portnummer",
-        "sensor__ports_protocol": "Ports: Protokoll",
-        "sensor__ports_status": "Ports: Status",
-        "sensor__php_version": "PHP-Interpreter: Version",
-        "sensor__php_version_full": "PHP-Interpreter: vollständige Version"
+        "sensor_ports_service": "Ports: Dienst",
+        "sensor_ports_port": "Ports: Portnummer",
+        "sensor_ports_protocol": "Ports: Protokoll",
+        "sensor_ports_status": "Ports: Status",
+        "sensor_php_version": "PHP-Interpreter: Version",
+        "sensor_php_version_full": "PHP-Interpreter: vollständige Version"
       }
     },
     "sensors_ping": {

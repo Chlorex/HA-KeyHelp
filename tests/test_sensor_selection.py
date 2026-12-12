@@ -1,6 +1,7 @@
 """Per-hub sensor choices control discovery, removal and dependent API requests."""
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -87,6 +88,10 @@ def test_all_selection_keys_have_translations():
                 sensor_options(category)
             )
             assert len(sensor_options(category)) == len(sensor_keys(category))
+            assert all(
+                re.fullmatch(r"(?!.+[_-]{2})(?![_-])[a-z0-9_-]+(?<![_-])", key)
+                for key in sensor_options(category)
+            )
             for scope in ("config", "options"):
                 assert f"select_{category}" in data[scope]["step"]
 

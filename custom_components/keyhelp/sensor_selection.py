@@ -50,7 +50,7 @@ def sensor_key_set(category):
 
 def sensor_option(key):
     """Selector translation IDs must not contain dots or start with underscores."""
-    return "sensor_" + key.replace(".", "_")
+    return "sensor_" + key.lstrip("_").replace(".", "_")
 
 
 @cache
