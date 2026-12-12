@@ -67,6 +67,8 @@ def fields(schema, prefix=""):
             item["timestamp"] = True
         desc = value.get("description", "").lower()
         if kind in ("integer", "number"):
+            if key == "max" or path.startswith(("resource_limits.", "resources.")):
+                item["limit"] = True
             if "percent" in desc or key == "percent":
                 item["unit"] = "%"
             elif (

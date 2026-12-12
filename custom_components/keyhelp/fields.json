@@ -148,41 +148,53 @@
       "unit": "%"
     },
     "resources.admin_accounts": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.client_accounts": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.domains": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.subdomains": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.email_accounts": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.email_addresses": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.email_forwardings": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.databases": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.ftp_users": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.scheduled_tasks": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.consumed_disk_space": {
       "type": "integer",
+      "limit": true,
       "unit": "B"
     },
     "resources.traffic": {
       "type": "integer",
+      "limit": true,
       "unit": "B"
     },
     "components.kernel": {
@@ -288,38 +300,49 @@
     },
     "resource_limits.disk_space": {
       "type": "integer",
+      "limit": true,
       "unit": "B"
     },
     "resource_limits.files": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resource_limits.traffic": {
       "type": "integer",
+      "limit": true,
       "unit": "B"
     },
     "resource_limits.domains": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resource_limits.subdomains": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resource_limits.email_accounts": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resource_limits.email_addresses": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resource_limits.email_forwardings": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resource_limits.databases": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resource_limits.ftp_users": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resource_limits.scheduled_tasks": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "permissions.ftp": {
       "type": "boolean"
@@ -419,13 +442,15 @@
     },
     "disk_space.max": {
       "type": "integer",
+      "limit": true,
       "unit": "B"
     },
     "files.value": {
       "type": "integer"
     },
     "files.max": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "traffic.value": {
       "type": "integer",
@@ -433,55 +458,64 @@
     },
     "traffic.max": {
       "type": "integer",
+      "limit": true,
       "unit": "B"
     },
     "domains.value": {
       "type": "integer"
     },
     "domains.max": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "subdomains.value": {
       "type": "integer"
     },
     "subdomains.max": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "email_accounts.value": {
       "type": "integer"
     },
     "email_accounts.max": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "email_addresses.value": {
       "type": "integer"
     },
     "email_addresses.max": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "email_forwardings.value": {
       "type": "integer"
     },
     "email_forwardings.max": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "databases.value": {
       "type": "integer"
     },
     "databases.max": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "ftp_users.value": {
       "type": "integer"
     },
     "ftp_users.max": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "scheduled_tasks.value": {
       "type": "integer"
     },
     "scheduled_tasks.max": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     }
   },
   "client_traffic": {
@@ -550,35 +584,45 @@
     },
     "resources.disk_space": {
       "type": "integer",
+      "limit": true,
       "unit": "B"
     },
     "resources.traffic": {
       "type": "integer",
+      "limit": true,
       "unit": "B"
     },
     "resources.domains": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.subdomains": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.email_accounts": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.email_addresses": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.email_forwardings": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.databases": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.ftp_users": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "resources.scheduled_tasks": {
-      "type": "integer"
+      "type": "integer",
+      "limit": true
     },
     "permissions.ftp": {
       "type": "boolean"

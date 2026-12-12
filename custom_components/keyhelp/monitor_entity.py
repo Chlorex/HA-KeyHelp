@@ -124,6 +124,8 @@ class MonitorSensor(MonitorEntity, SensorEntity):
     @property
     def native_value(self):
         value = self.raw_value()
+        if self.spec.get("limit") and value == -1:
+            return None
         if self.spec.get("timestamp"):
             return timestamp(value)
         if isinstance(value, list):
@@ -135,6 +137,8 @@ class MonitorSensor(MonitorEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         value = self.raw_value()
+        if self.spec.get("limit") and value == -1:
+            return {"unlimited": True}
         if isinstance(value, list):
             return {"items": value}
         if isinstance(value, str) and len(value) > 255:

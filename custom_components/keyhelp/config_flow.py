@@ -113,7 +113,7 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 elif category == "backups":
                     await client.backups()
                 else:
-                    await fetch_category(client, category)
+                    await fetch_category(client, category, details=False)
         except InvalidAuth:
             return "invalid_auth"
         except AccessDenied:

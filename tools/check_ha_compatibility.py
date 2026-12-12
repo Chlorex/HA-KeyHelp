@@ -12,11 +12,30 @@ from homeassistant.helpers.device_registry import DeviceInfo
 
 from custom_components.keyhelp.binary_sensor import DESCRIPTIONS, KeyHelpBinarySensor
 from custom_components.keyhelp.config_flow import KeyHelpOptionsFlow
+from custom_components.keyhelp.monitor_entity import MonitorBinarySensor, MonitorSensor
 from custom_components.keyhelp.sensor import BACKUP_SENSORS, SERVER_SENSORS, KeyHelpSensor
 
 
 class DeviceInfoCompatibility(unittest.TestCase):
     """Use actual HA entity classes; fail immediately on deprecated API reporting."""
+
+    def test_category_entities(self):
+        entry = SimpleNamespace(
+            data={"host": "panel.example.com"},
+            runtime_data=SimpleNamespace(server_device_id="parent-device-id"),
+        )
+        coordinator = SimpleNamespace(
+            data={"1": {"size": 1000, "catch_all": True}}, last_update_success=True
+        )
+        sensor = MonitorSensor(
+            coordinator, entry, "emails", "1", "size", {"type": "integer", "unit": "B"}
+        )
+        binary = MonitorBinarySensor(
+            coordinator, entry, "emails", "1", "catch_all", {"type": "boolean"}
+        )
+        self.assertEqual(sensor.device_info.via_device_id, "parent-device-id")
+        self.assertEqual(sensor.native_value, 1000)
+        self.assertTrue(binary.is_on)
 
     def test_options_form_serialization(self):
         async def open_options():

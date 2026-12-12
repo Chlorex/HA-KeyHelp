@@ -61,7 +61,7 @@ def safe_object(data, schema):
     return result
 
 
-async def fetch_category(client, category):
+async def fetch_category(client, category, *, details=True):
     """Fetch only the selected category; list responses already include details."""
     endpoint = CATEGORIES[category][2]
     if category == "ping":
@@ -83,7 +83,7 @@ async def fetch_category(client, category):
         if isinstance(identity, bool) or not isinstance(identity, (int, str)):
             continue
         data = safe_object(item, schema)
-        if category == "clients" and isinstance(identity, int):
+        if details and category == "clients" and isinstance(identity, int):
             for extra, suffix in (("stats", "stats"), ("traffic", "traffic")):
                 try:
                     extra_data = await client.get_monitoring(f"clients/{identity}/{suffix}")
@@ -93,7 +93,8 @@ async def fetch_category(client, category):
                 except KeyHelpError as err:
                     client.report_detail_failure(f"clients/{identity}/{suffix}", err)
         if (
-            category == "domains"
+            details
+            and category == "domains"
             and isinstance(identity, int)
             and not item.get("is_subdomain")
             and not item.get("id_parent_domain")

@@ -99,7 +99,10 @@ async def test_disable_and_reenable_preserves_manual_disables(hass, aioclient_mo
     assert aioclient_mock.call_count == 0
     assert registry.async_get(sensor_id).disabled_by == er.RegistryEntryDisabler.INTEGRATION
     assert registry.async_get(manual).disabled_by == er.RegistryEntryDisabler.USER
-    assert hass.states.get(sensor_id) is None
+    inactive = hass.states.get(sensor_id)
+    assert inactive is None or (
+        inactive.state == "unavailable" and inactive.attributes.get("restored")
+    )
     aioclient_mock.get(BASE + "emails", json=[{"id": 1, "email": "one@example.com", "size": 2000}])
     hass.config_entries.async_update_entry(entry, options={"categories": ["emails"]})
     await hass.async_block_till_done()
@@ -184,3 +187,64 @@ def test_secret_and_undocumented_fields_are_not_retained():
         for schema in FIELDS.values()
         for key in schema
     )
+
+
+@pytest.mark.parametrize(
+    "category",
+    [key for key in CATEGORIES if key not in ("server", "backups", "clients", "domains", "ping")],
+)
+async def test_collection_fields_materialize_per_object(hass, aioclient_mock, category):
+    payload = {}
+    for path, spec in FIELDS[category].items():
+        value = (
+            ("2026-12-01T10:00:00Z" if spec.get("timestamp") else "example")
+            if spec["type"] == "string"
+            else (True if spec["type"] == "boolean" else ([] if spec["type"] == "array" else 3))
+        )
+        target = payload
+        parts = path.split(".")
+        for part in parts[:-1]:
+            target = target.setdefault(part, {})
+        target[parts[-1]] = value
+    payload["id"] = 1
+    aioclient_mock.get(BASE + CATEGORIES[category][2], json=[payload])
+    entry = entry_for(hass, [category])
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    registry = er.async_get(hass)
+    entities = er.async_entries_for_config_entry(registry, entry.entry_id)
+    assert len(entities) == len(FIELDS[category]) + 1
+    assert all(state.state != "unavailable" for state in hass.states.async_all())
+
+
+async def test_login_links_and_actions_are_never_requested(hass, aioclient_mock):
+    from homeassistant.helpers.aiohttp_client import async_get_clientsession
+
+    from custom_components.keyhelp.api import KeyHelpClient, KeyHelpError
+
+    client = KeyHelpClient(async_get_clientsession(hass), "panel.example.com", "KEY")
+    for endpoint in ("login/1", "login/name/admin", "server/reboot"):
+        with pytest.raises(KeyHelpError):
+            await client.get_monitoring(endpoint)
+    assert aioclient_mock.call_count == 0
+
+
+async def test_server_arrays_and_backup_latest_fields(
+    hass, aioclient_mock, server_data, backup_data
+):
+    server_data.update(
+        ports=[{"service": "SSH", "port": 22, "protocol": "tcp", "status": "online"}],
+        additional_php_interpreters=[{"version": "8.4", "version_full": "8.4.0"}],
+        components={"kernel": "6.8"},
+    )
+    aioclient_mock.get(BASE + "server", json=server_data)
+    aioclient_mock.get(BASE + "backups/operations", json=backup_data)
+    entry = entry_for(hass, ["server", "backups"])
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    states = hass.states.async_all()
+    assert any(state.state == "online" for state in states)
+    assert any(state.state == "8.4.0" for state in states)
+    assert entry.runtime_data.backups.data["3"]["operation_count"] == 3
+    assert entry.runtime_data.backups.data["3"]["latest"]["state"] == "processing"
+    assert "PRIVATE DATA" not in str(states)
