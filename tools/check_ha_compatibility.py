@@ -69,7 +69,7 @@ class DeviceInfoCompatibility(unittest.TestCase):
         payload = view._prepare_result_json(form)
         json.dumps(payload)
         self.assertEqual(menu["menu_options"], ["select_domains", "finish"])
-        self.assertIn("domain", payload["data_schema"][0]["default"])
+        self.assertIn("sensor_domain", payload["data_schema"][0]["default"])
         self.assertTrue(payload["data_schema"][0]["selector"]["select"]["multiple"])
 
     def test_device_info(self):

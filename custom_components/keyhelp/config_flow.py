@@ -122,7 +122,9 @@ class KeyHelpConfigFlow(SensorSelectionFlow, config_entries.ConfigFlow, domain=D
                 if options is not None
                 else (LEGACY_CATEGORIES if categories is None else categories)
             )
-            for category in enabled:
+            for category in CATEGORIES:
+                if category not in enabled:
+                    continue
                 if category == "server":
                     if options is not None and CONF_SENSOR_TYPES in options:
                         await client.server(sections=required_server_sections(options))

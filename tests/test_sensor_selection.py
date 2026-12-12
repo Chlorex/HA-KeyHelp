@@ -17,6 +17,8 @@ from custom_components.keyhelp.sensor_selection import (
     field_for_unique_id,
     required_server_sections,
     sensor_keys,
+    sensor_option,
+    sensor_options,
 )
 
 BASE = "https://panel.example.com/api/v2/"
@@ -82,8 +84,9 @@ def test_all_selection_keys_have_translations():
         data = json.loads(path.read_text(encoding="utf-8"))
         for category in CATEGORIES:
             assert set(data["selector"][f"sensors_{category}"]["options"]) == set(
-                sensor_keys(category)
+                sensor_options(category)
             )
+            assert len(sensor_options(category)) == len(sensor_keys(category))
             for scope in ("config", "options"):
                 assert f"select_{category}" in data[scope]["step"]
 
@@ -103,10 +106,10 @@ async def test_options_wizard_serializes_and_saves_only_on_finish(hass):
     payload = view._prepare_result_json(result)
     json.dumps(payload)
     assert payload["data_schema"][0]["default"] == [
-        key for key in sensor_keys("emails") if key in ("email", "size")
+        sensor_option(key) for key in sensor_keys("emails") if key in ("email", "size")
     ]
     result = await hass.config_entries.options.async_configure(
-        result["flow_id"], {"sensors": ["size"]}
+        result["flow_id"], {"sensors": [sensor_option("size")]}
     )
     assert entry.options["sensor_types"]["emails"] == ["email", "size"]
     result = await hass.config_entries.options.async_configure(
@@ -134,7 +137,7 @@ async def test_new_hub_selects_sensors_before_any_api_validation(hass, aioclient
         result["flow_id"], {"next_step_id": "select_emails"}
     )
     result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], {"sensors": ["size"]}
+        result["flow_id"], {"sensors": [sensor_option("size")]}
     )
     aioclient_mock.get(BASE + "emails", json=[{"id": 1, "email": "one@example.com", "size": 500}])
     result = await hass.config_entries.flow.async_configure(
@@ -153,9 +156,10 @@ async def test_removal_all_objects_and_restoration_preserves_other_hub(hass, aio
     aioclient_mock.get(BASE + "emails", json=payload)
     aioclient_mock.get("https://other.example.com/api/v2/emails", json=payload)
     entry = make_entry(hass, ["emails"])
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
     other = make_entry(hass, ["emails"], host="other.example.com")
-    for hub in (entry, other):
-        assert await hass.config_entries.async_setup(hub.entry_id)
+    assert await hass.config_entries.async_setup(other.entry_id)
     await hass.async_block_till_done()
     other_ids = unique_ids(hass, other)
     registry = er.async_get(hass)

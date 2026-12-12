@@ -48,6 +48,16 @@ def sensor_key_set(category):
     return frozenset(sensor_keys(category))
 
 
+def sensor_option(key):
+    """Selector translation IDs must not contain dots or start with underscores."""
+    return "sensor_" + key.replace(".", "_")
+
+
+@cache
+def sensor_options(category):
+    return {sensor_option(key): key for key in sensor_keys(category)}
+
+
 def chosen_sensors(options, category):
     configured = options.get(CONF_SENSOR_TYPES, {}).get(category)
     all_keys = sensor_key_set(category)

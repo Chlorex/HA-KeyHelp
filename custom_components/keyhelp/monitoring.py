@@ -5,6 +5,7 @@ import hashlib
 
 from .api import KeyHelpError
 from .catalog import CATEGORIES, FIELDS
+from .sensor_selection import selection_key
 
 SERVER_SECTIONS = (
     "meta",
@@ -118,7 +119,7 @@ async def fetch_category(client, category, *, details=True, sensor_types=None):
     return dict(item for item in items if item is not None)
 
 
-def readings(category, data):
+def readings(category, data, *, sensor_types=None):
     """Yield fields by object, preserving keys for transiently missing data."""
     specs = dict(FIELDS[category])
     if category == "clients":
@@ -128,6 +129,8 @@ def readings(category, data):
             )
     if category == "domains":
         specs.update({f"dns.{key}": value for key, value in FIELDS["dns"].items()})
+    if sensor_types is not None:
+        specs = {key: value for key, value in specs.items() if key in sensor_types}
     for identity, item in data.items():
         for path, spec in specs.items():
             if get_path(item, path) is not None:
@@ -136,6 +139,11 @@ def readings(category, data):
         for identity, item in server_extra_objects(data.get("server", {})).items():
             for path, value in item.items():
                 if path == "label":
+                    continue
+                if (
+                    sensor_types is not None
+                    and selection_key(category, path, identity) not in sensor_types
+                ):
                     continue
                 yield (
                     identity,

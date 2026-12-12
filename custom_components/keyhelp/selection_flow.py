@@ -4,7 +4,7 @@ import voluptuous as vol
 from homeassistant.helpers.selector import SelectSelector, SelectSelectorConfig, SelectSelectorMode
 
 from .catalog import CATEGORIES, CONF_CATEGORIES
-from .sensor_selection import CONF_SENSOR_TYPES, chosen_sensors, sensor_keys
+from .sensor_selection import CONF_SENSOR_TYPES, chosen_sensors, sensor_option, sensor_options
 
 
 class SensorSelectionFlow:
@@ -23,7 +23,8 @@ class SensorSelectionFlow:
     async def _async_select_sensor_types(self, category, user_input=None):
         if user_input is not None:
             selections = dict(self._selection_options.get(CONF_SENSOR_TYPES, {}))
-            selections[category] = list(user_input["sensors"])
+            options = sensor_options(category)
+            selections[category] = [options[key] for key in user_input["sensors"]]
             self._selection_options[CONF_SENSOR_TYPES] = selections
             return await self.async_step_sensor_categories()
         return self.async_show_form(
@@ -33,13 +34,13 @@ class SensorSelectionFlow:
                     vol.Required(
                         "sensors",
                         default=[
-                            key
-                            for key in sensor_keys(category)
+                            sensor_option(key)
+                            for key in sensor_options(category).values()
                             if key in chosen_sensors(self._selection_options, category)
                         ],
                     ): SelectSelector(
                         SelectSelectorConfig(
-                            options=list(sensor_keys(category)),
+                            options=list(sensor_options(category)),
                             multiple=True,
                             mode=SelectSelectorMode.LIST,
                             translation_key=f"sensors_{category}",

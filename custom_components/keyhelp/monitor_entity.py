@@ -182,7 +182,7 @@ def setup_monitor_entities(entry, async_add_entities, *, binary):
             data = coordinator.data or {}
             objects = {"server": data} if category == "server" else data
             additions = []
-            fields = list(readings(category, objects))
+            fields = list(readings(category, objects, sensor_types=selected))
             if category not in ("server", "backups", "ping"):
                 fields.append(("_summary", "count", {"type": "integer"}))
             for identity, path, spec in fields:
