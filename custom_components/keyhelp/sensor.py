@@ -87,6 +87,7 @@ BACKUP_SENSORS = (
 
 async def async_setup_entry(hass, entry, async_add_entities):
     data = entry.runtime_data
+    async_add_entities = data.work_queue.wrap_add(async_add_entities)
     # HA remembers suggested units from older releases. Update defaults only;
     # preserve units explicitly chosen by the user in the entity settings.
     registry = er.async_get(hass)

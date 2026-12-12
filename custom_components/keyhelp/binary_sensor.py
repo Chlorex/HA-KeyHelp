@@ -18,6 +18,7 @@ DESCRIPTIONS = (
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
+    async_add_entities = entry.runtime_data.work_queue.wrap_add(async_add_entities)
     if entry.runtime_data.backups:
         add_repository_entities(
             entry.runtime_data.backups, entry, async_add_entities, KeyHelpBinarySensor, DESCRIPTIONS

@@ -69,7 +69,7 @@
         "data_description": {
           "ip_version": "Match the IP allowlist of this server API key."
         },
-        "description": "Deselected categories are not polled and their entities are disabled. Selecting them again enables only entities disabled by the category."
+        "description": "Deselected categories are not polled. Their entities and unused object devices are automatically removed, including entries disabled by 0.2.0. Selecting a category again recreates them. Large changes are processed gradually."
       }
     },
     "error": {

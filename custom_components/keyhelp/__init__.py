@@ -13,6 +13,7 @@ from .api import KeyHelpClient
 from .catalog import selected_categories, sync_category_entities
 from .const import CONF_IP_VERSION, DEFAULT_IP_VERSION, DOMAIN, IP_FAMILIES, PLATFORMS
 from .coordinator import KeyHelpCoordinator
+from .work_queue import EntityWorkQueue
 
 
 @dataclass
@@ -23,10 +24,12 @@ class KeyHelpData:
     backups: KeyHelpCoordinator | None
     server_device_id: str
     categories: dict[str, KeyHelpCoordinator]
+    work_queue: EntityWorkQueue
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up both coordinators, including when one endpoint is unavailable."""
+    await sync_category_entities(hass, entry)
     client = KeyHelpClient(
         async_get_clientsession(
             hass, family=IP_FAMILIES[entry.options.get(CONF_IP_VERSION, DEFAULT_IP_VERSION)]
@@ -51,8 +54,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         model="KeyHelp",
         configuration_url=f"https://{entry.data[CONF_HOST]}/",
     )
-    entry.runtime_data = KeyHelpData(server, backups, device.id, coordinators)
-    sync_category_entities(hass, entry)
+    queue = EntityWorkQueue(hass)
+    entry.runtime_data = KeyHelpData(server, backups, device.id, coordinators, queue)
+    entry.async_on_unload(queue.cancel)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))
     return True
@@ -63,4 +67,6 @@ async def _async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> Non
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    if queue := getattr(entry.runtime_data, "work_queue", None):
+        queue.cancel()
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

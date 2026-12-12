@@ -5,15 +5,17 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
+from .work_queue import ChangedStateMixin
 
 
-class KeyHelpEntity(CoordinatorEntity):
+class KeyHelpEntity(ChangedStateMixin, CoordinatorEntity):
     """An entity with a stable server/repository identity."""
 
     _attr_has_entity_name = True
 
     def __init__(self, coordinator, entry, description, repository=None):
         super().__init__(coordinator)
+        self.init_changed_state(entry)
         self.entity_description = description
         self.repository = repository
         host = entry.data[CONF_HOST]

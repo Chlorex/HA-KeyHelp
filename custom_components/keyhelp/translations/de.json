@@ -69,7 +69,7 @@
         "data_description": {
           "ip_version": "Passend zur IP-Freigabe des API-Keys wählen."
         },
-        "description": "Abgewählte Kategorien werden nicht mehr abgefragt; ihre Entitäten werden deaktiviert. Erneutes Auswählen aktiviert nur die zuvor durch die Kategorie deaktivierten Entitäten."
+        "description": "Abgewählte Kategorien werden nicht mehr abgefragt. Ihre Entitäten und nicht mehr benötigte Objektgeräte werden automatisch entfernt, auch bereits deaktivierte Einträge aus 0.2.0. Beim erneuten Auswählen werden sie neu angelegt. Große Änderungen erscheinen schrittweise."
       }
     },
     "error": {

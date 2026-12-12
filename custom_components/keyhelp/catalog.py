@@ -1,5 +1,8 @@
 """Monitoring categories and deterministic mapping of entities to categories."""
 
+import asyncio
+
+from . import work_queue
 from .const import DOMAIN
 from .fields import FIELDS  # noqa: F401
 
@@ -44,25 +47,48 @@ def category_for_unique_id(host, unique_id):
     return None
 
 
-def sync_category_entities(hass, entry):
-    """Disable deselected entities and restore only category-owned disables."""
+async def sync_category_entities(hass, entry):
+    """Remove deselected categories, including entries disabled by older versions."""
+    from homeassistant.helpers import device_registry as dr
     from homeassistant.helpers import entity_registry as er
 
     selected = selected_categories(entry)
     registry = er.async_get(hass)
+    mutations = 0
     for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
         category = category_for_unique_id(entry.data["host"], entity.unique_id)
         if category is None:
             continue
         marker = entity.options.get(DOMAIN, {}).get("category_disabled", False)
-        if category not in selected and entity.disabled_by is None:
-            registry.async_update_entity_options(
-                entity.entity_id, DOMAIN, {"category_disabled": True}
-            )
-            registry.async_update_entity(
-                entity.entity_id, disabled_by=er.RegistryEntryDisabler.INTEGRATION
-            )
-        elif category in selected and marker:
+        if marker:
+            # Clear the old integration-owned disable before HA stores the deleted
+            # entry, so selecting the category again can restore it normally.
             registry.async_update_entity_options(entity.entity_id, DOMAIN, {})
             if entity.disabled_by == er.RegistryEntryDisabler.INTEGRATION:
                 registry.async_update_entity(entity.entity_id, disabled_by=None)
+        if category not in selected:
+            registry.async_remove(entity.entity_id)
+            hass.states.async_remove(entity.entity_id)
+            mutations += 1
+            if mutations % work_queue.BATCH_SIZE == 0:
+                await asyncio.sleep(work_queue.BATCH_DELAY)
+    devices = dr.async_get(hass)
+    for device in dr.async_entries_for_config_entry(devices, entry.entry_id):
+        identifiers = [identifier for domain, identifier in device.identifiers if domain == DOMAIN]
+        if not any(
+            identifier != entry.data["host"]
+            and category_for_unique_id(entry.data["host"], identifier) not in selected
+            for identifier in identifiers
+        ):
+            continue
+        if hasattr(device, "config_entry_id"):
+            owned = device.config_entry_id == entry.entry_id
+        else:
+            owned = device.config_entries == {entry.entry_id}
+        if owned and not er.async_entries_for_device(
+            registry, device.id, include_disabled_entities=True
+        ):
+            devices.async_remove_device(device.id)
+            mutations += 1
+            if mutations % work_queue.BATCH_SIZE == 0:
+                await asyncio.sleep(work_queue.BATCH_DELAY)

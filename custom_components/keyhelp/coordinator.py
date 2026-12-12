@@ -33,6 +33,7 @@ class KeyHelpCoordinator(DataUpdateCoordinator):
             hass,
             LOGGER,
             config_entry=entry,
+            always_update=False,
             name=f"KeyHelp {client.host} {category or ('backups' if backups else 'server')}",
             update_interval=timedelta(minutes=entry.options.get(CONF_INTERVAL, DEFAULT_INTERVAL)),
         )

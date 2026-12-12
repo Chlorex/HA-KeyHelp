@@ -1,5 +1,13 @@
 # Änderungen
 
+## 0.2.1
+
+- Abgewählte Kategorien werden aus Entitätsregistry und Zustandsanzeige entfernt; unbenutzte Objektgeräte werden ebenfalls gelöscht.
+- Bereinigt auch zuvor durch 0.2.0 deaktivierte Kategorien und berücksichtigt nur den jeweiligen Hub.
+- Unveränderte Coordinator-Daten lösen keine Zustandsaktualisierung aus; bei Teiländerungen werden nur betroffene Entitäten geschrieben.
+- Registrierung, Zustandsänderungen und große Löschvorgänge werden in kleinen Blöcken verarbeitet, um Nachrichtenspitzen zu reduzieren.
+- Offene Registrierungen werden beim Entladen abgebrochen, damit ausgeschaltete Kategorien nicht nachträglich wieder erscheinen.
+
 ## 0.2.0
 
 - 14 auswählbare Monitoring-Kategorien bei Einrichtung und in den Hub-Optionen.

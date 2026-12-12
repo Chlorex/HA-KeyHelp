@@ -109,7 +109,7 @@ async def test_new_hub_default_all_or_empty_end_to_end(
     assert aioclient_mock.call_count == len(expected) * 2
 
 
-async def test_disable_and_reenable_preserves_manual_disables(hass, aioclient_mock):
+async def test_deselection_removes_entities_and_reselection_recreates_them(hass, aioclient_mock):
     aioclient_mock.get(
         BASE + "emails",
         json=[{"id": 1, "email": "one@example.com", "size": 1000, "catch_all": False}],
@@ -129,12 +129,9 @@ async def test_disable_and_reenable_preserves_manual_disables(hass, aioclient_mo
     hass.config_entries.async_update_entry(entry, options={"categories": []})
     await hass.async_block_till_done()
     assert aioclient_mock.call_count == 0
-    assert registry.async_get(sensor_id).disabled_by == er.RegistryEntryDisabler.INTEGRATION
-    assert registry.async_get(manual).disabled_by == er.RegistryEntryDisabler.USER
-    inactive = hass.states.get(sensor_id)
-    assert inactive is None or (
-        inactive.state == "unavailable" and inactive.attributes.get("restored")
-    )
+    assert registry.async_get(sensor_id) is None
+    assert registry.async_get(manual) is None
+    assert hass.states.get(sensor_id) is None
     aioclient_mock.get(BASE + "emails", json=[{"id": 1, "email": "one@example.com", "size": 2000}])
     hass.config_entries.async_update_entry(entry, options={"categories": ["emails"]})
     await hass.async_block_till_done()

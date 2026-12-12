@@ -39,10 +39,16 @@ umfasst `/domains` und DNS je Hauptdomain. Andere Ressourcen werden nicht heimli
 als Kunden-Unterabfrage nachgeladen. Je ID/Name gleichwertige Detail-Endpunkte
 werden nicht zusätzlich zur vollständigen Listenabfrage aufgerufen.
 
-Beim Abwählen einer Kategorie werden die dazugehörigen Entitäten deaktiviert,
-ohne ihre Kennungen zu löschen. Beim erneuten Aktivieren werden nur die durch
-diese Auswahl deaktivierten Entitäten wieder aktiviert; manuell deaktivierte
-Entitäten bleiben deaktiviert. Konfigurationsänderungen laden den Hub neu.
+Ab Version 0.2.1 werden beim Abwählen einer Kategorie deren Entitäten aus der
+Entitätsregistry entfernt, einschließlich bereits in 0.2.0 deaktivierter Einträge.
+Nicht mehr benötigte Objektgeräte werden ebenfalls entfernt. Der Hub bleibt
+eingerichtet. Beim erneuten Auswählen werden die Entitäten anhand der API-Daten
+neu bereitgestellt. Konfigurationsänderungen laden den Hub neu.
+
+Große Mengen neuer oder entfernter Entitäten werden schrittweise verarbeitet,
+damit die Oberfläche Zeit hat, die Änderungen zu übernehmen. Regelmäßige Abrufe
+schreiben nur tatsächlich geänderte Werte und Erreichbarkeitszustände. Bei großen
+Kategorien kann das vollständige Anlegen oder Entfernen deshalb etwas dauern.
 
 Login-Links, Passwörter, Passworthashes und private Schlüssel sind ausgeschlossen.
 Sendet ein Listenendpunkt sensible Felder mit, werden diese vor dem Speichern im

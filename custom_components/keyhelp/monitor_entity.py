@@ -14,6 +14,7 @@ from .catalog import CATEGORIES, CONF_CATEGORIES
 from .const import DOMAIN
 from .models import timestamp
 from .monitoring import get_path, readings, server_extra_objects
+from .work_queue import ChangedStateMixin
 
 LEGACY_SERVER_PATHS = {
     "meta.hostname",
@@ -34,11 +35,12 @@ def translation_key(category, path):
     return f"field_{category}_{path.replace('.', '_')}"
 
 
-class MonitorEntity(CoordinatorEntity):
+class MonitorEntity(ChangedStateMixin, CoordinatorEntity):
     _attr_has_entity_name = True
 
     def __init__(self, coordinator, entry, category, identity, path, spec):
         super().__init__(coordinator)
+        self.init_changed_state(entry)
         self.category = category
         self.identity = identity
         self.path = path
