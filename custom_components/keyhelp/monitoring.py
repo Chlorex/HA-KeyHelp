@@ -18,7 +18,7 @@ SERVER_SECTIONS = (
 
 
 def get_path(data, path):
-    for part in path.split("."):
+    for part in path.split(".") if isinstance(path, str) else path:
         if not isinstance(data, dict):
             return None
         data = data.get(part)

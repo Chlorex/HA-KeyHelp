@@ -12,7 +12,7 @@ from .api import AccessDenied, InvalidAuth, KeyHelpClient, KeyHelpError
 from .catalog import CONF_CATEGORIES
 from .const import CONF_INTERVAL, DEFAULT_INTERVAL
 from .models import summarize_backups
-from .monitoring import fetch_category, safe_object
+from .monitoring import fetch_category, safe_object, server_extra_objects
 
 LOGGER = logging.getLogger(__name__)
 
@@ -42,6 +42,7 @@ class KeyHelpCoordinator(DataUpdateCoordinator):
         self.category = category or ("backups" if backups else "server")
         self.full = CONF_CATEGORIES in entry.options
         self.repository_ids: set[str] = set()
+        self.server_extra = {}
 
     async def _async_update_data(self):
         try:
@@ -72,7 +73,9 @@ class KeyHelpCoordinator(DataUpdateCoordinator):
                 data = (
                     await self.client.server(full=True) if self.full else await self.client.server()
                 )
-                return safe_object(data, "server")
+                result = safe_object(data, "server")
+                self.server_extra = server_extra_objects(result)
+                return result
             return await fetch_category(self.client, self.category)
         except InvalidAuth as err:
             from .catalog import CATEGORIES

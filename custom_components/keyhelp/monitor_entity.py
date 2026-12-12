@@ -44,6 +44,7 @@ class MonitorEntity(ChangedStateMixin, CoordinatorEntity):
         self.category = category
         self.identity = identity
         self.path = path
+        self.path_parts = tuple(path.split("."))
         self.spec = spec
         host = entry.data["host"]
         self._attr_unique_id = f"{host}_category_{category}|{identity}|{path}"
@@ -98,9 +99,12 @@ class MonitorEntity(ChangedStateMixin, CoordinatorEntity):
         data = self.coordinator.data or {}
         if self.category == "server":
             if self.identity != "server":
-                return get_path(server_extra_objects(data).get(self.identity, {}), self.path)
-            return get_path(data, self.path)
-        return get_path(data.get(self.identity, {}), self.path)
+                extras = getattr(self.coordinator, "server_extra", None)
+                if extras is None:
+                    extras = server_extra_objects(data)
+                return get_path(extras.get(self.identity, {}), self.path_parts)
+            return get_path(data, self.path_parts)
+        return get_path(data.get(self.identity, {}), self.path_parts)
 
     @property
     def available(self):
