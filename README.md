@@ -1,5 +1,58 @@
 # KeyHelp für Home Assistant
 
+## Neu in 0.2.0: Kategorien und vollständiges Monitoring
+
+Beim Einrichten werden im API-Key-Dialog die gewünschten Kategorien ausgewählt.
+Bei neuen Hubs sind alle Monitoring-Kategorien vorausgewählt. Bestehende Hubs
+behalten zunächst Server und Backups; die Auswahl lässt sich über das
+Einstellungsrädchen pro Hub ändern. Auch eine leere Auswahl ist möglich und
+verursacht keine API-Anfragen, einschließlich der Key-Prüfung.
+
+| Kategorie | Daten |
+| --- | --- |
+| Server-Grunddaten und System | Alle sieben `/server`-Abschnitte: Metadaten, Betriebssystem, Last, Ressourcen, Komponenten, PHP-Interpreter, Ports |
+| API-Erreichbarkeit | `/ping` |
+| Administratoren | Konten und Metadaten ohne Zugangsdaten |
+| Kunden | Konten, Limits, Berechtigungen, Statistiken und Traffic des aktuellen Monats |
+| Hostingpläne | Ressourcenlimits und Berechtigungen |
+| Domains und DNS | Domains, Sicherheitseinstellungen, DNS-Zonen und Records je Hauptdomain |
+| Zertifikate | Namen, Ablaufzeiten, Aussteller, gesicherte Domains und Nutzung |
+| E-Mail-Postfächer | Größe, Limits, Status, Aliasse, Weiterleitungen und Schutzoptionen |
+| Datenbanken | Größe, Namen, Benutzer und freigegebene Hosts |
+| FTP-Benutzer | Status und dokumentierte Kontometadaten |
+| Geplante Aufgaben | Status, Typ und Zeitplan; keine Kommandozeilen |
+| Verzeichnisschutz | Status und Konfiguration ohne Passwort/Hash |
+| Backupvorgänge | Bisherige Sicherungssensoren je Repository plus Anzahl und neuester Vorgang aller Typen |
+| Fail2Ban | Gesperrte IP-Adressen und Jails |
+
+Pro Objekt entstehen Sensoren für dokumentierte Werte und Binärsensoren für
+Boolesche Zustände. Arrays erscheinen als Anzahl mit bereinigten Einträgen im
+Attribut `items`. Übersichten enthalten zusätzlich die Anzahl der Objekte.
+Neue Objekte werden während des Betriebs erkannt. Verschwundene Objekte oder
+fehlende Felder werden unverfügbar, statt alte Werte als aktuell auszugeben.
+
+Nur aktivierte Kategorien werden geprüft und regelmäßig geladen. Die Kategorie
+Kunden umfasst `/clients` sowie Statistiken und Traffic je Kunde. Domains und DNS
+umfasst `/domains` und DNS je Hauptdomain. Andere Ressourcen werden nicht heimlich
+als Kunden-Unterabfrage nachgeladen. Je ID/Name gleichwertige Detail-Endpunkte
+werden nicht zusätzlich zur vollständigen Listenabfrage aufgerufen.
+
+Beim Abwählen einer Kategorie werden die dazugehörigen Entitäten deaktiviert,
+ohne ihre Kennungen zu löschen. Beim erneuten Aktivieren werden nur die durch
+diese Auswahl deaktivierten Entitäten wieder aktiviert; manuell deaktivierte
+Entitäten bleiben deaktiviert. Konfigurationsänderungen laden den Hub neu.
+
+Login-Links, Passwörter, Passworthashes und private Schlüssel sind ausgeschlossen.
+Sendet ein Listenendpunkt sensible Felder mit, werden diese vor dem Speichern im
+Coordinator verworfen. Auch freie Notizen/Kontaktdaten, Kommandozeilen und
+zusätzliche Direktiven werden nicht als Monitoringdaten gespeichert.
+
+Die [Abdeckung aller 43 GET-Pfade](docs/get-endpoints.md) erläutert direkte Abrufe,
+gleichwertige Varianten und bewusst ausgeschlossene Login-Endpunkte. Grundlage
+bleibt die lokale OpenAPI-Spezifikation 2.15. Je nach Anzahl von Objekten können
+sehr viele Sensoren entstehen; für große Server empfiehlt sich eine gezielte
+Kategorienauswahl. Der API-Key benötigt Leseberechtigungen für die Auswahl.
+
 ![KeyHelp](assets/logo.png)
 
 Serverdaten und Backupstatus deines KeyHelp-Servers direkt in Home Assistant.

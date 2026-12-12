@@ -1,5 +1,6 @@
 """KeyHelp read-only integration."""
 
+import asyncio
 from dataclasses import dataclass
 
 from homeassistant.config_entries import ConfigEntry
@@ -9,6 +10,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import KeyHelpClient
+from .catalog import selected_categories, sync_category_entities
 from .const import CONF_IP_VERSION, DEFAULT_IP_VERSION, DOMAIN, IP_FAMILIES, PLATFORMS
 from .coordinator import KeyHelpCoordinator
 
@@ -17,9 +19,10 @@ from .coordinator import KeyHelpCoordinator
 class KeyHelpData:
     """Shared runtime state."""
 
-    server: KeyHelpCoordinator
-    backups: KeyHelpCoordinator
+    server: KeyHelpCoordinator | None
+    backups: KeyHelpCoordinator | None
     server_device_id: str
+    categories: dict[str, KeyHelpCoordinator]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -31,11 +34,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         entry.data[CONF_HOST],
         entry.data[CONF_API_KEY],
     )
-    server = KeyHelpCoordinator(hass, entry, client)
-    backups = KeyHelpCoordinator(hass, entry, client, backups=True)
+    selected = selected_categories(entry)
+    coordinators = {
+        category: KeyHelpCoordinator(hass, entry, client, category=category)
+        for category in sorted(selected)
+    }
+    server = coordinators.get("server")
+    backups = coordinators.get("backups")
     # Config flow validates access. Runtime outages remain isolated per endpoint.
-    await server.async_refresh()
-    await backups.async_refresh()
+    await asyncio.gather(*(coordinator.async_refresh() for coordinator in coordinators.values()))
     device = dr.async_get(hass).async_get_or_create(
         config_entry_id=entry.entry_id,
         identifiers={(DOMAIN, entry.data[CONF_HOST])},
@@ -44,7 +51,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         model="KeyHelp",
         configuration_url=f"https://{entry.data[CONF_HOST]}/",
     )
-    entry.runtime_data = KeyHelpData(server, backups, device.id)
+    entry.runtime_data = KeyHelpData(server, backups, device.id, coordinators)
+    sync_category_entities(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))
     return True

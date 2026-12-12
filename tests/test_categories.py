@@ -1,0 +1,186 @@
+"""Category selection controls network traffic, entities and response retention."""
+
+from unittest.mock import AsyncMock, patch
+
+import pytest
+from homeassistant import config_entries
+from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.data_entry_flow import FlowManagerIndexView
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from custom_components.keyhelp.catalog import CATEGORIES, FIELDS
+from custom_components.keyhelp.monitoring import safe_object
+
+BASE = "https://panel.example.com/api/v2/"
+
+
+def entry_for(hass, categories):
+    entry = MockConfigEntry(
+        domain="keyhelp",
+        unique_id="panel.example.com",
+        title="panel.example.com",
+        data={"host": "panel.example.com", "api_key": "KEY"},
+        options={"categories": categories},
+    )
+    entry.add_to_hass(hass)
+    return entry
+
+
+async def test_empty_selection_makes_no_requests(hass, aioclient_mock):
+    entry = entry_for(hass, [])
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert aioclient_mock.call_count == 0
+    assert hass.states.async_all() == []
+
+
+@pytest.mark.parametrize("category", list(CATEGORIES))
+async def test_category_only_fetches_its_endpoints(hass, aioclient_mock, category, server_data):
+    endpoint = CATEGORIES[category][2] or (
+        "server" if category == "server" else "backups/operations"
+    )
+    payload = (
+        server_data
+        if category == "server"
+        else ({"response": "pong"} if category == "ping" else [])
+    )
+    aioclient_mock.get(BASE + endpoint, json=payload)
+    entry = entry_for(hass, [category])
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert {str(url).split("?")[0] for _, url, _, _ in aioclient_mock.mock_calls} == {
+        BASE + endpoint
+    }
+    assert set(entry.runtime_data.categories) == {category}
+
+
+async def test_defaults_all_and_validation_only_selected(hass, aioclient_mock):
+    result = await hass.config_entries.flow.async_init(
+        "keyhelp", context={"source": config_entries.SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"host": "panel.example.com"}
+    )
+    fields = FlowManagerIndexView(hass.config_entries.flow)._prepare_result_json(result)[
+        "data_schema"
+    ]
+    assert next(f for f in fields if f["name"] == "categories")["default"] == list(CATEGORIES)
+    aioclient_mock.get(BASE + "emails", json=[])
+    with patch("custom_components.keyhelp.async_setup_entry", new=AsyncMock(return_value=True)):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {"api_key": "KEY", "categories": ["emails"]}
+        )
+        await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].options["categories"] == ["emails"]
+    assert [url.path for _, url, _, _ in aioclient_mock.mock_calls] == ["/api/v2/emails"]
+
+
+async def test_disable_and_reenable_preserves_manual_disables(hass, aioclient_mock):
+    aioclient_mock.get(
+        BASE + "emails",
+        json=[{"id": 1, "email": "one@example.com", "size": 1000, "catch_all": False}],
+    )
+    entry = entry_for(hass, ["emails"])
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    registry = er.async_get(hass)
+    identifier = "panel.example.com_category_emails|1|size"
+    sensor_id = registry.async_get_entity_id("sensor", "keyhelp", identifier)
+    manual = registry.async_get_entity_id(
+        "sensor", "keyhelp", "panel.example.com_category_emails|1|email"
+    )
+    assert hass.states.get(sensor_id).attributes["unit_of_measurement"] == "GB"
+    registry.async_update_entity(manual, disabled_by=er.RegistryEntryDisabler.USER)
+    aioclient_mock.clear_requests()
+    hass.config_entries.async_update_entry(entry, options={"categories": []})
+    await hass.async_block_till_done()
+    assert aioclient_mock.call_count == 0
+    assert registry.async_get(sensor_id).disabled_by == er.RegistryEntryDisabler.INTEGRATION
+    assert registry.async_get(manual).disabled_by == er.RegistryEntryDisabler.USER
+    assert hass.states.get(sensor_id) is None
+    aioclient_mock.get(BASE + "emails", json=[{"id": 1, "email": "one@example.com", "size": 2000}])
+    hass.config_entries.async_update_entry(entry, options={"categories": ["emails"]})
+    await hass.async_block_till_done()
+    assert registry.async_get(sensor_id).disabled_by is None
+    assert registry.async_get(manual).disabled_by == er.RegistryEntryDisabler.USER
+    assert hass.states.get(sensor_id) is not None
+
+
+async def test_clients_and_dns_details_do_not_fetch_other_categories(hass, aioclient_mock):
+    aioclient_mock.get(
+        BASE + "clients", json=[{"id": 2, "username": "alice", "password_hash": "SECRET"}]
+    )
+    aioclient_mock.get(BASE + "clients/2/stats", json={"disk_space": {"value": 1000, "max": 2000}})
+    aioclient_mock.get(
+        BASE + "clients/2/traffic", json={"http": {"in": 100, "out": 200, "requests": 3}}
+    )
+    aioclient_mock.get(
+        BASE + "domains",
+        json=[
+            {"id": 3, "id_user": 2, "domain": "example.com", "id_parent_domain": 0},
+            {"id": 4, "is_subdomain": True},
+        ],
+    )
+    aioclient_mock.get(
+        BASE + "dns/3",
+        json={
+            "records": {
+                "other": [
+                    {
+                        "host": "@",
+                        "type": "A",
+                        "ttl": 3600,
+                        "value": "192.0.2.1",
+                        "password": "SECRET",
+                    }
+                ]
+            }
+        },
+    )
+    entry = entry_for(hass, ["clients", "domains"])
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    paths = {url.path for _, url, _, _ in aioclient_mock.mock_calls}
+    assert paths == {
+        "/api/v2/clients",
+        "/api/v2/clients/2/stats",
+        "/api/v2/clients/2/traffic",
+        "/api/v2/domains",
+        "/api/v2/dns/3",
+    }
+    assert "SECRET" not in str(entry.runtime_data.categories["clients"].data)
+    assert "SECRET" not in str(entry.runtime_data.categories["domains"].data)
+    assert "SECRET" not in str(hass.states.async_all())
+
+
+async def test_partial_category_and_detail_failures_are_isolated(hass, aioclient_mock):
+    aioclient_mock.get(BASE + "clients", json=[{"id": 1, "username": "alice"}])
+    aioclient_mock.get(BASE + "clients/1/stats", status=403)
+    aioclient_mock.get(BASE + "clients/1/traffic", json={"http": {"requests": 42}})
+    aioclient_mock.get(BASE + "emails", status=500)
+    aioclient_mock.get(BASE + "databases", json=[{"id": 2, "size": 100}])
+    entry = entry_for(hass, ["clients", "emails", "databases"])
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.runtime_data.categories["clients"].last_update_success
+    assert not entry.runtime_data.categories["emails"].last_update_success
+    assert entry.runtime_data.categories["databases"].last_update_success
+    assert "stats" not in entry.runtime_data.categories["clients"].data["1"]
+
+
+def test_secret_and_undocumented_fields_are_not_retained():
+    data = {
+        "id": 1,
+        "name": "cert",
+        "components": {"private_key": "SECRET", "certificate": "PEM"},
+        "password": "SECRET",
+        "unknown": {"password": "SECRET"},
+    }
+    assert safe_object(data, "certificates") == {"id": 1, "name": "cert"}
+    assert all(
+        not any(part.startswith("password") or part == "private_key" for part in key.split("."))
+        for schema in FIELDS.values()
+        for key in schema
+    )

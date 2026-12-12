@@ -2,6 +2,8 @@
 
 import asyncio
 import ipaddress
+import logging
+import re
 from urllib.parse import urlsplit
 
 import aiohttp
@@ -61,14 +63,19 @@ def normalize_host(value: str) -> str:
 
 
 class KeyHelpClient:
-    """Only expose the two supported GET endpoints."""
+    """Read-only monitoring client; no login-link or mutation endpoints."""
 
     def __init__(self, session: aiohttp.ClientSession, host: str, api_key: str) -> None:
         self._session = session
         self.host = host
         self._api_key = api_key
+        self._limit = asyncio.Semaphore(4)
 
     async def _get(self, endpoint: str, params: dict | None = None):
+        async with self._limit:
+            return await self._request(endpoint, params)
+
+    async def _request(self, endpoint: str, params: dict | None = None):
         try:
             async with self._session.get(
                 f"https://{self.host}/api/v2/{endpoint}",
@@ -90,17 +97,17 @@ class KeyHelpClient:
             # Do not log response bodies, headers, URLs or API error messages.
             raise KeyHelpError("Request failed or invalid JSON") from err
 
-    async def server(self) -> dict:
+    async def server(self, *, full=False) -> dict:
         data = await self._get(
             "server",
             {
                 "meta": "true",
                 "operating_system": "true",
                 "utilization": "true",
-                "resources": "false",
-                "components": "false",
-                "additional_php_interpreters": "false",
-                "ports": "false",
+                "resources": "true" if full else "false",
+                "components": "true" if full else "false",
+                "additional_php_interpreters": "true" if full else "false",
+                "ports": "true" if full else "false",
             },
         )
         if not isinstance(data, dict) or not any(
@@ -109,6 +116,24 @@ class KeyHelpClient:
         ):
             raise KeyHelpError("Invalid server response")
         return data
+
+    async def get_monitoring(self, endpoint):
+        from .catalog import CATEGORIES
+
+        allowed = {value[2] for value in CATEGORIES.values() if value[2]}
+        if endpoint not in allowed and not re.fullmatch(
+            r"(?:clients/\d+/(?:stats|traffic)|dns/\d+)", endpoint
+        ):
+            raise KeyHelpError("Unsupported monitoring endpoint")
+        return await self._get(endpoint)
+
+    def report_detail_failure(self, endpoint, error):
+        logging.getLogger(__name__).warning(
+            "KeyHelp %s /api/v2/%s detail unavailable (%s)",
+            self.host,
+            endpoint,
+            type(error).__name__,
+        )
 
     async def backups(self) -> list[dict]:
         data = await self._get("backups/operations")

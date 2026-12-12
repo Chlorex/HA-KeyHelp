@@ -1,0 +1,1105 @@
+{
+  "server": {
+    "meta.hostname": {
+      "type": "string"
+    },
+    "meta.ip_addresses": {
+      "type": "array"
+    },
+    "meta.server_time": {
+      "type": "string",
+      "timestamp": true
+    },
+    "meta.uptime.days": {
+      "type": "integer"
+    },
+    "meta.uptime.hours": {
+      "type": "integer"
+    },
+    "meta.uptime.minutes": {
+      "type": "integer"
+    },
+    "meta.uptime.seconds": {
+      "type": "integer"
+    },
+    "meta.panel_version": {
+      "type": "string"
+    },
+    "meta.panel_build": {
+      "type": "integer"
+    },
+    "meta.api_version": {
+      "type": "string"
+    },
+    "meta.api_docs": {
+      "type": "string"
+    },
+    "meta.keyhelp_pro": {
+      "type": "boolean"
+    },
+    "operating_system.label": {
+      "type": "string"
+    },
+    "operating_system.distribution": {
+      "type": "string"
+    },
+    "operating_system.version": {
+      "type": "string"
+    },
+    "operating_system.architecture": {
+      "type": "string"
+    },
+    "operating_system.end_of_life": {
+      "type": "boolean"
+    },
+    "operating_system.updates.update_count": {
+      "type": "integer"
+    },
+    "operating_system.updates.security_update_count": {
+      "type": "integer"
+    },
+    "operating_system.updates.reboot_required": {
+      "type": "boolean"
+    },
+    "utilization.process_count": {
+      "type": "integer"
+    },
+    "utilization.emails_in_queue": {
+      "type": "integer"
+    },
+    "utilization.load.minute_1": {
+      "type": "number"
+    },
+    "utilization.load.minute_5": {
+      "type": "number"
+    },
+    "utilization.load.minute_15": {
+      "type": "number"
+    },
+    "utilization.load.cpu_count": {
+      "type": "integer"
+    },
+    "utilization.load.percent": {
+      "type": "number",
+      "unit": "%"
+    },
+    "utilization.load.level": {
+      "type": "string"
+    },
+    "utilization.disk_space.free": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "utilization.disk_space.used": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "utilization.disk_space.total": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "utilization.disk_space.percent": {
+      "type": "number",
+      "unit": "%"
+    },
+    "utilization.inodes.free": {
+      "type": "integer"
+    },
+    "utilization.inodes.used": {
+      "type": "integer"
+    },
+    "utilization.inodes.total": {
+      "type": "integer"
+    },
+    "utilization.inodes.percent": {
+      "type": "number",
+      "unit": "%"
+    },
+    "utilization.memory.free": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "utilization.memory.used": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "utilization.memory.total": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "utilization.memory.percent": {
+      "type": "number",
+      "unit": "%"
+    },
+    "utilization.swap.free": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "utilization.swap.used": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "utilization.swap.total": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "utilization.swap.percent": {
+      "type": "number",
+      "unit": "%"
+    },
+    "resources.admin_accounts": {
+      "type": "integer"
+    },
+    "resources.client_accounts": {
+      "type": "integer"
+    },
+    "resources.domains": {
+      "type": "integer"
+    },
+    "resources.subdomains": {
+      "type": "integer"
+    },
+    "resources.email_accounts": {
+      "type": "integer"
+    },
+    "resources.email_addresses": {
+      "type": "integer"
+    },
+    "resources.email_forwardings": {
+      "type": "integer"
+    },
+    "resources.databases": {
+      "type": "integer"
+    },
+    "resources.ftp_users": {
+      "type": "integer"
+    },
+    "resources.scheduled_tasks": {
+      "type": "integer"
+    },
+    "resources.consumed_disk_space": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "resources.traffic": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "components.kernel": {
+      "type": "string"
+    },
+    "components.apache": {
+      "type": "string"
+    },
+    "components.php": {
+      "type": "string"
+    },
+    "components.mariadb": {
+      "type": "string"
+    },
+    "components.mysql": {
+      "type": "string"
+    },
+    "components.proftpd": {
+      "type": "string"
+    },
+    "components.dovecot": {
+      "type": "string"
+    },
+    "components.postfix": {
+      "type": "string"
+    },
+    "additional_php_interpreters": {
+      "type": "array",
+      "properties": [
+        "version",
+        "version_full"
+      ]
+    },
+    "ports": {
+      "type": "array",
+      "properties": [
+        "service",
+        "port",
+        "protocol",
+        "status"
+      ]
+    }
+  },
+  "ping": {
+    "response": {
+      "type": "string"
+    }
+  },
+  "admins": {
+    "id": {
+      "type": "integer"
+    },
+    "username": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "is_main_admin": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": "string",
+      "timestamp": true
+    }
+  },
+  "clients": {
+    "id": {
+      "type": "integer"
+    },
+    "status": {
+      "type": "integer"
+    },
+    "username": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "timestamp": true
+    },
+    "document_root": {
+      "type": "string"
+    },
+    "is_suspended": {
+      "type": "boolean"
+    },
+    "suspend_on": {
+      "type": "string",
+      "timestamp": true
+    },
+    "delete_on": {
+      "type": "string",
+      "timestamp": true
+    },
+    "resource_limits.disk_space": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "resource_limits.files": {
+      "type": "integer"
+    },
+    "resource_limits.traffic": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "resource_limits.domains": {
+      "type": "integer"
+    },
+    "resource_limits.subdomains": {
+      "type": "integer"
+    },
+    "resource_limits.email_accounts": {
+      "type": "integer"
+    },
+    "resource_limits.email_addresses": {
+      "type": "integer"
+    },
+    "resource_limits.email_forwardings": {
+      "type": "integer"
+    },
+    "resource_limits.databases": {
+      "type": "integer"
+    },
+    "resource_limits.ftp_users": {
+      "type": "integer"
+    },
+    "resource_limits.scheduled_tasks": {
+      "type": "integer"
+    },
+    "permissions.ftp": {
+      "type": "boolean"
+    },
+    "permissions.php": {
+      "type": "boolean"
+    },
+    "permissions.perl": {
+      "type": "boolean"
+    },
+    "permissions.ssh": {
+      "type": "boolean"
+    },
+    "permissions.backup": {
+      "type": "boolean"
+    },
+    "permissions.panel_access": {
+      "type": "boolean"
+    },
+    "permissions.domain_security": {
+      "type": "boolean"
+    },
+    "permissions.domain_email": {
+      "type": "boolean"
+    },
+    "permissions.certificate_management": {
+      "type": "boolean"
+    },
+    "permissions.file_manager": {
+      "type": "boolean"
+    },
+    "permissions.dns_editor": {
+      "type": "boolean"
+    },
+    "permissions.database_remote_access": {
+      "type": "boolean"
+    },
+    "permissions.update_contact_data": {
+      "type": "boolean"
+    },
+    "permissions.email_catchall": {
+      "type": "boolean"
+    },
+    "permissions.delete_main_domain": {
+      "type": "boolean"
+    },
+    "permissions.applications": {
+      "type": "boolean"
+    },
+    "permissions.ssh_jail": {
+      "type": "boolean"
+    },
+    "php.memory_limit": {
+      "type": "string"
+    },
+    "php.max_execution_time": {
+      "type": "integer"
+    },
+    "php.post_max_size": {
+      "type": "string"
+    },
+    "php.upload_max_filesize": {
+      "type": "string"
+    },
+    "php.open_basedir": {
+      "type": "string"
+    },
+    "php.disable_functions": {
+      "type": "string"
+    },
+    "php_fpm.pm": {
+      "type": "string"
+    },
+    "php_fpm.max_children": {
+      "type": "integer"
+    },
+    "php_fpm.max_requests": {
+      "type": "integer"
+    },
+    "php_fpm.min_spare_servers": {
+      "type": "integer"
+    },
+    "php_fpm.max_spare_servers": {
+      "type": "integer"
+    },
+    "php_fpm.status": {
+      "type": "boolean"
+    },
+    "php_fpm.status_ip_restriction": {
+      "type": "string"
+    }
+  },
+  "client_stats": {
+    "disk_space.value": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "disk_space.max": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "files.value": {
+      "type": "integer"
+    },
+    "files.max": {
+      "type": "integer"
+    },
+    "traffic.value": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "traffic.max": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "domains.value": {
+      "type": "integer"
+    },
+    "domains.max": {
+      "type": "integer"
+    },
+    "subdomains.value": {
+      "type": "integer"
+    },
+    "subdomains.max": {
+      "type": "integer"
+    },
+    "email_accounts.value": {
+      "type": "integer"
+    },
+    "email_accounts.max": {
+      "type": "integer"
+    },
+    "email_addresses.value": {
+      "type": "integer"
+    },
+    "email_addresses.max": {
+      "type": "integer"
+    },
+    "email_forwardings.value": {
+      "type": "integer"
+    },
+    "email_forwardings.max": {
+      "type": "integer"
+    },
+    "databases.value": {
+      "type": "integer"
+    },
+    "databases.max": {
+      "type": "integer"
+    },
+    "ftp_users.value": {
+      "type": "integer"
+    },
+    "ftp_users.max": {
+      "type": "integer"
+    },
+    "scheduled_tasks.value": {
+      "type": "integer"
+    },
+    "scheduled_tasks.max": {
+      "type": "integer"
+    }
+  },
+  "client_traffic": {
+    "http.in": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "http.out": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "http.requests": {
+      "type": "integer"
+    },
+    "ftp.in": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "ftp.out": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "ftp.requests": {
+      "type": "integer"
+    },
+    "pop3.in": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "pop3.out": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "pop3.requests": {
+      "type": "integer"
+    },
+    "imap.in": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "imap.out": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "imap.requests": {
+      "type": "integer"
+    },
+    "smtp.in": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "smtp.out": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "smtp.requests": {
+      "type": "integer"
+    }
+  },
+  "hosting_plans": {
+    "id": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "resources.disk_space": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "resources.traffic": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "resources.domains": {
+      "type": "integer"
+    },
+    "resources.subdomains": {
+      "type": "integer"
+    },
+    "resources.email_accounts": {
+      "type": "integer"
+    },
+    "resources.email_addresses": {
+      "type": "integer"
+    },
+    "resources.email_forwardings": {
+      "type": "integer"
+    },
+    "resources.databases": {
+      "type": "integer"
+    },
+    "resources.ftp_users": {
+      "type": "integer"
+    },
+    "resources.scheduled_tasks": {
+      "type": "integer"
+    },
+    "permissions.ftp": {
+      "type": "boolean"
+    },
+    "permissions.php": {
+      "type": "boolean"
+    },
+    "permissions.perl": {
+      "type": "boolean"
+    },
+    "permissions.ssh": {
+      "type": "boolean"
+    },
+    "permissions.backup": {
+      "type": "boolean"
+    },
+    "permissions.panel_access": {
+      "type": "boolean"
+    },
+    "permissions.domain_security": {
+      "type": "boolean"
+    },
+    "permissions.domain_email": {
+      "type": "boolean"
+    },
+    "permissions.certificate_management": {
+      "type": "boolean"
+    },
+    "permissions.file_manager": {
+      "type": "boolean"
+    },
+    "permissions.dns_editor": {
+      "type": "boolean"
+    },
+    "permissions.database_remote_access": {
+      "type": "boolean"
+    },
+    "permissions.update_contact_data": {
+      "type": "boolean"
+    },
+    "permissions.email_catchall": {
+      "type": "boolean"
+    },
+    "permissions.delete_main_domain": {
+      "type": "boolean"
+    },
+    "permissions.applications": {
+      "type": "boolean"
+    },
+    "permissions.ssh_jail": {
+      "type": "boolean"
+    },
+    "php.memory_limit": {
+      "type": "string"
+    },
+    "php.max_execution_time": {
+      "type": "integer"
+    },
+    "php.post_max_size": {
+      "type": "string"
+    },
+    "php.upload_max_filesize": {
+      "type": "string"
+    },
+    "php.open_basedir": {
+      "type": "string"
+    },
+    "php.disable_functions": {
+      "type": "string"
+    },
+    "php_fpm.pm": {
+      "type": "string"
+    },
+    "php_fpm.max_children": {
+      "type": "integer"
+    },
+    "php_fpm.max_requests": {
+      "type": "integer"
+    },
+    "php_fpm.min_spare_servers": {
+      "type": "integer"
+    },
+    "php_fpm.max_spare_servers": {
+      "type": "integer"
+    },
+    "php_fpm.status": {
+      "type": "boolean"
+    },
+    "php_fpm.status_ip_restriction": {
+      "type": "string"
+    }
+  },
+  "domains": {
+    "id": {
+      "type": "integer"
+    },
+    "id_user": {
+      "type": "integer"
+    },
+    "id_parent_domain": {
+      "type": "integer"
+    },
+    "status": {
+      "type": "integer"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "domain_utf8": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "timestamp": true
+    },
+    "php_version": {
+      "type": "string"
+    },
+    "traffic": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "is_disabled": {
+      "type": "boolean"
+    },
+    "delete_on": {
+      "type": "string",
+      "timestamp": true
+    },
+    "dkim_selector": {
+      "type": "string"
+    },
+    "dkim_record": {
+      "type": "string"
+    },
+    "is_custom_dns": {
+      "type": "boolean"
+    },
+    "is_dns_disabled": {
+      "type": "boolean"
+    },
+    "is_subdomain": {
+      "type": "boolean"
+    },
+    "is_system_domain": {
+      "type": "boolean"
+    },
+    "is_email_domain": {
+      "type": "boolean"
+    },
+    "is_email_sending_only": {
+      "type": "boolean"
+    },
+    "target.target": {
+      "type": "string"
+    },
+    "target.is_forwarding": {
+      "type": "boolean"
+    },
+    "target.forwarding_type": {
+      "type": "integer"
+    },
+    "security.id_certificate": {
+      "type": "integer"
+    },
+    "security.lets_encrypt": {
+      "type": "boolean"
+    },
+    "security.is_prefer_https": {
+      "type": "boolean"
+    },
+    "security.is_hsts": {
+      "type": "boolean"
+    },
+    "security.hsts_max_age": {
+      "type": "integer"
+    },
+    "security.hsts_include": {
+      "type": "boolean"
+    },
+    "security.hsts_preload": {
+      "type": "boolean"
+    },
+    "apache.http_directives": {
+      "type": "string"
+    },
+    "apache.https_directives": {
+      "type": "string"
+    }
+  },
+  "dns": {
+    "is_custom_dns": {
+      "type": "boolean"
+    },
+    "is_dns_disabled": {
+      "type": "boolean"
+    },
+    "dkim_record": {
+      "type": "string"
+    },
+    "records.soa.ttl": {
+      "type": "integer"
+    },
+    "records.soa.primary_ns": {
+      "type": "string"
+    },
+    "records.soa.rname": {
+      "type": "string"
+    },
+    "records.soa.refresh": {
+      "type": "integer"
+    },
+    "records.soa.retry": {
+      "type": "integer"
+    },
+    "records.soa.expire": {
+      "type": "integer"
+    },
+    "records.soa.minimum": {
+      "type": "integer"
+    },
+    "records.other": {
+      "type": "array",
+      "properties": [
+        "host",
+        "ttl",
+        "type",
+        "value"
+      ]
+    }
+  },
+  "certificates": {
+    "id": {
+      "type": "integer"
+    },
+    "id_user": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "secured_domains": {
+      "type": "array"
+    },
+    "valid_till": {
+      "type": "string",
+      "timestamp": true
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "usage.domain_count": {
+      "type": "integer"
+    },
+    "usage.server_service": {
+      "type": "boolean"
+    }
+  },
+  "emails": {
+    "id": {
+      "type": "integer"
+    },
+    "id_user": {
+      "type": "integer"
+    },
+    "id_domain": {
+      "type": "integer"
+    },
+    "status": {
+      "type": "integer"
+    },
+    "email": {
+      "type": "string"
+    },
+    "email_utf8": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "size": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "max_size": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "catch_all": {
+      "type": "boolean"
+    },
+    "store_forwarded_emails": {
+      "type": "boolean"
+    },
+    "aliases": {
+      "type": "array"
+    },
+    "aliases_utf8": {
+      "type": "array"
+    },
+    "forwardings": {
+      "type": "array"
+    },
+    "forwardings_utf8": {
+      "type": "array"
+    },
+    "protection.check_spam": {
+      "type": "boolean"
+    },
+    "protection.check_virus": {
+      "type": "boolean"
+    },
+    "protection.spam_tag_score": {
+      "type": "number"
+    },
+    "protection.spam_reject_score": {
+      "type": "number"
+    },
+    "protection.spam_rewrite_subject": {
+      "type": "boolean"
+    },
+    "protection.spam_score": {
+      "type": "number"
+    },
+    "protection.spam_move_to_junk": {
+      "type": "boolean"
+    },
+    "protection.blacklist": {
+      "type": "array"
+    },
+    "protection.whitelist": {
+      "type": "array"
+    },
+    "expunge_junk": {
+      "type": "integer"
+    },
+    "expunge_trash": {
+      "type": "integer"
+    }
+  },
+  "databases": {
+    "id": {
+      "type": "integer"
+    },
+    "id_user": {
+      "type": "integer"
+    },
+    "database_name": {
+      "type": "string"
+    },
+    "database_username": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "size": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "remote_hosts": {
+      "type": "array"
+    }
+  },
+  "ftp_users": {
+    "id": {
+      "type": "integer"
+    },
+    "id_user": {
+      "type": "integer"
+    },
+    "status": {
+      "type": "integer"
+    },
+    "username": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "home_directory": {
+      "type": "string"
+    }
+  },
+  "scheduled_tasks": {
+    "id": {
+      "type": "integer"
+    },
+    "id_user": {
+      "type": "integer"
+    },
+    "status": {
+      "type": "integer"
+    },
+    "type": {
+      "type": "string"
+    },
+    "php_interpreter": {
+      "type": "string"
+    },
+    "notify": {
+      "type": "string"
+    },
+    "emails": {
+      "type": "array"
+    },
+    "description": {
+      "type": "string"
+    },
+    "schedule.minute": {
+      "type": "string"
+    },
+    "schedule.hour": {
+      "type": "string"
+    },
+    "schedule.day_of_month": {
+      "type": "string"
+    },
+    "schedule.month": {
+      "type": "string"
+    },
+    "schedule.day_of_week": {
+      "type": "string"
+    }
+  },
+  "directory_protections": {
+    "id": {
+      "type": "integer"
+    },
+    "id_user": {
+      "type": "integer"
+    },
+    "status": {
+      "type": "integer"
+    },
+    "path": {
+      "type": "string"
+    },
+    "exceptions": {
+      "type": "array"
+    },
+    "auth_name": {
+      "type": "string"
+    },
+    "username": {
+      "type": "string"
+    }
+  },
+  "fail2ban": {
+    "ip": {
+      "type": "string"
+    },
+    "jail": {
+      "type": "string"
+    }
+  },
+  "backup_operation": {
+    "id_user": {
+      "type": "integer"
+    },
+    "id_repository": {
+      "type": "integer"
+    },
+    "type": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "progress": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string"
+    },
+    "size_change": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "started_at": {
+      "type": "string",
+      "timestamp": true
+    },
+    "ended_at": {
+      "type": "string",
+      "timestamp": true
+    }
+  },
+  "backups": {
+    "latest.id_user": {
+      "type": "integer"
+    },
+    "latest.id_repository": {
+      "type": "integer"
+    },
+    "latest.type": {
+      "type": "string"
+    },
+    "latest.state": {
+      "type": "string"
+    },
+    "latest.progress": {
+      "type": "number"
+    },
+    "latest.description": {
+      "type": "string"
+    },
+    "latest.size_change": {
+      "type": "integer",
+      "unit": "B"
+    },
+    "latest.started_at": {
+      "type": "string",
+      "timestamp": true
+    },
+    "latest.ended_at": {
+      "type": "string",
+      "timestamp": true
+    },
+    "operation_count": {
+      "type": "integer"
+    }
+  }
+}

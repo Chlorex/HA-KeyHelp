@@ -53,7 +53,16 @@ async def test_ipv6_selection_used_for_validation_and_saved(
         patch("homeassistant.config_entries.ConfigEntries.async_reload", return_value=True),
     ):
         result = await hass.config_entries.flow.async_configure(
-            result["flow_id"], {"api_key": "NEW", "ip_version": "ipv6"}
+            result["flow_id"],
+            {
+                "api_key": "NEW",
+                "ip_version": "ipv6",
+                **(
+                    {"categories": ["server", "backups"]}
+                    if source == config_entries.SOURCE_USER
+                    else {}
+                ),
+            },
         )
         await hass.async_block_till_done()
     get_session.assert_called_once_with(hass, family=expected_family)
@@ -84,10 +93,10 @@ async def test_add_two_hubs_with_overlapping_flows(hass, aioclient_mock, server_
         aioclient_mock.get(f"https://{host}/api/v2/backups/operations", json=[])
     with patch("custom_components.keyhelp.async_setup_entry", new=AsyncMock(return_value=True)):
         first = await hass.config_entries.flow.async_configure(
-            first["flow_id"], {"api_key": "KEY_ONE"}
+            first["flow_id"], {"api_key": "KEY_ONE", "categories": ["server", "backups"]}
         )
         second = await hass.config_entries.flow.async_configure(
-            second["flow_id"], {"api_key": "KEY_TWO"}
+            second["flow_id"], {"api_key": "KEY_TWO", "categories": ["server", "backups"]}
         )
         await hass.async_block_till_done()
     first_entry, second_entry = first["result"], second["result"]
@@ -166,7 +175,7 @@ async def test_two_steps(hass):
         patch("custom_components.keyhelp.async_setup_entry", new=AsyncMock(return_value=True)),
     ):
         result = await hass.config_entries.flow.async_configure(
-            result["flow_id"], {"api_key": "SECRET"}
+            result["flow_id"], {"api_key": "SECRET", "categories": ["server", "backups"]}
         )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"] == {"host": "panel.example.com", "api_key": "SECRET"}
@@ -193,7 +202,7 @@ async def test_errors(hass, exception, error):
         new=AsyncMock(side_effect=exception),
     ):
         result = await hass.config_entries.flow.async_configure(
-            result["flow_id"], {"api_key": "SECRET"}
+            result["flow_id"], {"api_key": "SECRET", "categories": ["server", "backups"]}
         )
     assert result["errors"] == {"base": error}
 
@@ -227,7 +236,11 @@ async def test_options(hass, minutes):
         result["flow_id"], {"scan_interval": minutes}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["data"] == {"scan_interval": minutes, "ip_version": "auto"}
+    assert result["data"] == {
+        "scan_interval": minutes,
+        "ip_version": "auto",
+        "categories": ["backups", "server"],
+    }
 
 
 async def test_options_form_can_be_serialized_for_frontend(hass):

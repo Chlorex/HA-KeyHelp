@@ -18,9 +18,13 @@ DESCRIPTIONS = (
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    add_repository_entities(
-        entry.runtime_data.backups, entry, async_add_entities, KeyHelpBinarySensor, DESCRIPTIONS
-    )
+    if entry.runtime_data.backups:
+        add_repository_entities(
+            entry.runtime_data.backups, entry, async_add_entities, KeyHelpBinarySensor, DESCRIPTIONS
+        )
+    from .monitor_entity import setup_monitor_entities
+
+    setup_monitor_entities(entry, async_add_entities, binary=True)
 
 
 class KeyHelpBinarySensor(KeyHelpEntity, BinarySensorEntity):

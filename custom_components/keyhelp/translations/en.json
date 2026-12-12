@@ -11,10 +11,11 @@
       },
       "credentials": {
         "title": "API key",
-        "description": "Server: **{host}**. This API key is saved only for this server.\n\nEnable the API in KeyHelp under Configuration → API. [Create an API key]({api_url}), allow read access to server information and backup operations, and permit the outgoing IP address of Home Assistant. Then enter the API key.",
+        "description": "Server: **{host}**. This API key is saved only for this server.\n\nEnable the API in KeyHelp under Configuration → API. [Create an API key]({api_url}), allow read access to server information and backup operations, and permit the outgoing IP address of Home Assistant. Then enter the API key.\n\nSelect categories to monitor. Only selected categories are validated and polled. An empty selection makes no API requests.",
         "data": {
           "api_key": "API key",
-          "ip_version": "Connect using"
+          "ip_version": "Connect using",
+          "categories": "API categories"
         },
         "data_description": {
           "ip_version": "For an IPv6-only allowlist select Only IPv6; likewise for IPv4. Automatic can use either protocol."
@@ -62,11 +63,13 @@
         "title": "Updates",
         "data": {
           "scan_interval": "Polling interval (minutes, 1–60)",
-          "ip_version": "Connect using"
+          "ip_version": "Connect using",
+          "categories": "API categories"
         },
         "data_description": {
           "ip_version": "Match the IP allowlist of this server API key."
-        }
+        },
+        "description": "Deselected categories are not polled and their entities are disabled. Selecting them again enables only entities disabled by the category."
       }
     },
     "error": {
@@ -122,11 +125,1025 @@
       },
       "last_success": {
         "name": "Last successful backup"
+      },
+      "field_server_meta_hostname": {
+        "name": "Meta / hostname"
+      },
+      "field_server_meta_ip_addresses": {
+        "name": "Meta / ip addresses"
+      },
+      "field_server_meta_server_time": {
+        "name": "Meta / server time"
+      },
+      "field_server_meta_uptime_days": {
+        "name": "Meta / uptime / days"
+      },
+      "field_server_meta_uptime_hours": {
+        "name": "Meta / uptime / hours"
+      },
+      "field_server_meta_uptime_minutes": {
+        "name": "Meta / uptime / minutes"
+      },
+      "field_server_meta_uptime_seconds": {
+        "name": "Meta / uptime / seconds"
+      },
+      "field_server_meta_panel_version": {
+        "name": "Meta / panel version"
+      },
+      "field_server_meta_panel_build": {
+        "name": "Meta / panel build"
+      },
+      "field_server_meta_api_version": {
+        "name": "Meta / api version"
+      },
+      "field_server_meta_api_docs": {
+        "name": "Meta / api docs"
+      },
+      "field_server_operating_system_label": {
+        "name": "Operating system / label"
+      },
+      "field_server_operating_system_distribution": {
+        "name": "Operating system / distribution"
+      },
+      "field_server_operating_system_version": {
+        "name": "Operating system / version"
+      },
+      "field_server_operating_system_architecture": {
+        "name": "Operating system / architecture"
+      },
+      "field_server_operating_system_updates_update_count": {
+        "name": "Operating system / updates / update count"
+      },
+      "field_server_operating_system_updates_security_update_count": {
+        "name": "Operating system / updates / security update count"
+      },
+      "field_server_utilization_process_count": {
+        "name": "Utilization / process count"
+      },
+      "field_server_utilization_emails_in_queue": {
+        "name": "Utilization / emails in queue"
+      },
+      "field_server_utilization_load_minute_1": {
+        "name": "Utilization / load / minute 1"
+      },
+      "field_server_utilization_load_minute_5": {
+        "name": "Utilization / load / minute 5"
+      },
+      "field_server_utilization_load_minute_15": {
+        "name": "Utilization / load / minute 15"
+      },
+      "field_server_utilization_load_cpu_count": {
+        "name": "Utilization / load / cpu count"
+      },
+      "field_server_utilization_load_percent": {
+        "name": "Utilization / load / percent"
+      },
+      "field_server_utilization_load_level": {
+        "name": "Utilization / load / level"
+      },
+      "field_server_utilization_disk_space_free": {
+        "name": "Utilization / disk space / free"
+      },
+      "field_server_utilization_disk_space_used": {
+        "name": "Utilization / disk space / used"
+      },
+      "field_server_utilization_disk_space_total": {
+        "name": "Utilization / disk space / total"
+      },
+      "field_server_utilization_disk_space_percent": {
+        "name": "Utilization / disk space / percent"
+      },
+      "field_server_utilization_inodes_free": {
+        "name": "Utilization / inodes / free"
+      },
+      "field_server_utilization_inodes_used": {
+        "name": "Utilization / inodes / used"
+      },
+      "field_server_utilization_inodes_total": {
+        "name": "Utilization / inodes / total"
+      },
+      "field_server_utilization_inodes_percent": {
+        "name": "Utilization / inodes / percent"
+      },
+      "field_server_utilization_memory_free": {
+        "name": "Utilization / memory / free"
+      },
+      "field_server_utilization_memory_used": {
+        "name": "Utilization / memory / used"
+      },
+      "field_server_utilization_memory_total": {
+        "name": "Utilization / memory / total"
+      },
+      "field_server_utilization_memory_percent": {
+        "name": "Utilization / memory / percent"
+      },
+      "field_server_utilization_swap_free": {
+        "name": "Utilization / swap / free"
+      },
+      "field_server_utilization_swap_used": {
+        "name": "Utilization / swap / used"
+      },
+      "field_server_utilization_swap_total": {
+        "name": "Utilization / swap / total"
+      },
+      "field_server_utilization_swap_percent": {
+        "name": "Utilization / swap / percent"
+      },
+      "field_server_resources_admin_accounts": {
+        "name": "Resources / admin accounts"
+      },
+      "field_server_resources_client_accounts": {
+        "name": "Resources / client accounts"
+      },
+      "field_server_resources_domains": {
+        "name": "Resources / domains"
+      },
+      "field_server_resources_subdomains": {
+        "name": "Resources / subdomains"
+      },
+      "field_server_resources_email_accounts": {
+        "name": "Resources / email accounts"
+      },
+      "field_server_resources_email_addresses": {
+        "name": "Resources / email addresses"
+      },
+      "field_server_resources_email_forwardings": {
+        "name": "Resources / email forwardings"
+      },
+      "field_server_resources_databases": {
+        "name": "Resources / databases"
+      },
+      "field_server_resources_ftp_users": {
+        "name": "Resources / ftp users"
+      },
+      "field_server_resources_scheduled_tasks": {
+        "name": "Resources / scheduled tasks"
+      },
+      "field_server_resources_consumed_disk_space": {
+        "name": "Resources / consumed disk space"
+      },
+      "field_server_resources_traffic": {
+        "name": "Resources / traffic"
+      },
+      "field_server_components_kernel": {
+        "name": "Components / kernel"
+      },
+      "field_server_components_apache": {
+        "name": "Components / apache"
+      },
+      "field_server_components_php": {
+        "name": "Components / php"
+      },
+      "field_server_components_mariadb": {
+        "name": "Components / mariadb"
+      },
+      "field_server_components_mysql": {
+        "name": "Components / mysql"
+      },
+      "field_server_components_proftpd": {
+        "name": "Components / proftpd"
+      },
+      "field_server_components_dovecot": {
+        "name": "Components / dovecot"
+      },
+      "field_server_components_postfix": {
+        "name": "Components / postfix"
+      },
+      "field_server_additional_php_interpreters": {
+        "name": "Additional php interpreters"
+      },
+      "field_server_ports": {
+        "name": "Ports"
+      },
+      "field_server_count": {
+        "name": "Server and system count"
+      },
+      "field_ping_response": {
+        "name": "Response"
+      },
+      "field_ping_count": {
+        "name": "API availability count"
+      },
+      "field_admins_id": {
+        "name": "Id"
+      },
+      "field_admins_username": {
+        "name": "Username"
+      },
+      "field_admins_language": {
+        "name": "Language"
+      },
+      "field_admins_email": {
+        "name": "Email"
+      },
+      "field_admins_created_at": {
+        "name": "Created at"
+      },
+      "field_admins_count": {
+        "name": "Administrators count"
+      },
+      "field_clients_id": {
+        "name": "Id"
+      },
+      "field_clients_status": {
+        "name": "Status"
+      },
+      "field_clients_username": {
+        "name": "Username"
+      },
+      "field_clients_language": {
+        "name": "Language"
+      },
+      "field_clients_email": {
+        "name": "Email"
+      },
+      "field_clients_created_at": {
+        "name": "Created at"
+      },
+      "field_clients_document_root": {
+        "name": "Document root"
+      },
+      "field_clients_suspend_on": {
+        "name": "Suspend on"
+      },
+      "field_clients_delete_on": {
+        "name": "Delete on"
+      },
+      "field_clients_resource_limits_disk_space": {
+        "name": "Resource limits / disk space"
+      },
+      "field_clients_resource_limits_files": {
+        "name": "Resource limits / files"
+      },
+      "field_clients_resource_limits_traffic": {
+        "name": "Resource limits / traffic"
+      },
+      "field_clients_resource_limits_domains": {
+        "name": "Resource limits / domains"
+      },
+      "field_clients_resource_limits_subdomains": {
+        "name": "Resource limits / subdomains"
+      },
+      "field_clients_resource_limits_email_accounts": {
+        "name": "Resource limits / email accounts"
+      },
+      "field_clients_resource_limits_email_addresses": {
+        "name": "Resource limits / email addresses"
+      },
+      "field_clients_resource_limits_email_forwardings": {
+        "name": "Resource limits / email forwardings"
+      },
+      "field_clients_resource_limits_databases": {
+        "name": "Resource limits / databases"
+      },
+      "field_clients_resource_limits_ftp_users": {
+        "name": "Resource limits / ftp users"
+      },
+      "field_clients_resource_limits_scheduled_tasks": {
+        "name": "Resource limits / scheduled tasks"
+      },
+      "field_clients_php_memory_limit": {
+        "name": "Php / memory limit"
+      },
+      "field_clients_php_max_execution_time": {
+        "name": "Php / max execution time"
+      },
+      "field_clients_php_post_max_size": {
+        "name": "Php / post max size"
+      },
+      "field_clients_php_upload_max_filesize": {
+        "name": "Php / upload max filesize"
+      },
+      "field_clients_php_open_basedir": {
+        "name": "Php / open basedir"
+      },
+      "field_clients_php_disable_functions": {
+        "name": "Php / disable functions"
+      },
+      "field_clients_php_fpm_pm": {
+        "name": "Php fpm / pm"
+      },
+      "field_clients_php_fpm_max_children": {
+        "name": "Php fpm / max children"
+      },
+      "field_clients_php_fpm_max_requests": {
+        "name": "Php fpm / max requests"
+      },
+      "field_clients_php_fpm_min_spare_servers": {
+        "name": "Php fpm / min spare servers"
+      },
+      "field_clients_php_fpm_max_spare_servers": {
+        "name": "Php fpm / max spare servers"
+      },
+      "field_clients_php_fpm_status_ip_restriction": {
+        "name": "Php fpm / status ip restriction"
+      },
+      "field_clients_stats_disk_space_value": {
+        "name": "Stats / disk space / value"
+      },
+      "field_clients_stats_disk_space_max": {
+        "name": "Stats / disk space / max"
+      },
+      "field_clients_stats_files_value": {
+        "name": "Stats / files / value"
+      },
+      "field_clients_stats_files_max": {
+        "name": "Stats / files / max"
+      },
+      "field_clients_stats_traffic_value": {
+        "name": "Stats / traffic / value"
+      },
+      "field_clients_stats_traffic_max": {
+        "name": "Stats / traffic / max"
+      },
+      "field_clients_stats_domains_value": {
+        "name": "Stats / domains / value"
+      },
+      "field_clients_stats_domains_max": {
+        "name": "Stats / domains / max"
+      },
+      "field_clients_stats_subdomains_value": {
+        "name": "Stats / subdomains / value"
+      },
+      "field_clients_stats_subdomains_max": {
+        "name": "Stats / subdomains / max"
+      },
+      "field_clients_stats_email_accounts_value": {
+        "name": "Stats / email accounts / value"
+      },
+      "field_clients_stats_email_accounts_max": {
+        "name": "Stats / email accounts / max"
+      },
+      "field_clients_stats_email_addresses_value": {
+        "name": "Stats / email addresses / value"
+      },
+      "field_clients_stats_email_addresses_max": {
+        "name": "Stats / email addresses / max"
+      },
+      "field_clients_stats_email_forwardings_value": {
+        "name": "Stats / email forwardings / value"
+      },
+      "field_clients_stats_email_forwardings_max": {
+        "name": "Stats / email forwardings / max"
+      },
+      "field_clients_stats_databases_value": {
+        "name": "Stats / databases / value"
+      },
+      "field_clients_stats_databases_max": {
+        "name": "Stats / databases / max"
+      },
+      "field_clients_stats_ftp_users_value": {
+        "name": "Stats / ftp users / value"
+      },
+      "field_clients_stats_ftp_users_max": {
+        "name": "Stats / ftp users / max"
+      },
+      "field_clients_stats_scheduled_tasks_value": {
+        "name": "Stats / scheduled tasks / value"
+      },
+      "field_clients_stats_scheduled_tasks_max": {
+        "name": "Stats / scheduled tasks / max"
+      },
+      "field_clients_traffic_http_in": {
+        "name": "Traffic / http / in"
+      },
+      "field_clients_traffic_http_out": {
+        "name": "Traffic / http / out"
+      },
+      "field_clients_traffic_http_requests": {
+        "name": "Traffic / http / requests"
+      },
+      "field_clients_traffic_ftp_in": {
+        "name": "Traffic / ftp / in"
+      },
+      "field_clients_traffic_ftp_out": {
+        "name": "Traffic / ftp / out"
+      },
+      "field_clients_traffic_ftp_requests": {
+        "name": "Traffic / ftp / requests"
+      },
+      "field_clients_traffic_pop3_in": {
+        "name": "Traffic / pop3 / in"
+      },
+      "field_clients_traffic_pop3_out": {
+        "name": "Traffic / pop3 / out"
+      },
+      "field_clients_traffic_pop3_requests": {
+        "name": "Traffic / pop3 / requests"
+      },
+      "field_clients_traffic_imap_in": {
+        "name": "Traffic / imap / in"
+      },
+      "field_clients_traffic_imap_out": {
+        "name": "Traffic / imap / out"
+      },
+      "field_clients_traffic_imap_requests": {
+        "name": "Traffic / imap / requests"
+      },
+      "field_clients_traffic_smtp_in": {
+        "name": "Traffic / smtp / in"
+      },
+      "field_clients_traffic_smtp_out": {
+        "name": "Traffic / smtp / out"
+      },
+      "field_clients_traffic_smtp_requests": {
+        "name": "Traffic / smtp / requests"
+      },
+      "field_clients_count": {
+        "name": "Clients, statistics and traffic count"
+      },
+      "field_hosting_plans_id": {
+        "name": "Id"
+      },
+      "field_hosting_plans_name": {
+        "name": "Name"
+      },
+      "field_hosting_plans_resources_disk_space": {
+        "name": "Resources / disk space"
+      },
+      "field_hosting_plans_resources_traffic": {
+        "name": "Resources / traffic"
+      },
+      "field_hosting_plans_resources_domains": {
+        "name": "Resources / domains"
+      },
+      "field_hosting_plans_resources_subdomains": {
+        "name": "Resources / subdomains"
+      },
+      "field_hosting_plans_resources_email_accounts": {
+        "name": "Resources / email accounts"
+      },
+      "field_hosting_plans_resources_email_addresses": {
+        "name": "Resources / email addresses"
+      },
+      "field_hosting_plans_resources_email_forwardings": {
+        "name": "Resources / email forwardings"
+      },
+      "field_hosting_plans_resources_databases": {
+        "name": "Resources / databases"
+      },
+      "field_hosting_plans_resources_ftp_users": {
+        "name": "Resources / ftp users"
+      },
+      "field_hosting_plans_resources_scheduled_tasks": {
+        "name": "Resources / scheduled tasks"
+      },
+      "field_hosting_plans_php_memory_limit": {
+        "name": "Php / memory limit"
+      },
+      "field_hosting_plans_php_max_execution_time": {
+        "name": "Php / max execution time"
+      },
+      "field_hosting_plans_php_post_max_size": {
+        "name": "Php / post max size"
+      },
+      "field_hosting_plans_php_upload_max_filesize": {
+        "name": "Php / upload max filesize"
+      },
+      "field_hosting_plans_php_open_basedir": {
+        "name": "Php / open basedir"
+      },
+      "field_hosting_plans_php_disable_functions": {
+        "name": "Php / disable functions"
+      },
+      "field_hosting_plans_php_fpm_pm": {
+        "name": "Php fpm / pm"
+      },
+      "field_hosting_plans_php_fpm_max_children": {
+        "name": "Php fpm / max children"
+      },
+      "field_hosting_plans_php_fpm_max_requests": {
+        "name": "Php fpm / max requests"
+      },
+      "field_hosting_plans_php_fpm_min_spare_servers": {
+        "name": "Php fpm / min spare servers"
+      },
+      "field_hosting_plans_php_fpm_max_spare_servers": {
+        "name": "Php fpm / max spare servers"
+      },
+      "field_hosting_plans_php_fpm_status_ip_restriction": {
+        "name": "Php fpm / status ip restriction"
+      },
+      "field_hosting_plans_count": {
+        "name": "Hosting plans count"
+      },
+      "field_domains_id": {
+        "name": "Id"
+      },
+      "field_domains_id_user": {
+        "name": "Id user"
+      },
+      "field_domains_id_parent_domain": {
+        "name": "Id parent domain"
+      },
+      "field_domains_status": {
+        "name": "Status"
+      },
+      "field_domains_domain": {
+        "name": "Domain"
+      },
+      "field_domains_domain_utf8": {
+        "name": "Domain utf8"
+      },
+      "field_domains_created_at": {
+        "name": "Created at"
+      },
+      "field_domains_php_version": {
+        "name": "Php version"
+      },
+      "field_domains_traffic": {
+        "name": "Traffic"
+      },
+      "field_domains_delete_on": {
+        "name": "Delete on"
+      },
+      "field_domains_dkim_selector": {
+        "name": "Dkim selector"
+      },
+      "field_domains_dkim_record": {
+        "name": "Dkim record"
+      },
+      "field_domains_target_target": {
+        "name": "Target / target"
+      },
+      "field_domains_target_forwarding_type": {
+        "name": "Target / forwarding type"
+      },
+      "field_domains_security_id_certificate": {
+        "name": "Security / id certificate"
+      },
+      "field_domains_security_hsts_max_age": {
+        "name": "Security / hsts max age"
+      },
+      "field_domains_apache_http_directives": {
+        "name": "Apache / http directives"
+      },
+      "field_domains_apache_https_directives": {
+        "name": "Apache / https directives"
+      },
+      "field_domains_dns_dkim_record": {
+        "name": "Dns / dkim record"
+      },
+      "field_domains_dns_records_soa_ttl": {
+        "name": "Dns / records / soa / ttl"
+      },
+      "field_domains_dns_records_soa_primary_ns": {
+        "name": "Dns / records / soa / primary ns"
+      },
+      "field_domains_dns_records_soa_rname": {
+        "name": "Dns / records / soa / rname"
+      },
+      "field_domains_dns_records_soa_refresh": {
+        "name": "Dns / records / soa / refresh"
+      },
+      "field_domains_dns_records_soa_retry": {
+        "name": "Dns / records / soa / retry"
+      },
+      "field_domains_dns_records_soa_expire": {
+        "name": "Dns / records / soa / expire"
+      },
+      "field_domains_dns_records_soa_minimum": {
+        "name": "Dns / records / soa / minimum"
+      },
+      "field_domains_dns_records_other": {
+        "name": "Dns / records / other"
+      },
+      "field_domains_count": {
+        "name": "Domains and DNS count"
+      },
+      "field_certificates_id": {
+        "name": "Id"
+      },
+      "field_certificates_id_user": {
+        "name": "Id user"
+      },
+      "field_certificates_name": {
+        "name": "Name"
+      },
+      "field_certificates_secured_domains": {
+        "name": "Secured domains"
+      },
+      "field_certificates_valid_till": {
+        "name": "Valid till"
+      },
+      "field_certificates_issuer": {
+        "name": "Issuer"
+      },
+      "field_certificates_usage_domain_count": {
+        "name": "Usage / domain count"
+      },
+      "field_certificates_count": {
+        "name": "Certificates count"
+      },
+      "field_emails_id": {
+        "name": "Id"
+      },
+      "field_emails_id_user": {
+        "name": "Id user"
+      },
+      "field_emails_id_domain": {
+        "name": "Id domain"
+      },
+      "field_emails_status": {
+        "name": "Status"
+      },
+      "field_emails_email": {
+        "name": "Email"
+      },
+      "field_emails_email_utf8": {
+        "name": "Email utf8"
+      },
+      "field_emails_description": {
+        "name": "Description"
+      },
+      "field_emails_size": {
+        "name": "Size"
+      },
+      "field_emails_max_size": {
+        "name": "Max size"
+      },
+      "field_emails_aliases": {
+        "name": "Aliases"
+      },
+      "field_emails_aliases_utf8": {
+        "name": "Aliases utf8"
+      },
+      "field_emails_forwardings": {
+        "name": "Forwardings"
+      },
+      "field_emails_forwardings_utf8": {
+        "name": "Forwardings utf8"
+      },
+      "field_emails_protection_spam_tag_score": {
+        "name": "Protection / spam tag score"
+      },
+      "field_emails_protection_spam_reject_score": {
+        "name": "Protection / spam reject score"
+      },
+      "field_emails_protection_spam_score": {
+        "name": "Protection / spam score"
+      },
+      "field_emails_protection_blacklist": {
+        "name": "Protection / blacklist"
+      },
+      "field_emails_protection_whitelist": {
+        "name": "Protection / whitelist"
+      },
+      "field_emails_expunge_junk": {
+        "name": "Expunge junk"
+      },
+      "field_emails_expunge_trash": {
+        "name": "Expunge trash"
+      },
+      "field_emails_count": {
+        "name": "Email accounts count"
+      },
+      "field_databases_id": {
+        "name": "Id"
+      },
+      "field_databases_id_user": {
+        "name": "Id user"
+      },
+      "field_databases_database_name": {
+        "name": "Database name"
+      },
+      "field_databases_database_username": {
+        "name": "Database username"
+      },
+      "field_databases_description": {
+        "name": "Description"
+      },
+      "field_databases_size": {
+        "name": "Size"
+      },
+      "field_databases_remote_hosts": {
+        "name": "Remote hosts"
+      },
+      "field_databases_count": {
+        "name": "Databases count"
+      },
+      "field_ftp_users_id": {
+        "name": "Id"
+      },
+      "field_ftp_users_id_user": {
+        "name": "Id user"
+      },
+      "field_ftp_users_status": {
+        "name": "Status"
+      },
+      "field_ftp_users_username": {
+        "name": "Username"
+      },
+      "field_ftp_users_description": {
+        "name": "Description"
+      },
+      "field_ftp_users_home_directory": {
+        "name": "Home directory"
+      },
+      "field_ftp_users_count": {
+        "name": "FTP users count"
+      },
+      "field_scheduled_tasks_id": {
+        "name": "Id"
+      },
+      "field_scheduled_tasks_id_user": {
+        "name": "Id user"
+      },
+      "field_scheduled_tasks_status": {
+        "name": "Status"
+      },
+      "field_scheduled_tasks_type": {
+        "name": "Type"
+      },
+      "field_scheduled_tasks_php_interpreter": {
+        "name": "Php interpreter"
+      },
+      "field_scheduled_tasks_notify": {
+        "name": "Notify"
+      },
+      "field_scheduled_tasks_emails": {
+        "name": "Emails"
+      },
+      "field_scheduled_tasks_description": {
+        "name": "Description"
+      },
+      "field_scheduled_tasks_schedule_minute": {
+        "name": "Schedule / minute"
+      },
+      "field_scheduled_tasks_schedule_hour": {
+        "name": "Schedule / hour"
+      },
+      "field_scheduled_tasks_schedule_day_of_month": {
+        "name": "Schedule / day of month"
+      },
+      "field_scheduled_tasks_schedule_month": {
+        "name": "Schedule / month"
+      },
+      "field_scheduled_tasks_schedule_day_of_week": {
+        "name": "Schedule / day of week"
+      },
+      "field_scheduled_tasks_count": {
+        "name": "Scheduled tasks count"
+      },
+      "field_directory_protections_id": {
+        "name": "Id"
+      },
+      "field_directory_protections_id_user": {
+        "name": "Id user"
+      },
+      "field_directory_protections_status": {
+        "name": "Status"
+      },
+      "field_directory_protections_path": {
+        "name": "Path"
+      },
+      "field_directory_protections_exceptions": {
+        "name": "Exceptions"
+      },
+      "field_directory_protections_auth_name": {
+        "name": "Auth name"
+      },
+      "field_directory_protections_username": {
+        "name": "Username"
+      },
+      "field_directory_protections_count": {
+        "name": "Directory protections count"
+      },
+      "field_backups_latest_id_user": {
+        "name": "Latest / id user"
+      },
+      "field_backups_latest_id_repository": {
+        "name": "Latest / id repository"
+      },
+      "field_backups_latest_type": {
+        "name": "Latest / type"
+      },
+      "field_backups_latest_state": {
+        "name": "Latest / state"
+      },
+      "field_backups_latest_progress": {
+        "name": "Latest / progress"
+      },
+      "field_backups_latest_description": {
+        "name": "Latest / description"
+      },
+      "field_backups_latest_size_change": {
+        "name": "Latest / size change"
+      },
+      "field_backups_latest_started_at": {
+        "name": "Latest / started at"
+      },
+      "field_backups_latest_ended_at": {
+        "name": "Latest / ended at"
+      },
+      "field_backups_operation_count": {
+        "name": "Operation count"
+      },
+      "field_backups_count": {
+        "name": "Backup operations count"
+      },
+      "field_fail2ban_ip": {
+        "name": "Ip"
+      },
+      "field_fail2ban_jail": {
+        "name": "Jail"
+      },
+      "field_fail2ban_count": {
+        "name": "Fail2Ban count"
       }
     },
     "binary_sensor": {
       "problem": {
         "name": "Latest completed backup problem"
+      },
+      "field_server_meta_keyhelp_pro": {
+        "name": "Meta / keyhelp pro"
+      },
+      "field_server_operating_system_end_of_life": {
+        "name": "Operating system / end of life"
+      },
+      "field_server_operating_system_updates_reboot_required": {
+        "name": "Operating system / updates / reboot required"
+      },
+      "field_admins_is_main_admin": {
+        "name": "Is main admin"
+      },
+      "field_clients_is_suspended": {
+        "name": "Is suspended"
+      },
+      "field_clients_permissions_ftp": {
+        "name": "Permissions / ftp"
+      },
+      "field_clients_permissions_php": {
+        "name": "Permissions / php"
+      },
+      "field_clients_permissions_perl": {
+        "name": "Permissions / perl"
+      },
+      "field_clients_permissions_ssh": {
+        "name": "Permissions / ssh"
+      },
+      "field_clients_permissions_backup": {
+        "name": "Permissions / backup"
+      },
+      "field_clients_permissions_panel_access": {
+        "name": "Permissions / panel access"
+      },
+      "field_clients_permissions_domain_security": {
+        "name": "Permissions / domain security"
+      },
+      "field_clients_permissions_domain_email": {
+        "name": "Permissions / domain email"
+      },
+      "field_clients_permissions_certificate_management": {
+        "name": "Permissions / certificate management"
+      },
+      "field_clients_permissions_file_manager": {
+        "name": "Permissions / file manager"
+      },
+      "field_clients_permissions_dns_editor": {
+        "name": "Permissions / dns editor"
+      },
+      "field_clients_permissions_database_remote_access": {
+        "name": "Permissions / database remote access"
+      },
+      "field_clients_permissions_update_contact_data": {
+        "name": "Permissions / update contact data"
+      },
+      "field_clients_permissions_email_catchall": {
+        "name": "Permissions / email catchall"
+      },
+      "field_clients_permissions_delete_main_domain": {
+        "name": "Permissions / delete main domain"
+      },
+      "field_clients_permissions_applications": {
+        "name": "Permissions / applications"
+      },
+      "field_clients_permissions_ssh_jail": {
+        "name": "Permissions / ssh jail"
+      },
+      "field_clients_php_fpm_status": {
+        "name": "Php fpm / status"
+      },
+      "field_hosting_plans_permissions_ftp": {
+        "name": "Permissions / ftp"
+      },
+      "field_hosting_plans_permissions_php": {
+        "name": "Permissions / php"
+      },
+      "field_hosting_plans_permissions_perl": {
+        "name": "Permissions / perl"
+      },
+      "field_hosting_plans_permissions_ssh": {
+        "name": "Permissions / ssh"
+      },
+      "field_hosting_plans_permissions_backup": {
+        "name": "Permissions / backup"
+      },
+      "field_hosting_plans_permissions_panel_access": {
+        "name": "Permissions / panel access"
+      },
+      "field_hosting_plans_permissions_domain_security": {
+        "name": "Permissions / domain security"
+      },
+      "field_hosting_plans_permissions_domain_email": {
+        "name": "Permissions / domain email"
+      },
+      "field_hosting_plans_permissions_certificate_management": {
+        "name": "Permissions / certificate management"
+      },
+      "field_hosting_plans_permissions_file_manager": {
+        "name": "Permissions / file manager"
+      },
+      "field_hosting_plans_permissions_dns_editor": {
+        "name": "Permissions / dns editor"
+      },
+      "field_hosting_plans_permissions_database_remote_access": {
+        "name": "Permissions / database remote access"
+      },
+      "field_hosting_plans_permissions_update_contact_data": {
+        "name": "Permissions / update contact data"
+      },
+      "field_hosting_plans_permissions_email_catchall": {
+        "name": "Permissions / email catchall"
+      },
+      "field_hosting_plans_permissions_delete_main_domain": {
+        "name": "Permissions / delete main domain"
+      },
+      "field_hosting_plans_permissions_applications": {
+        "name": "Permissions / applications"
+      },
+      "field_hosting_plans_permissions_ssh_jail": {
+        "name": "Permissions / ssh jail"
+      },
+      "field_hosting_plans_php_fpm_status": {
+        "name": "Php fpm / status"
+      },
+      "field_domains_is_disabled": {
+        "name": "Is disabled"
+      },
+      "field_domains_is_custom_dns": {
+        "name": "Is custom dns"
+      },
+      "field_domains_is_dns_disabled": {
+        "name": "Is dns disabled"
+      },
+      "field_domains_is_subdomain": {
+        "name": "Is subdomain"
+      },
+      "field_domains_is_system_domain": {
+        "name": "Is system domain"
+      },
+      "field_domains_is_email_domain": {
+        "name": "Is email domain"
+      },
+      "field_domains_is_email_sending_only": {
+        "name": "Is email sending only"
+      },
+      "field_domains_target_is_forwarding": {
+        "name": "Target / is forwarding"
+      },
+      "field_domains_security_lets_encrypt": {
+        "name": "Security / lets encrypt"
+      },
+      "field_domains_security_is_prefer_https": {
+        "name": "Security / is prefer https"
+      },
+      "field_domains_security_is_hsts": {
+        "name": "Security / is hsts"
+      },
+      "field_domains_security_hsts_include": {
+        "name": "Security / hsts include"
+      },
+      "field_domains_security_hsts_preload": {
+        "name": "Security / hsts preload"
+      },
+      "field_domains_dns_is_custom_dns": {
+        "name": "Dns / is custom dns"
+      },
+      "field_domains_dns_is_dns_disabled": {
+        "name": "Dns / is dns disabled"
+      },
+      "field_certificates_usage_server_service": {
+        "name": "Usage / server service"
+      },
+      "field_emails_catch_all": {
+        "name": "Catch all"
+      },
+      "field_emails_store_forwarded_emails": {
+        "name": "Store forwarded emails"
+      },
+      "field_emails_protection_check_spam": {
+        "name": "Protection / check spam"
+      },
+      "field_emails_protection_check_virus": {
+        "name": "Protection / check virus"
+      },
+      "field_emails_protection_spam_rewrite_subject": {
+        "name": "Protection / spam rewrite subject"
+      },
+      "field_emails_protection_spam_move_to_junk": {
+        "name": "Protection / spam move to junk"
       }
     }
   },
@@ -136,6 +1153,24 @@
         "auto": "Automatic",
         "ipv4": "Only IPv4",
         "ipv6": "Only IPv6"
+      }
+    },
+    "categories": {
+      "options": {
+        "server": "Server and system",
+        "ping": "API availability",
+        "admins": "Administrators",
+        "clients": "Clients, statistics and traffic",
+        "hosting_plans": "Hosting plans",
+        "domains": "Domains and DNS",
+        "certificates": "Certificates",
+        "emails": "Email accounts",
+        "databases": "Databases",
+        "ftp_users": "FTP users",
+        "scheduled_tasks": "Scheduled tasks",
+        "directory_protections": "Directory protections",
+        "backups": "Backup operations",
+        "fail2ban": "Fail2Ban"
       }
     }
   }

@@ -108,8 +108,15 @@ async def async_setup_entry(hass, entry, async_add_entities):
                     "suggested_unit_of_measurement": desc.suggested_unit_of_measurement,
                 },
             )
-    async_add_entities([KeyHelpSensor(data.server, entry, desc) for desc in SERVER_SENSORS])
-    add_repository_entities(data.backups, entry, async_add_entities, KeyHelpSensor, BACKUP_SENSORS)
+    if data.server:
+        async_add_entities([KeyHelpSensor(data.server, entry, desc) for desc in SERVER_SENSORS])
+    if data.backups:
+        add_repository_entities(
+            data.backups, entry, async_add_entities, KeyHelpSensor, BACKUP_SENSORS
+        )
+    from .monitor_entity import setup_monitor_entities
+
+    setup_monitor_entities(entry, async_add_entities, binary=False)
 
 
 class KeyHelpSensor(KeyHelpEntity, SensorEntity):

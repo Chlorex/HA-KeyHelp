@@ -24,6 +24,7 @@ from .api import (
     KeyHelpError,
     normalize_host,
 )
+from .catalog import CATEGORIES, CONF_CATEGORIES, LEGACY_CATEGORIES, selected_categories
 from .const import (
     CONF_INTERVAL,
     CONF_IP_VERSION,
@@ -32,6 +33,7 @@ from .const import (
     DOMAIN,
     IP_FAMILIES,
 )
+from .monitoring import fetch_category
 
 IP_SELECTOR = SelectSelector(
     SelectSelectorConfig(
@@ -40,17 +42,26 @@ IP_SELECTOR = SelectSelector(
         translation_key="ip_version",
     )
 )
-
-
-def key_schema(ip_version=DEFAULT_IP_VERSION):
-    return vol.Schema(
-        {
-            vol.Required(CONF_API_KEY): TextSelector(
-                TextSelectorConfig(type=TextSelectorType.PASSWORD)
-            ),
-            vol.Optional(CONF_IP_VERSION, default=ip_version): IP_SELECTOR,
-        }
+CATEGORY_SELECTOR = SelectSelector(
+    SelectSelectorConfig(
+        options=list(CATEGORIES),
+        multiple=True,
+        mode=SelectSelectorMode.LIST,
+        translation_key="categories",
     )
+)
+
+
+def key_schema(ip_version=DEFAULT_IP_VERSION, categories=None):
+    fields = {
+        vol.Required(CONF_API_KEY): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD)
+        ),
+        vol.Optional(CONF_IP_VERSION, default=ip_version): IP_SELECTOR,
+    }
+    if categories is not None:
+        fields[vol.Required(CONF_CATEGORIES, default=list(categories))] = CATEGORY_SELECTOR
+    return vol.Schema(fields)
 
 
 def interval_minutes(value):
@@ -85,7 +96,7 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="user", data_schema=vol.Schema({vol.Required(CONF_HOST): str}), errors=errors
         )
 
-    async def _validate_key(self, api_key, ip_version=DEFAULT_IP_VERSION):
+    async def _validate_key(self, api_key, ip_version=DEFAULT_IP_VERSION, categories=None):
         if not api_key.strip():
             return "invalid_auth"
         client = KeyHelpClient(
@@ -94,8 +105,15 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             api_key.strip(),
         )
         try:
-            await client.server()
-            await client.backups()
+            for category in LEGACY_CATEGORIES if categories is None else categories:
+                if category == "server":
+                    await client.server(
+                        full=True
+                    ) if categories is not None else await client.server()
+                elif category == "backups":
+                    await client.backups()
+                else:
+                    await fetch_category(client, category)
         except InvalidAuth:
             return "invalid_auth"
         except AccessDenied:
@@ -115,18 +133,28 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
         if user_input is not None:
             if error := await self._validate_key(
-                user_input[CONF_API_KEY], user_input.get(CONF_IP_VERSION, DEFAULT_IP_VERSION)
+                user_input[CONF_API_KEY],
+                user_input.get(CONF_IP_VERSION, DEFAULT_IP_VERSION),
+                user_input.get(CONF_CATEGORIES, list(CATEGORIES)),
             ):
                 errors["base"] = error
             else:
                 return self.async_create_entry(
                     title=self._host,
                     data={CONF_HOST: self._host, CONF_API_KEY: user_input[CONF_API_KEY].strip()},
-                    options={CONF_IP_VERSION: user_input.get(CONF_IP_VERSION, DEFAULT_IP_VERSION)},
+                    options={
+                        CONF_IP_VERSION: user_input.get(CONF_IP_VERSION, DEFAULT_IP_VERSION),
+                        CONF_CATEGORIES: user_input.get(CONF_CATEGORIES, list(CATEGORIES)),
+                    },
                 )
         return self.async_show_form(
             step_id="credentials",
-            data_schema=key_schema(ip_version),
+            data_schema=key_schema(
+                ip_version,
+                user_input.get(CONF_CATEGORIES, list(CATEGORIES))
+                if user_input
+                else list(CATEGORIES),
+            ),
             errors=errors,
             description_placeholders={
                 "api_url": f"https://{self._host}/index.php?page=admin_api&action=add",
@@ -145,7 +173,9 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         ip_version = entry.options.get(CONF_IP_VERSION, DEFAULT_IP_VERSION)
         if user_input is not None:
             ip_version = user_input.get(CONF_IP_VERSION, ip_version)
-            if error := await self._validate_key(user_input[CONF_API_KEY], ip_version):
+            if error := await self._validate_key(
+                user_input[CONF_API_KEY], ip_version, sorted(selected_categories(entry))
+            ):
                 errors["base"] = error
             else:
                 return self._update_credentials(entry, user_input[CONF_API_KEY], ip_version)
@@ -164,7 +194,9 @@ class KeyHelpConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         ip_version = entry.options.get(CONF_IP_VERSION, DEFAULT_IP_VERSION)
         if user_input is not None:
             ip_version = user_input.get(CONF_IP_VERSION, ip_version)
-            if error := await self._validate_key(user_input[CONF_API_KEY], ip_version):
+            if error := await self._validate_key(
+                user_input[CONF_API_KEY], ip_version, sorted(selected_categories(entry))
+            ):
                 errors["base"] = error
             else:
                 return self._update_credentials(entry, user_input[CONF_API_KEY], ip_version)
@@ -231,6 +263,9 @@ class KeyHelpOptionsFlow(config_entries.OptionsFlow):
                         CONF_IP_VERSION,
                         default=self.config_entry.options.get(CONF_IP_VERSION, DEFAULT_IP_VERSION),
                     ): IP_SELECTOR,
+                    vol.Required(
+                        CONF_CATEGORIES, default=sorted(selected_categories(self.config_entry))
+                    ): CATEGORY_SELECTOR,
                 }
             ),
             errors=errors,

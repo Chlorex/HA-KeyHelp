@@ -1,5 +1,15 @@
 # Änderungen
 
+## 0.2.0
+
+- 14 auswählbare Monitoring-Kategorien bei Einrichtung und in den Hub-Optionen.
+- Neue Hubs wählen alle Kategorien vor; bestehende Hubs behalten Server und Backups bis zur Änderung.
+- Vollständige dokumentierte Monitoringfelder pro Objekt, Kundenstatistiken/-traffic und DNS je Hauptdomain.
+- Keine Anfragen für deaktivierte Kategorien, auch nicht zur Key-Prüfung.
+- Zugehörige Entitäten werden beim Abwählen deaktiviert und kontrolliert wieder aktiviert.
+- GET-Abdeckungsmatrix für alle 43 Pfade; keine redundanten ID-/Namensabfragen oder SSO-Link-Generierung.
+- Geheimnisse und nicht dokumentierte Felder werden vor dem Coordinator-Cache verworfen.
+
 ## 0.1.4
 
 - HTTP 500 beim Öffnen der Hub-Einstellungen behoben: Intervallfeld verwendet einen serialisierbaren Zahlen-Selector.
