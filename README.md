@@ -1,5 +1,13 @@
 # KeyHelp für Home Assistant
 
+## Neu in 0.3.1: Schnellauswahl
+
+In jedem Kategoriedialog bietet **Schnellauswahl** die Aktionen **Alle auswählen**
+und **Alle abwählen**. Aktion wählen und absenden: Die aktualisierte Liste wird
+angezeigt und lässt sich anschließend noch einzeln anpassen. Mit der
+Schnellauswahl **Auswahl übernehmen** und erneutem Absenden geht es zurück zur
+Kategorienübersicht. Erst **Auswahl speichern** übernimmt die Änderungen für den Hub.
+
 ## Neu in 0.3.0: Sensortypen pro Kategorie auswählen
 
 Im API-Key-Dialog oder unter dem **Einstellungsrädchen des Hubs** die Option
@@ -104,6 +112,12 @@ und ein API-Key mit Leseberechtigung für die ausgewählten Monitoring-Kategorie
 4. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **KeyHelp** suchen.
 
 Die Aufnahme in den allgemeinen HACS-Katalog ist damit nicht verbunden.
+
+Ab Home Assistant 2026.11 erfolgt die Installation über **Einstellungen → Marketplace**.
+Der folgende Link fügt das Repository bei Bedarf als benutzerdefiniertes Repository
+hinzu und funktioniert auch mit älteren HACS-Installationen:
+
+[KeyHelp im Marketplace / HACS öffnen](https://my.home-assistant.io/redirect/hacs_repository/?owner=Chlorex&repository=HA-KeyHelp&category=integration)
 
 ### Manuell
 
@@ -230,6 +244,33 @@ gegen einen echten KeyHelp-Server ist bisher **nicht verifiziert**.
 Zum Entfernen: Integration unter **Geräte & Dienste** löschen, danach bei Bedarf
 über HACS deinstallieren beziehungsweise den Ordner entfernen und Home Assistant neu starten.
 Den nicht mehr benötigten API-Key anschließend in KeyHelp widerrufen.
+
+## Aufnahme in den Marketplace-Katalog
+
+Marketplace und HACS verwenden denselben Katalog in
+[`hacs/default`](https://github.com/hacs/default). Ein GitHub-Release allein
+nimmt die Integration noch nicht in die allgemeine Suche auf. Bis zur Aufnahme
+können Nutzer den Installationslink oben verwenden.
+
+Für die Einreichung durch den Repository-Inhaber:
+
+1. HACS-Validierung und Hassfest ohne ausgeschlossene Prüfungen erfolgreich
+   ausführen und danach einen vollständigen GitHub-Release veröffentlichen.
+2. `hacs/default` im persönlichen GitHub-Konto forken und einen neuen Branch
+   von `master` erstellen.
+3. In der JSON-Liste `integration` den Eintrag `Chlorex/HA-KeyHelp` alphabetisch
+   einsortieren; Groß-/Kleinschreibung genau beibehalten.
+4. Einen Pull Request an `hacs/default` erstellen, Bearbeitung durch Maintainer
+   erlauben und das PR-Template vollständig ausfüllen. Den aktuellen Release
+   sowie erfolgreiche HACS- und Hassfest-Läufe verlinken.
+
+README, `hacs.json`, Integrationsmanifest, englische Übersetzungen und lokale
+Brand-Bilder liegen im Repository. Beschreibung, Topics und aktivierte Issues
+sind ebenfalls erforderlich. Die Aufnahme erfolgt nach Prüfung durch das
+Katalog-Team; anschließend erscheint das Repository beim nächsten Katalogscan.
+
+Maßgeblich ist die aktuelle Anleitung
+[Get into the catalog](https://contributors.home-assistant.io/marketplace/guides/catalog/).
 
 ## Lizenz und Marken
 

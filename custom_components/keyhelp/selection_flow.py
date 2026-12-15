@@ -24,8 +24,16 @@ class SensorSelectionFlow:
         if user_input is not None:
             selections = dict(self._selection_options.get(CONF_SENSOR_TYPES, {}))
             options = sensor_options(category)
-            selections[category] = [options[key] for key in user_input["sensors"]]
+            action = user_input.get("selection_action", "keep")
+            if action == "all":
+                selections[category] = list(options.values())
+            elif action == "none":
+                selections[category] = []
+            else:
+                selections[category] = [options[key] for key in user_input["sensors"]]
             self._selection_options[CONF_SENSOR_TYPES] = selections
+            if action in ("all", "none"):
+                return await self._async_select_sensor_types(category)
             return await self.async_step_sensor_categories()
         return self.async_show_form(
             step_id=f"select_{category}",
@@ -44,6 +52,13 @@ class SensorSelectionFlow:
                             multiple=True,
                             mode=SelectSelectorMode.LIST,
                             translation_key=f"sensors_{category}",
+                        )
+                    ),
+                    vol.Optional("selection_action", default="keep"): SelectSelector(
+                        SelectSelectorConfig(
+                            options=["keep", "all", "none"],
+                            mode=SelectSelectorMode.DROPDOWN,
+                            translation_key="sensor_selection_action",
                         )
                     ),
                 }

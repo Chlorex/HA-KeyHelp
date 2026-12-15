@@ -154,6 +154,76 @@ async def test_new_hub_selects_sensors_before_any_api_validation(hass, aioclient
     assert {url.path for _, url, _, _ in aioclient_mock.mock_calls} == {"/api/v2/emails"}
 
 
+@pytest.mark.parametrize("category", list(CATEGORIES))
+async def test_bulk_selection_preview_and_commit_per_category(hass, aioclient_mock, category):
+    """Both bulk actions replace the list, reset themselves and await final save."""
+    first = sensor_keys(category)[0]
+    other_category = "domains" if category == "emails" else "emails"
+    other_keys = [sensor_keys(other_category)[0]]
+    entry = make_entry(
+        hass, [category, other_category], {category: [first], other_category: other_keys}
+    )
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"scan_interval": 5, "edit_sensors": True}
+    )
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"next_step_id": f"select_{category}"}
+    )
+    view = FlowManagerIndexView(hass.config_entries.options)
+    for action, submitted, expected in (
+        ("all", [], list(sensor_options(category))),
+        ("none", [sensor_option(first)], []),
+    ):
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"], {"sensors": submitted, "selection_action": action}
+        )
+        assert result["step_id"] == f"select_{category}"
+        payload = view._prepare_result_json(result)
+        json.dumps(payload)
+        fields = {field["name"]: field for field in payload["data_schema"]}
+        assert fields["sensors"]["default"] == expected
+        assert fields["selection_action"]["default"] == "keep"
+        assert entry.options["sensor_types"][category] == [first]
+        assert entry.options["sensor_types"][other_category] == other_keys
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"sensors": [], "selection_action": "keep"}
+    )
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"next_step_id": "finish"}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert entry.options["sensor_types"] == {category: [], other_category: other_keys}
+    assert aioclient_mock.call_count == 0
+
+
+async def test_bulk_deselection_during_setup_skips_api_validation(hass, aioclient_mock):
+    result = await hass.config_entries.flow.async_init(
+        "keyhelp", context={"source": config_entries.SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"host": "panel.example.com"}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"api_key": "KEY", "categories": ["emails"], "edit_sensors": True}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"next_step_id": "select_emails"}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"selection_action": "none"}
+    )
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"sensors": []})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"next_step_id": "finish"}
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].options["sensor_types"] == {"emails": []}
+    assert not unique_ids(hass, result["result"])
+    assert aioclient_mock.call_count == 0
+
+
 async def test_removal_all_objects_and_restoration_preserves_other_hub(hass, aioclient_mock):
     payload = [
         {"id": i, "email": f"{i}@example.com", "size": 500, "catch_all": True} for i in (1, 2)

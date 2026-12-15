@@ -71,6 +71,11 @@ class DeviceInfoCompatibility(unittest.TestCase):
         self.assertEqual(menu["menu_options"], ["select_domains", "finish"])
         self.assertIn("sensor_domain", payload["data_schema"][0]["default"])
         self.assertTrue(payload["data_schema"][0]["selector"]["select"]["multiple"])
+        fields = {field["name"]: field for field in payload["data_schema"]}
+        self.assertEqual(
+            fields["selection_action"]["selector"]["select"]["options"], ["keep", "all", "none"]
+        )
+        self.assertEqual(fields["selection_action"]["default"], "keep")
 
     def test_device_info(self):
         self.assertTrue(is_dataclass(DeviceInfo))

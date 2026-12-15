@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.3.1
+
+- Schnellauswahl „Alle auswählen“ und „Alle abwählen“ in jedem Kategoriedialog, bei Einrichtung und in den Hub-Optionen.
+- Die aktualisierte Auswahl wird vor dem abschließenden Speichern angezeigt und kann einzeln angepasst werden.
+
 ## 0.3.0
 
 - Sensortypen je Kategorie bei Einrichtung und in den Hub-Optionen auswählbar; die Auswahl gilt für alle Objekte des jeweiligen Hubs.

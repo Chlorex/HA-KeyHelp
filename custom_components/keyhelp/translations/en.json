@@ -70,98 +70,154 @@
         "title": "Server and system",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_ping": {
         "title": "API availability",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_admins": {
         "title": "Administrators",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_clients": {
         "title": "Clients, statistics and traffic",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_hosting_plans": {
         "title": "Hosting plans",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_domains": {
         "title": "Domains and DNS",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_certificates": {
         "title": "Certificates",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_emails": {
         "title": "Email accounts",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_databases": {
         "title": "Databases",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_ftp_users": {
         "title": "FTP users",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_scheduled_tasks": {
         "title": "Scheduled tasks",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_directory_protections": {
         "title": "Directory protections",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_backups": {
         "title": "Backup operations",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_fail2ban": {
         "title": "Fail2Ban",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       }
     },
@@ -219,98 +275,154 @@
         "title": "Server and system",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_ping": {
         "title": "API availability",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_admins": {
         "title": "Administrators",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_clients": {
         "title": "Clients, statistics and traffic",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_hosting_plans": {
         "title": "Hosting plans",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_domains": {
         "title": "Domains and DNS",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_certificates": {
         "title": "Certificates",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_emails": {
         "title": "Email accounts",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_databases": {
         "title": "Databases",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_ftp_users": {
         "title": "FTP users",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_scheduled_tasks": {
         "title": "Scheduled tasks",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_directory_protections": {
         "title": "Directory protections",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_backups": {
         "title": "Backup operations",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       },
       "select_fail2ban": {
         "title": "Fail2Ban",
         "description": "Only selected sensor types are created for all objects in this category. An empty selection stops polling this category. You can then edit other categories.",
         "data": {
-          "sensors": "Sensor types"
+          "sensors": "Sensor types",
+          "selection_action": "Quick selection"
+        },
+        "data_description": {
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
         }
       }
     },
@@ -1816,6 +1928,13 @@
         "sensor_ip": "Ip",
         "sensor_jail": "Jail",
         "sensor_count": "Fail2Ban count"
+      }
+    },
+    "sensor_selection_action": {
+      "options": {
+        "keep": "Apply selection",
+        "all": "Select all",
+        "none": "Deselect all"
       }
     }
   }

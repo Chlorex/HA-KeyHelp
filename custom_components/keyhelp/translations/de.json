@@ -70,98 +70,154 @@
         "title": "Server-Grunddaten und System",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_ping": {
         "title": "API-Erreichbarkeit",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_admins": {
         "title": "Administratoren",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_clients": {
         "title": "Kunden, Statistiken und Traffic",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_hosting_plans": {
         "title": "Hostingpläne",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_domains": {
         "title": "Domains und DNS",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_certificates": {
         "title": "Zertifikate",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_emails": {
         "title": "E-Mail-Postfächer",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_databases": {
         "title": "Datenbanken",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_ftp_users": {
         "title": "FTP-Benutzer",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_scheduled_tasks": {
         "title": "Geplante Aufgaben",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_directory_protections": {
         "title": "Verzeichnisschutz",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_backups": {
         "title": "Backupvorgänge",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_fail2ban": {
         "title": "Fail2Ban",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       }
     },
@@ -219,98 +275,154 @@
         "title": "Server-Grunddaten und System",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_ping": {
         "title": "API-Erreichbarkeit",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_admins": {
         "title": "Administratoren",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_clients": {
         "title": "Kunden, Statistiken und Traffic",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_hosting_plans": {
         "title": "Hostingpläne",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_domains": {
         "title": "Domains und DNS",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_certificates": {
         "title": "Zertifikate",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_emails": {
         "title": "E-Mail-Postfächer",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_databases": {
         "title": "Datenbanken",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_ftp_users": {
         "title": "FTP-Benutzer",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_scheduled_tasks": {
         "title": "Geplante Aufgaben",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_directory_protections": {
         "title": "Verzeichnisschutz",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_backups": {
         "title": "Backupvorgänge",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       },
       "select_fail2ban": {
         "title": "Fail2Ban",
         "description": "Nur markierte Sensortypen werden für alle Objekte dieser Kategorie angelegt. Eine leere Auswahl beendet den Abruf dieser Kategorie. Anschließend können weitere Kategorien bearbeitet werden.",
         "data": {
-          "sensors": "Sensortypen"
+          "sensors": "Sensortypen",
+          "selection_action": "Schnellauswahl"
+        },
+        "data_description": {
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
         }
       }
     },
@@ -1816,6 +1928,13 @@
         "sensor_ip": "Ip",
         "sensor_jail": "Jail",
         "sensor_count": "Fail2Ban – Anzahl"
+      }
+    },
+    "sensor_selection_action": {
+      "options": {
+        "keep": "Auswahl übernehmen",
+        "all": "Alle auswählen",
+        "none": "Alle abwählen"
       }
     }
   }
