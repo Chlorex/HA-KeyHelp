@@ -39,6 +39,13 @@ class SensorSelectionFlow:
             step_id=f"select_{category}",
             data_schema=vol.Schema(
                 {
+                    vol.Optional("selection_action", default="keep"): SelectSelector(
+                        SelectSelectorConfig(
+                            options=["keep", "all", "none"],
+                            mode=SelectSelectorMode.DROPDOWN,
+                            translation_key="sensor_selection_action",
+                        )
+                    ),
                     vol.Required(
                         "sensors",
                         default=[
@@ -52,13 +59,6 @@ class SensorSelectionFlow:
                             multiple=True,
                             mode=SelectSelectorMode.LIST,
                             translation_key=f"sensors_{category}",
-                        )
-                    ),
-                    vol.Optional("selection_action", default="keep"): SelectSelector(
-                        SelectSelectorConfig(
-                            options=["keep", "all", "none"],
-                            mode=SelectSelectorMode.DROPDOWN,
-                            translation_key="sensor_selection_action",
                         )
                     ),
                 }

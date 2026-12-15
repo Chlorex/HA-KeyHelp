@@ -110,7 +110,8 @@ async def test_options_wizard_serializes_and_saves_only_on_finish(hass):
     )
     payload = view._prepare_result_json(result)
     json.dumps(payload)
-    assert payload["data_schema"][0]["default"] == [
+    fields = {field["name"]: field for field in payload["data_schema"]}
+    assert fields["sensors"]["default"] == [
         sensor_option(key) for key in sensor_keys("emails") if key in ("email", "size")
     ]
     result = await hass.config_entries.options.async_configure(
