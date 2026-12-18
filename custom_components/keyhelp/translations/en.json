@@ -47,7 +47,7 @@
       },
       "sensor_categories": {
         "title": "Select sensor types",
-        "description": "Open a category and select sensor types for all objects of this hub. Categories you do not edit keep their selection. Choose Save selection to finish. Deselected entities are removed.",
+        "description": "Open a category and select sensor types for all objects of this hub. Categories you do not edit keep their selection. Choose Review selection to open the summary, then use the Save selection button to apply your changes.",
         "menu_options": {
           "select_server": "Server and system",
           "select_ping": "API availability",
@@ -63,7 +63,7 @@
           "select_directory_protections": "Directory protections",
           "select_backups": "Backup operations",
           "select_fail2ban": "Fail2Ban",
-          "finish": "Save selection"
+          "finish": "Review selection"
         }
       },
       "select_server": {
@@ -74,7 +74,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_ping": {
@@ -85,7 +85,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_admins": {
@@ -96,7 +96,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_clients": {
@@ -107,7 +107,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_hosting_plans": {
@@ -118,7 +118,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_domains": {
@@ -129,7 +129,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_certificates": {
@@ -140,7 +140,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_emails": {
@@ -151,7 +151,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_databases": {
@@ -162,7 +162,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_ftp_users": {
@@ -173,7 +173,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_scheduled_tasks": {
@@ -184,7 +184,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_directory_protections": {
@@ -195,7 +195,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_backups": {
@@ -206,7 +206,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_fail2ban": {
@@ -217,8 +217,13 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
+      },
+      "finish": {
+        "title": "Save selection",
+        "description": "**Active categories:** {categories_count}\n\n**Selected sensor types:** {sensor_types_count}\n\nThis selection applies to all objects of this hub. Deselected entities and unused object devices will be removed. Use Save selection to apply your changes.",
+        "submit": "Save selection"
       }
     },
     "error": {
@@ -252,7 +257,7 @@
       },
       "sensor_categories": {
         "title": "Select sensor types",
-        "description": "Open a category and select sensor types for all objects of this hub. Categories you do not edit keep their selection. Choose Save selection to finish. Deselected entities are removed.",
+        "description": "Open a category and select sensor types for all objects of this hub. Categories you do not edit keep their selection. Choose Review selection to open the summary, then use the Save selection button to apply your changes.",
         "menu_options": {
           "select_server": "Server and system",
           "select_ping": "API availability",
@@ -268,7 +273,7 @@
           "select_directory_protections": "Directory protections",
           "select_backups": "Backup operations",
           "select_fail2ban": "Fail2Ban",
-          "finish": "Save selection"
+          "finish": "Review selection"
         }
       },
       "select_server": {
@@ -279,7 +284,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_ping": {
@@ -290,7 +295,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_admins": {
@@ -301,7 +306,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_clients": {
@@ -312,7 +317,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_hosting_plans": {
@@ -323,7 +328,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_domains": {
@@ -334,7 +339,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_certificates": {
@@ -345,7 +350,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_emails": {
@@ -356,7 +361,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_databases": {
@@ -367,7 +372,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_ftp_users": {
@@ -378,7 +383,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_scheduled_tasks": {
@@ -389,7 +394,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_directory_protections": {
@@ -400,7 +405,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_backups": {
@@ -411,7 +416,7 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
       },
       "select_fail2ban": {
@@ -422,8 +427,13 @@
           "selection_action": "Quick selection"
         },
         "data_description": {
-          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Only Save selection in the category menu saves the hub."
+          "selection_action": "Choose an action and submit. Select all or Deselect all displays the updated list. Adjust individual sensors if needed, then submit with Apply selection. Review selection opens the final Save selection button."
         }
+      },
+      "finish": {
+        "title": "Save selection",
+        "description": "**Active categories:** {categories_count}\n\n**Selected sensor types:** {sensor_types_count}\n\nThis selection applies to all objects of this hub. Deselected entities and unused object devices will be removed. Use Save selection to apply your changes.",
+        "submit": "Save selection"
       }
     },
     "error": {

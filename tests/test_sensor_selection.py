@@ -121,6 +121,11 @@ async def test_options_wizard_serializes_and_saves_only_on_finish(hass):
     result = await hass.config_entries.options.async_configure(
         result["flow_id"], {"next_step_id": "finish"}
     )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "finish"
+    assert result["last_step"] is True
+    assert entry.options["sensor_types"]["emails"] == ["email", "size"]
+    result = await hass.config_entries.options.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert entry.options["sensor_types"] == {"emails": ["size"]}
     assert entry.options["scan_interval"] == 10
@@ -149,6 +154,11 @@ async def test_new_hub_selects_sensors_before_any_api_validation(hass, aioclient
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {"next_step_id": "finish"}
     )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "finish"
+    assert result["last_step"] is True
+    assert aioclient_mock.call_count == 0
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     await hass.async_block_till_done()
     entry = result["result"]
     assert unique_ids(hass, entry) == {"panel.example.com_category_emails|1|size"}
@@ -193,6 +203,10 @@ async def test_bulk_selection_preview_and_commit_per_category(hass, aioclient_mo
     result = await hass.config_entries.options.async_configure(
         result["flow_id"], {"next_step_id": "finish"}
     )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "finish"
+    assert result["last_step"] is True
+    result = await hass.config_entries.options.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert entry.options["sensor_types"] == {category: [], other_category: other_keys}
     assert aioclient_mock.call_count == 0
@@ -218,6 +232,10 @@ async def test_bulk_deselection_during_setup_skips_api_validation(hass, aioclien
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {"next_step_id": "finish"}
     )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "finish"
+    assert result["last_step"] is True
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     await hass.async_block_till_done()
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["result"].options["sensor_types"] == {"emails": []}

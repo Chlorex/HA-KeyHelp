@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.3.2
+
+- Ein echter Formular-Button „Auswahl speichern“ übernimmt die Sensorauswahl im abschließenden Dialog.
+- „Auswahl prüfen“ öffnet die Zusammenfassung mit Anzahl aktiver Kategorien und ausgewählter Sensortypen; vorher werden keine Änderungen gespeichert.
+
 ## 0.3.1
 
 - Schnellauswahl „Alle auswählen“ und „Alle abwählen“ in jedem Kategoriedialog, bei Einrichtung und in den Hub-Optionen.

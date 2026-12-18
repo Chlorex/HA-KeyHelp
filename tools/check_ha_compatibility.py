@@ -77,6 +77,26 @@ class DeviceInfoCompatibility(unittest.TestCase):
         )
         self.assertEqual(fields["selection_action"]["default"], "keep")
 
+    def test_save_form_serialization(self):
+        async def open_save():
+            flow = KeyHelpOptionsFlow()
+            flow._selection_options = {
+                "categories": ["domains", "emails"],
+                "sensor_types": {"domains": ["domain"], "emails": []},
+            }
+            return await flow.async_step_finish()
+
+        result = asyncio.run(open_save())
+        payload = FlowManagerIndexView(None)._prepare_result_json(result)
+        json.dumps(payload)
+        self.assertEqual(payload["type"], "form")
+        self.assertTrue(payload["last_step"])
+        self.assertEqual(payload["data_schema"], [])
+        self.assertEqual(
+            payload["description_placeholders"],
+            {"categories_count": "1", "sensor_types_count": "1"},
+        )
+
     def test_device_info(self):
         self.assertTrue(is_dataclass(DeviceInfo))
         coordinator = SimpleNamespace(data={}, last_update_success=True)

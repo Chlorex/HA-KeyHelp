@@ -3,7 +3,7 @@
 import voluptuous as vol
 from homeassistant.helpers.selector import SelectSelector, SelectSelectorConfig, SelectSelectorMode
 
-from .catalog import CATEGORIES, CONF_CATEGORIES
+from .catalog import CATEGORIES, CONF_CATEGORIES, categories_to_poll
 from .sensor_selection import CONF_SENSOR_TYPES, chosen_sensors, sensor_option, sensor_options
 
 
@@ -66,7 +66,20 @@ class SensorSelectionFlow:
         )
 
     async def async_step_finish(self, user_input=None):
-        return await self._finish_sensor_selection()
+        if user_input is not None:
+            return await self._finish_sensor_selection()
+        categories = categories_to_poll(self._selection_options)
+        return self.async_show_form(
+            step_id="finish",
+            data_schema=vol.Schema({}),
+            last_step=True,
+            description_placeholders={
+                "categories_count": str(len(categories)),
+                "sensor_types_count": str(
+                    sum(len(chosen_sensors(self._selection_options, key)) for key in categories)
+                ),
+            },
+        )
 
 
 def _category_step(category):

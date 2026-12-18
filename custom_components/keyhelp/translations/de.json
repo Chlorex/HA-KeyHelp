@@ -47,7 +47,7 @@
       },
       "sensor_categories": {
         "title": "Sensortypen auswählen",
-        "description": "Eine Kategorie öffnen und die gewünschten Sensortypen markieren. Die Auswahl gilt für alle Objekte dieses Hubs. Nicht bearbeitete Kategorien behalten ihre Auswahl. Zum Abschließen „Auswahl speichern“ wählen. Abgewählte Entitäten werden entfernt.",
+        "description": "Eine Kategorie öffnen und die gewünschten Sensortypen markieren. Die Auswahl gilt für alle Objekte dieses Hubs. Nicht bearbeitete Kategorien behalten ihre Auswahl. Über „Auswahl prüfen“ gelangst du zur Zusammenfassung. Dort übernimmt der Button „Auswahl speichern“ die Änderungen.",
         "menu_options": {
           "select_server": "Server-Grunddaten und System",
           "select_ping": "API-Erreichbarkeit",
@@ -63,7 +63,7 @@
           "select_directory_protections": "Verzeichnisschutz",
           "select_backups": "Backupvorgänge",
           "select_fail2ban": "Fail2Ban",
-          "finish": "Auswahl speichern"
+          "finish": "Auswahl prüfen"
         }
       },
       "select_server": {
@@ -74,7 +74,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_ping": {
@@ -85,7 +85,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_admins": {
@@ -96,7 +96,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_clients": {
@@ -107,7 +107,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_hosting_plans": {
@@ -118,7 +118,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_domains": {
@@ -129,7 +129,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_certificates": {
@@ -140,7 +140,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_emails": {
@@ -151,7 +151,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_databases": {
@@ -162,7 +162,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_ftp_users": {
@@ -173,7 +173,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_scheduled_tasks": {
@@ -184,7 +184,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_directory_protections": {
@@ -195,7 +195,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_backups": {
@@ -206,7 +206,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_fail2ban": {
@@ -217,8 +217,13 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
+      },
+      "finish": {
+        "title": "Auswahl speichern",
+        "description": "**Aktive Kategorien:** {categories_count}\n\n**Ausgewählte Sensortypen:** {sensor_types_count}\n\nDie Auswahl gilt für alle Objekte dieses Hubs. Abgewählte Entitäten und unbenutzte Objektgeräte werden entfernt. Mit „Auswahl speichern“ übernimmst du die Änderungen.",
+        "submit": "Auswahl speichern"
       }
     },
     "error": {
@@ -252,7 +257,7 @@
       },
       "sensor_categories": {
         "title": "Sensortypen auswählen",
-        "description": "Eine Kategorie öffnen und die gewünschten Sensortypen markieren. Die Auswahl gilt für alle Objekte dieses Hubs. Nicht bearbeitete Kategorien behalten ihre Auswahl. Zum Abschließen „Auswahl speichern“ wählen. Abgewählte Entitäten werden entfernt.",
+        "description": "Eine Kategorie öffnen und die gewünschten Sensortypen markieren. Die Auswahl gilt für alle Objekte dieses Hubs. Nicht bearbeitete Kategorien behalten ihre Auswahl. Über „Auswahl prüfen“ gelangst du zur Zusammenfassung. Dort übernimmt der Button „Auswahl speichern“ die Änderungen.",
         "menu_options": {
           "select_server": "Server-Grunddaten und System",
           "select_ping": "API-Erreichbarkeit",
@@ -268,7 +273,7 @@
           "select_directory_protections": "Verzeichnisschutz",
           "select_backups": "Backupvorgänge",
           "select_fail2ban": "Fail2Ban",
-          "finish": "Auswahl speichern"
+          "finish": "Auswahl prüfen"
         }
       },
       "select_server": {
@@ -279,7 +284,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_ping": {
@@ -290,7 +295,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_admins": {
@@ -301,7 +306,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_clients": {
@@ -312,7 +317,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_hosting_plans": {
@@ -323,7 +328,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_domains": {
@@ -334,7 +339,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_certificates": {
@@ -345,7 +350,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_emails": {
@@ -356,7 +361,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_databases": {
@@ -367,7 +372,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_ftp_users": {
@@ -378,7 +383,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_scheduled_tasks": {
@@ -389,7 +394,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_directory_protections": {
@@ -400,7 +405,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_backups": {
@@ -411,7 +416,7 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
       },
       "select_fail2ban": {
@@ -422,8 +427,13 @@
           "selection_action": "Schnellauswahl"
         },
         "data_description": {
-          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Erst „Auswahl speichern“ in der Kategorienübersicht speichert den Hub."
+          "selection_action": "Aktion wählen und absenden. „Alle auswählen“ oder „Alle abwählen“ zeigt die aktualisierte Liste. Danach bei Bedarf einzelne Sensoren ändern und mit „Auswahl übernehmen“ absenden. Über „Auswahl prüfen“ gelangst du zum abschließenden Speicher-Button."
         }
+      },
+      "finish": {
+        "title": "Auswahl speichern",
+        "description": "**Aktive Kategorien:** {categories_count}\n\n**Ausgewählte Sensortypen:** {sensor_types_count}\n\nDie Auswahl gilt für alle Objekte dieses Hubs. Abgewählte Entitäten und unbenutzte Objektgeräte werden entfernt. Mit „Auswahl speichern“ übernimmst du die Änderungen.",
+        "submit": "Auswahl speichern"
       }
     },
     "error": {
