@@ -58,44 +58,29 @@ class DeviceInfoCompatibility(unittest.TestCase):
     def test_sensor_selection_serialization(self):
         async def open_selection():
             flow = KeyHelpOptionsFlow()
-            flow._selection_options = {"categories": ["domains"]}
-            menu = await flow.async_step_sensor_categories()
-            form = await flow.async_step_select_domains()
-            return menu, form
-
-        menu, form = asyncio.run(open_selection())
-        view = FlowManagerIndexView(None)
-        json.dumps(view._prepare_result_json(menu))
-        payload = view._prepare_result_json(form)
-        json.dumps(payload)
-        self.assertEqual(menu["menu_options"], ["select_domains", "finish"])
-        fields = {field["name"]: field for field in payload["data_schema"]}
-        self.assertIn("sensor_domain", fields["sensors"]["default"])
-        self.assertTrue(fields["sensors"]["selector"]["select"]["multiple"])
-        self.assertEqual(
-            fields["selection_action"]["selector"]["select"]["options"], ["keep", "all", "none"]
-        )
-        self.assertEqual(fields["selection_action"]["default"], "keep")
-
-    def test_save_form_serialization(self):
-        async def open_save():
-            flow = KeyHelpOptionsFlow()
             flow._selection_options = {
                 "categories": ["domains", "emails"],
-                "sensor_types": {"domains": ["domain"], "emails": []},
+                "sensor_types": {"emails": []},
             }
-            return await flow.async_step_finish()
+            return await flow.async_step_sensor_categories()
 
-        result = asyncio.run(open_save())
+        result = asyncio.run(open_selection())
         payload = FlowManagerIndexView(None)._prepare_result_json(result)
         json.dumps(payload)
         self.assertEqual(payload["type"], "form")
         self.assertTrue(payload["last_step"])
-        self.assertEqual(payload["data_schema"], [])
-        self.assertEqual(
-            payload["description_placeholders"],
-            {"categories_count": "1", "sensor_types_count": "1"},
-        )
+        self.assertEqual(payload["step_id"], "sensor_categories")
+        self.assertNotIn("menu_options", payload)
+        sections = {field["name"]: field for field in payload["data_schema"]}
+        self.assertEqual(set(sections), {"domains", "emails"})
+        for category, data in sections.items():
+            self.assertEqual(data["type"], "expandable")
+            self.assertFalse(data["expanded"])
+            fields = {field["name"]: field for field in data["schema"]}
+            self.assertTrue(fields["sensors"]["selector"]["select"]["multiple"])
+            self.assertEqual(fields["selection_action"]["default"], "keep")
+            if category == "emails":
+                self.assertEqual(fields["sensors"]["default"], [])
 
     def test_device_info(self):
         self.assertTrue(is_dataclass(DeviceInfo))

@@ -1,28 +1,17 @@
 # KeyHelp für Home Assistant
 
-## Neu in 0.3.2: Speichern über einen echten Button
-
-Das Kategorienmenü führt über **Auswahl prüfen** zu einer Zusammenfassung.
-Der Button **Auswahl speichern** am unteren Rand dieses Dialogs übernimmt die
-Änderungen. Vorher bleibt die Auswahl ein Entwurf.
-
-## Neu in 0.3.1: Schnellauswahl
-
-In jedem Kategoriedialog bietet **Schnellauswahl** die Aktionen **Alle auswählen**
-und **Alle abwählen**. Aktion wählen und absenden: Die aktualisierte Liste wird
-angezeigt und lässt sich anschließend noch einzeln anpassen. Mit der
-Schnellauswahl **Auswahl übernehmen** und erneutem Absenden geht es zurück zur
-Kategorienübersicht. Über **Auswahl prüfen** gelangst du zur Zusammenfassung. Erst der dortige Button
-**Auswahl speichern** übernimmt die Änderungen für den Hub.
-
-## Neu in 0.3.0: Sensortypen pro Kategorie auswählen
+## Neu in 0.3.2.1: Sensorauswahl und Speichern in einem Fenster
 
 Im API-Key-Dialog oder unter dem **Einstellungsrädchen des Hubs** die Option
-**Einzelne Sensortypen auswählen** aktivieren und absenden. Anschließend eine
-Kategorie öffnen, die gewünschten Sensortypen markieren und zurück zur
-Kategorienübersicht wechseln. Weitere Kategorien bearbeiten und mit
-**Auswahl prüfen** zur Zusammenfassung wechseln. Dort mit dem Button
-**Auswahl speichern** abschließen. Erst dann werden die Änderungen übernommen.
+**Einzelne Sensortypen auswählen** aktivieren und absenden. Im selben Dialog
+lassen sich die Kategorien direkt aufklappen und die gewünschten Sensortypen
+markieren. Der Button **Speichern** am unteren Rand übernimmt alle Änderungen
+direkt; es gibt keinen zusätzlichen Prüf- oder Bestätigungsdialog.
+
+Die **Schnellauswahl** je Kategorie bietet **Alle auswählen**, **Alle abwählen**
+und **Einzelauswahl verwenden**. Beim Speichern wird entweder die gesamte
+Kategorie ausgewählt beziehungsweise abgewählt oder die markierte Einzelauswahl
+übernommen.
 
 Die Auswahl gilt je Kategorie für **alle Objekte dieses Hubs**: Beispielsweise
 legt „Größe“ für jedes Postfach einen Sensor an. Auch Binärsensoren,

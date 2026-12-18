@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.3.2.1
+
+- Kategorien als aufklappbare Abschnitte im selben Formular; ein einziger nativer „Speichern“-Button übernimmt alle Änderungen direkt.
+- Kategorienmenü, „Auswahl prüfen“ und zusätzliches Bestätigungsfenster entfernt.
+- Schnellauswahl und Einzelauswahl je Kategorie werden gemeinsam beim Speichern angewendet.
+
 ## 0.3.2
 
 - Ein echter Formular-Button „Auswahl speichern“ übernimmt die Sensorauswahl im abschließenden Dialog.
